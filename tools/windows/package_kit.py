@@ -35,7 +35,7 @@ def package(output, downloads, game):
     (output/'TAO-SD-VIET-HOA.cmd').write_bytes((ROOT/'tools/windows/TAO-SD-VIET-HOA.cmd').read_text().replace('\n','\r\n').encode('utf-8'))
     for name in ['puebloprep-baseline-cli.exe','puebloprep-vn-cli.exe']:copy(downloads/name,'tools/windows/'+name)
     for name in ['PuebloCTR-VN.cia','PuebloCTR-VN.3dsx','COMMIT.txt','artifact-report.json','SHA256SUMS.txt']:copy(game/name,'game/'+name)
-    for name in ['vi/game.json','fonts/common-p-vn.patch.json','textures/menu-vn.patch.json','metadata/upstream-lock.json','metadata/vn4-coverage.json','metadata/vn4-validation.json']:copy(ROOT/'localization'/name,'localization/'+name)
+    for name in ['vi/game.json','fonts/common-p-vn.patch.json','textures/menu-vn.patch.json','movies/opening-card-vn.png','metadata/upstream-lock.json','metadata/vn4-coverage.json','metadata/vn4-validation.json']:copy(ROOT/'localization'/name,'localization/'+name)
     for name in ['LICENSE','THIRD-PARTY.md']:copy(ROOT/name,name)
     for f in (ROOT/'licenses').rglob('*'):
         if f.is_file():copy(f,Path('licenses')/f.relative_to(ROOT/'licenses'))

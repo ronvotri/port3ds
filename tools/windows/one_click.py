@@ -177,7 +177,8 @@ def main():
                  '--catalog',ROOT/'localization/vi/game.json','--font-patch',ROOT/'localization/fonts/common-p-vn.patch.json',
                  '--texture-patch',ROOT/'localization/textures/menu-vn.patch.json'],work,log)
             print('[5/6] Tao lai texture Viet hoa...', flush=True)
-            run([ROOT/'tools/windows/puebloprep-vn-cli.exe','--out',vn,'--textures'],work,log)
+            run([ROOT/'tools/windows/puebloprep-vn-cli.exe','--out',vn,'--textures','--movies',
+                 '--opening-card',ROOT/'localization/movies/opening-card-vn.png','--ffmpeg',ffmpeg],work,log)
             print('[6/6] Kiem tra va chuan bi thu muc chep vao the...', flush=True)
             finalize_manifest(vn, build.get('build_commit'))
             (vn/'cia').mkdir(exist_ok=True)
