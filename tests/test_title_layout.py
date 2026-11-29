@@ -25,7 +25,7 @@ using u8=unsigned char;
 struct Vec {float x,y,z;};
 struct ID_UNIT {int vtxType=0,classNo=41;float size_W=131,size_H=14;Vec ver[4];int be_flag=8,texId=164,trans_type=0,pow=0,type=0,markNo=2,blend_type=0,tex_flag=0;float col[4]={128,128,128,128};float mat[3][4]={};};
 enum {IDC_TITLE_MENU=41};
-struct System {int language=2;} systemState;
+struct System {int language=4;} systemState;
 System* pSys=&systemState;
 struct GXColor {u8 r,g,b,a;};constexpr float ZNEAR=1,ZFAR=100;
 void GXSetFog(int,float,float,float,float,GXColor){}
@@ -43,7 +43,7 @@ assert(u.ver[0].y-u.ver[2].y<30);assert(u.size_H==14);assert(u.size_W==131);
 IdCalcVertex(&u);assert(u.size_H==14);assert(u.ver[0].y-u.ver[2].y<30);
 u.classNo=40;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
 u.classNo=41;systemState.language=1;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
-systemState.language=2;u.size_H=360;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==360);
+systemState.language=4;u.size_H=360;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==360);
 u.size_H=14;u.markNo=2;selectedUnit.be_flag=0;IdGeneralTrans(&u);
 assert(draws.size()==5);for(int i=0;i<4;i++)assert(draws[i].col[0]==0 && draws[i].col[3]==255);
 assert(draws.back().col[0]==255 && draws.back().col[1]==255 && draws.back().col[3]==255);

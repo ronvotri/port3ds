@@ -74,7 +74,7 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     const float vnOriginalWidth = u->size_W;
     // Actual ID slots are animation IDs (e.g. 164), not TPL indices or texture owner 7.
     // The draw callback increases row spacing from 20 to 30 units.
-    if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
+    if (pSys && pSys->language == 4 && u->classNo == IDC_TITLE_MENU &&
         u->size_H > 0 && u->size_H <= 14.01f) {u->size_H *= 1.5f;u->size_W *= 1.5f;}
 #endif''')
     replace_once(ids, '\n}\n\n// Mover 1: scale from curve 1', '''
@@ -88,7 +88,7 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     replace_once(ids, 'void IdGeneralTrans(ID_UNIT* u)\n{', '''void IdGeneralTrans(ID_UNIT* u)
 {
 #if defined(__3DS__) && defined(RE4_VN_TEXT)
-    if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
+    if (pSys && pSys->language == 4 && u->classNo == IDC_TITLE_MENU &&
         u->type != 1 && u->size_H > 0 && u->size_H <= 14.01f) {
         u->be_flag &= ~0x10;
         // The layout has one always-visible normal label and one selected label per row.
