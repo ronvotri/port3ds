@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reason": "Identical voice stream commands and ordered subtitle IDs; target scene timing retained",
+  "events": [
+    {
+      "source_context": "evd/s100s20.evd",
+      "canonical_context": "evd/r100s20.evd",
+      "source_archive_sha256": "f909dfef8a61ed3216975c7f2cf71f5a97522eb89f4d2bb2d85a516a02a0ae7c",
+      "canonical_archive_sha256": "7329e34ce8fc1f060d67dfa2d2ef35bcb94dc72c13f0bfb01691d121d6fa21ef",
+      "voice_signature_sha256": "347bdf44de8b20226a829a72ec8d5921458ff5cadae43c13ccaaf154b6965c94",
+      "subtitle_ids_sha256": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c"
+    },
+    {
+      "source_context": "evd/s100s44.evd",
+      "canonical_context": "evd/r100s44.evd",
+      "source_archive_sha256": "c9c8cac677cee3bc801c9e8c747ddc97e475990324d6c5e6f44d2d0eb36ff64b",
+      "canonical_archive_sha256": "ddd073e566315cd0032b1030156a8b16d5ee82fd984bb28431dfc4c997630b3e",
+      "voice_signature_sha256": "c73596172d02fd4422ae30612f24a2a01262fcf2afd5767e40f56df860c94338",
+      "subtitle_ids_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+    },
+    {
+      "source_context": "evd/s104s00.evd",
+      "canonical_context": "evd/r104s00.evd",
+      "source_archive_sha256": "de497ca79361bfd7a1a9c951a6609eae583bfdf9b4ecafd453f98b997ffcabbb",
+      "canonical_archive_sha256": "27881976f2a19942d948d111a89068e0dee328a447f55192ccd902091ae96ebf",
+      "voice_signature_sha256": "c9c541426b09c57096c4a4ab4ab5580de61e1609e01c11ffc0aab7b047a1905f",
+      "subtitle_ids_sha256": "007aac57f82dae395573bf6cbb3b03a642a984d975b8b0bb970042d4ed9a5aac"
+    },
+    {
+      "source_context": "evd/s120s00.evd",
+      "canonical_context": "evd/r120s00.evd",
+      "source_archive_sha256": "1764d7eec2c2a1908960b948ae68040e814b1d71a632f01985c7b95bdef5215a",
+      "canonical_archive_sha256": "0f5bfdd374e7e7612e1f14be0f6e11c394467331391140544f31b9cc2cdc0e08",
+      "voice_signature_sha256": "4a3d9f659935c528b25bd5d8b4d051adeb4173eb5f4833ece5fdf041ae1e1235",
+      "subtitle_ids_sha256": "4c8090551bbf565a84bd263d7488b46fdaa444ebeafbe6ac965c211d9998ffff"
+    },
+    {
+      "source_context": "evd/s228s00.evd",
+      "canonical_context": "evd/r228s00.evd",
+      "source_archive_sha256": "95fd8571d88a698674cf47d47591a72687e35aa2ee2046b88415c9dbead98faf",
+      "canonical_archive_sha256": "19e1bdc28bdc269d67e620f0acddc70ff99f61c5f78ad666ae87f170afde9cfa",
+      "voice_signature_sha256": "1866b895813363c127e9d2262c37711d7b0857c02b5aaf0e3370dbef30e2f2e5",
+      "subtitle_ids_sha256": "b211eddbbe6464847c8f756897d3b9240eae31379d88e8a819cf32041b34e86a"
+    },
+    {
+      "source_context": "evd/s31cs00.evd",
+      "canonical_context": "evd/r31cs00.evd",
+      "source_archive_sha256": "62aa48970316c988e8ffd1f545019a58775aaa6543d25253ee5b6d42600db086",
+      "canonical_archive_sha256": "d4838f1ebccdc61c345d96b0f66e87cdb06e74458b3cd34646fdac67de39da50",
+      "voice_signature_sha256": "2eeeebee319bdec41d2ca429b715ab4326a2d796e54f4cad0e5ca48a4e950ae2",
+      "subtitle_ids_sha256": "a5ff77855ed06fd7cebf2193cc838bcd727a9c80a69e731b0572f10c038aa317"
+    },
+    {
+      "source_context": "evd/s31cs01.evd",
+      "canonical_context": "evd/r31cs01.evd",
+      "source_archive_sha256": "0ae9f4b326251440e5242a0372ec62c6359188af293f7b00b4edb826139c8989",
+      "canonical_archive_sha256": "3bd7d0bbe61276d3f2a6ba226b3bb7e845077c7282115f2fe685bc621f39db5b",
+      "voice_signature_sha256": "dece5f91cf40ec4d916d1595aa3dd1c5c949218486a0c82c72e78e71d23aa477",
+      "subtitle_ids_sha256": "7f2c5f390b0c7e30e5a644380decea0554bbb62cfc03eff193d13a8c1a117708"
+    },
+    {
+      "source_context": "evd/s31cs02.evd",
+      "canonical_context": "evd/r31cs02.evd",
+      "source_archive_sha256": "3b1e6300476abc19dd16b95b38391c7c02b51d5017d11192192840c7812e0762",
+      "canonical_archive_sha256": "1673249feb63d604f6cd5a6be85c24bd8f4af98b1b54ba6f582c89abb6914641",
+      "voice_signature_sha256": "f429a8b41dc7dc108d578a83bd3a744a4f11c1fafccd6b0618c1683f970c19e1",
+      "subtitle_ids_sha256": "f2f991d74dfbb2edf7f4475dcb7d82989de00a71e44bb11d4a6fbb49442577b6"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import re4_text as text
 from compile_game import compile_pack, safe_message, wrap
 from import_switch import controls, fnv, canonical
 from install_game_data import apply_font, update_fst, apply_texture
-from extract_game import layout_template
+from extract_game import layout_template, event_signatures
 import base64
 import hashlib
 
@@ -49,6 +49,28 @@ class LocalDataSafety(unittest.TestCase):
 
 
 class TextFormats(unittest.TestCase):
+    def test_event_alias_signatures_require_the_same_voice_and_ordered_subtitles(self):
+        def fixture(voice=121,message=3,duration=80):
+            header=bytearray(80);header[:5]=b'event';struct.pack_into('>II',header,64,80,64)
+            packet=lambda kind,a,b:struct.pack('>IIhhhh4i',kind,0,0,0,32,0,a,b,0,0)
+            return bytes(header)+packet(15,1,voice)+packet(17,message,duration)
+        a=event_signatures(fixture());b=event_signatures(fixture(duration=163))
+        self.assertEqual(a['voice_signature_sha256'],b['voice_signature_sha256'])
+        self.assertEqual(a['subtitle_ids_sha256'],b['subtitle_ids_sha256'])
+        self.assertNotEqual(a['archive_sha256'],b['archive_sha256'])
+        self.assertNotEqual(a['voice_signature_sha256'],event_signatures(fixture(voice=122))['voice_signature_sha256'])
+        self.assertNotEqual(a['subtitle_ids_sha256'],event_signatures(fixture(message=4))['subtitle_ids_sha256'])
+        with self.assertRaises(ValueError):event_signatures(fixture()[:-1])
+
+    def test_complete_catalog_has_no_missing_or_rejected_runtime_records(self):
+        catalog=json.loads((ROOT/'localization/vi/game.json').read_text(encoding='utf-8'))
+        font=json.loads((ROOT/'localization/fonts/common-p-vn.patch.json').read_text())
+        keys=[(r['table_hash'],r['message_index']) for r in catalog['strings']]
+        self.assertEqual(len(keys),len(set(keys)))
+        pack,report=compile_pack(catalog,font['target_fnv64'],font['advances'])
+        self.assertEqual(report['messages'],len(keys))
+        self.assertEqual(report['rejected'],[])
+
     def test_template_retains_spaces_around_dynamic_name(self):
         codes=[0,0xa7,0x80,2,9,0x80,0xa8,8,1]
         self.assertEqual(layout_template(codes,['first','second']),[[0],'first',[0x80],[2,9],[0x80],'second',[8],[1]])

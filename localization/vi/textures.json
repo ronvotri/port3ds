@@ -3691,6 +3691,2676 @@
           "align": "center"
         }
       ]
+    },
+    {
+      "id": "document.f01a",
+      "source_rgba_sha256": "6ee211c2a6a99cd0f4024d55ea564431df83fca6b0b954a21c7a867f828169b7",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01a.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            212,
+            158,
+            219,
+            23
+          ],
+          "text": "HƯỚNG DẪN 1",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01b",
+      "source_rgba_sha256": "7c024515d963493ef8ffb80131dfc9148a4481fecb1710930383650dfb432f68",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01b.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 1",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "BẮN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            91,
+            49,
+            165,
+            20
+          ],
+          "text": "GIƯƠNG SÚNG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            50,
+            241,
+            85,
+            20
+          ],
+          "text": "NGẮM",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            477,
+            22,
+            105,
+            54
+          ],
+          "text": "Dùng cần để\nngắm tia laser",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01c",
+      "source_rgba_sha256": "1dc76d3cbeecbe24a1c89df3b121a282e93266852fc8750195d40634eac20a7a",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01c.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 1",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "DAO CHIẾN ĐẤU",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            90,
+            49,
+            153,
+            23
+          ],
+          "text": "DAO",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            48,
+            240,
+            90,
+            21
+          ],
+          "text": "NGẮM",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            240,
+            98,
+            151,
+            28
+          ],
+          "text": "Tư thế thường",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            408,
+            49,
+            207,
+            27
+          ],
+          "text": "Đổi vũ khí nhanh",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            258,
+            241,
+            143,
+            23
+          ],
+          "text": "Sẵn sàng",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01d",
+      "source_rgba_sha256": "acb076c133589d6d18b9c627146f93822d00dd5460a974b6a8911c2ed1846dd7",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01d.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 1",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "NÚT HÀNH ĐỘNG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            89,
+            236,
+            163,
+            22
+          ],
+          "text": "NÚT HÀNH ĐỘNG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            437,
+            181,
+            84,
+            39
+          ],
+          "text": "VÀO",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01e",
+      "source_rgba_sha256": "0ed2d997e76c4eb2591b518e059a2044656960a454bf56470ea791b11d4b29d3",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01e.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 1",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "GÓC NHÌN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            106,
+            239,
+            142,
+            23
+          ],
+          "text": "GÓC NHÌN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            346,
+            193,
+            193,
+            31
+          ],
+          "text": "Đổi góc nhìn",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01f",
+      "source_rgba_sha256": "561feb79605d1e6f29d69fb7f396c186358f2d2794947c7382a1548f16252a44",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01f.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            480,
+            333,
+            160,
+            27
+          ],
+          "text": "",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f01g",
+      "source_rgba_sha256": "561feb79605d1e6f29d69fb7f396c186358f2d2794947c7382a1548f16252a44",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f01g.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            480,
+            333,
+            160,
+            27
+          ],
+          "text": "",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f03a",
+      "source_rgba_sha256": "5e74835f76e64ab1babdf8ae70c2c2ad001437d0366254d7a50e0c816bd33acb",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f03a.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            212,
+            158,
+            219,
+            23
+          ],
+          "text": "HƯỚNG DẪN 2",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f03b",
+      "source_rgba_sha256": "84ce0685fd5d7cade27e784311453d76ce0f6da34131da01647bdffc9d1a34a2",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f03b.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 2",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "NẠP ĐẠN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            133,
+            240,
+            117,
+            21
+          ],
+          "text": "NẠP ĐẠN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            394,
+            26,
+            155,
+            27
+          ],
+          "text": "Nạp đạn cho súng",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f03c",
+      "source_rgba_sha256": "cd079010b7ac3b1925d7e9f639b39fff110f110d6f48fe23bf8e11b30c54ef4f",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f03c.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 2",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "ĐÁ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            117,
+            235,
+            137,
+            23
+          ],
+          "text": "ĐÁ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f03d",
+      "source_rgba_sha256": "d5f801481df0b89fb8b16558c6270031bd45bbe3a59c71c1bc2aec00ff94b3b8",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f03d.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 2",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "ĐỔI TRANG TÚI ĐỒ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            63,
+            239,
+            176,
+            23
+          ],
+          "text": "ĐỔI TRANG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            502,
+            58,
+            123,
+            40
+          ],
+          "text": "Vũ khí\nvà hồi phục",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            268,
+            174,
+            108,
+            46
+          ],
+          "text": "Chìa khóa\nvà kho báu",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            270,
+            31,
+            188,
+            12
+          ],
+          "text": "Vũ khí / Hồi phục",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            435,
+            127,
+            188,
+            12
+          ],
+          "text": "Chìa khóa / Kho báu",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            438,
+            216,
+            181,
+            21
+          ],
+          "text": "Đổi lựa chọn",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f09a",
+      "source_rgba_sha256": "eafc3b471958c518b3651200ff8cc7e46c48cf98c59a351d8d35bc30d9dc7601",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f09a.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            231,
+            158,
+            200,
+            23
+          ],
+          "text": "HƯỚNG DẪN 3",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f09b",
+      "source_rgba_sha256": "fcd5d7bb75312540157ad36acdff55c0246fa4e40cc25f1069ae29b952593db9",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f09b.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 3",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "RA LỆNH",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            45,
+            238,
+            195,
+            23
+          ],
+          "text": "RA LỆNH",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            267,
+            176,
+            78,
+            23
+          ],
+          "text": "Đợi",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            528,
+            58,
+            85,
+            24
+          ],
+          "text": "Theo anh",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f09c",
+      "source_rgba_sha256": "a5e3606ced33f22dac32706dc99fb0a630df156cad0de044eeea90c65ca43f19",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f09c.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 3",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            188,
+            16
+          ],
+          "text": "ASHLEY VÀ NÚT HÀNH ĐỘNG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            70,
+            237,
+            178,
+            23
+          ],
+          "text": "NÚT HÀNH ĐỘNG",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            355,
+            210,
+            69,
+            23
+          ],
+          "text": "ĐỠ",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f09d",
+      "source_rgba_sha256": "29e7c10516b409944656bec7de5efd9c454f47958fa659ab54d093ba63be79a6",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f09d.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 3",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            543,
+            16
+          ],
+          "text": "THỂ LỰC CỦA ASHLEY",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            350,
+            84,
+            235,
+            17
+          ],
+          "text": "Vũ khí / Hồi phục | Bản đồ",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            548,
+            102,
+            40,
+            12
+          ],
+          "text": "Đồ",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            412,
+            129,
+            73,
+            43
+          ],
+          "text": "Dùng\nKiểm tra\nVứt",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            351,
+            195,
+            132,
+            14
+          ],
+          "text": "Trang bị / Tháo",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            378,
+            209,
+            154,
+            16
+          ],
+          "text": "Đổi lựa chọn",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f09e",
+      "source_rgba_sha256": "8b10c5ee333132fa992f90a041ac031353b706932446762fc3149d293f16ec57",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f09e.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            25,
+            9,
+            43,
+            17
+          ],
+          "text": "CHỦ ĐỀ",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            72,
+            9,
+            187,
+            18
+          ],
+          "text": "HƯỚNG DẪN 3",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            29,
+            43,
+            15
+          ],
+          "text": "MỤC",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            69,
+            29,
+            543,
+            16
+          ],
+          "text": "KHI ASHLEY BỊ KẺ ĐỊCH BẮT",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            49,
+            66,
+            13
+          ],
+          "text": "ĐIỀU KHIỂN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            25,
+            267,
+            74,
+            13
+          ],
+          "text": "HƯỚNG DẪN",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            22,
+            22,
+            20,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            373,
+            126,
+            231,
+            66
+          ],
+          "text": "Dấu này cho biết kẻ địch\nđang bắt Ashley đi.",
+          "background": [
+            165,
+            165,
+            161,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "left",
+          "stroke": 0
+        },
+        {
+          "rect": [
+            82,
+            82,
+            153,
+            31
+          ],
+          "text": "Bắn kẻ địch",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            139,
+            45,
+            33,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
+    },
+    {
+      "id": "document.f15b",
+      "source_rgba_sha256": "6a22ddecc0ad4656bc447dfb9147b140ef3621186054e44a7ec9a928dd324bcc",
+      "width": 640,
+      "height": 360,
+      "font": "NotoSerifJP-SemiBold.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/f15b.tpl",
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            387,
+            338,
+            253,
+            22
+          ],
+          "text": "",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "foreground": [
+            232,
+            225,
+            206,
+            255
+          ],
+          "align": "center",
+          "stroke": 0
+        }
+      ]
     }
   ]
 }

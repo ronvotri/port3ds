@@ -54,6 +54,26 @@ def layout_template(codes,unit_ids):
     return result
 
 
+def event_signatures(data):
+    if data[:5]!=b'event':raise ValueError('Not an EVD event')
+    at,size=struct.unpack_from('>II',data,0x40);stop=at+size
+    if stop>len(data):raise ValueError('EVD packet bounds')
+    voices=[];subtitles=[]
+    while at+16<=stop:
+        kind,flags,cut,frame,length=struct.unpack_from('>IIhhh',data,at)
+        if length<16 or at+length>stop:raise ValueError('EVD packet size')
+        if kind in (15,17):
+            if length<28:raise ValueError('Short EVD voice/message packet')
+            no,arg,timer=struct.unpack_from('>iii',data,at+16)
+            if kind==15:voices.append([flags,no,arg,timer])
+            else:subtitles.append(no)
+        at+=length
+        if kind==27:break
+    digest=lambda value:hashlib.sha256(json.dumps(value,separators=(',',':')).encode()).hexdigest()
+    return dict(archive_sha256=hashlib.sha256(data).hexdigest(),voice_signature_sha256=digest(voices),
+                subtitle_ids_sha256=digest(subtitles),voice_packets=len(voices),subtitle_packets=len(subtitles))
+
+
 def source_entries(path,archive,prep):
     raw=path.read_bytes()
     if path.suffix.lower()=='.das' and archive.yz2.is_yz2(raw,0x400):
@@ -122,6 +142,7 @@ def main():
                                              segments=layout_template(codes,[s for s in formatted if isinstance(s,str)]),previous_id=oldrow['id'] if oldrow else None))
                         except (ValueError,IndexError) as e:issues.append(dict(origin=origin,message=index,reason=str(e)))
                     table=dict(hash=key,sha256=hashlib.sha256(normalized).hexdigest(),context=context,resource=resource(path) or context,table=number,source_message_count=len(target),origins=[origin],rows=rows)
+                    if path.suffix.lower()=='.evd':table.update(event_signatures(path.read_bytes()))
                     tables[key]=table;(output/'mdt'/f'{key}.bin').write_bytes(data)
                 scanned+=1
                 if scanned%100==0:print(f'{scanned} archives; {len(tables)} tables; {len(units)} units',flush=True)

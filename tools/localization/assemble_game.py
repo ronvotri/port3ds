@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Assemble a public Vietnamese-only catalog from the private extracted source and translations."""
 import argparse
+import copy
 from collections import Counter
 import json
 from pathlib import Path
@@ -56,10 +57,47 @@ def assemble(source):
                      layout='single_line' if single_line else 'prose')
             rows.append(row);made+=1
         if made:tables.append({k:v for k,v in t.items() if k not in ('rows','context','resource','table')})
+    # The engine explicitly swaps these r-events to s-events for the extra costume.
+    # Retail s-tables often contain placeholder glyphs; reuse the same scene's translation
+    # only after verifying the exact original message count and functional control words.
+    events=json.loads((ROOT/'localization/mappings/costume-events.json').read_text())['events']
+    source_tables={t['context']:t for t in source['tables']};indexed={(r['table_hash'],r['message_index']):r for r in rows}
+    aliases=[]
+    variants=json.loads((ROOT/'localization/mappings/event-variants.json').read_text())['events']
+    for variant in variants:
+        canonical=source_tables[variant['canonical_context']];alternate=source_tables[variant['source_context']]
+        if canonical['archive_sha256']!=variant['canonical_archive_sha256'] or alternate['archive_sha256']!=variant['source_archive_sha256']:
+            raise ValueError('Event variant source changed; re-verify voice/subtitle packets')
+        for field in ('voice_signature_sha256','subtitle_ids_sha256'):
+            if canonical[field]!=alternate[field] or canonical[field]!=variant[field]:raise ValueError('Event variant no longer matches: '+field)
+        if not canonical['voice_packets'] or not canonical['subtitle_packets']:raise ValueError('Empty event signature is not evidence for aliasing')
+        events.append(Path(variant['canonical_context']).stem)
+    for event in events:
+        normal=source_tables.get('evd/'+event+'.evd');costume=source_tables.get('evd/s'+event[1:]+'.evd')
+        if not normal or not costume:continue
+        if normal['source_message_count']!=costume['source_message_count']:raise ValueError('Costume source message count changed: '+event)
+        n=0
+        for original in costume['rows']:
+            translated=indexed.get((normal['hash'],original['message_index']))
+            if translated is None:raise ValueError('Missing canonical scene translation: '+event)
+            if translated['source_controls']!=original['source_controls']:raise ValueError('Costume source control signature changed: '+event)
+            key=(costume['hash'],original['message_index']);previous=indexed.get(key)
+            inherited=copy.deepcopy(translated)
+            inherited.update(id=previous['id'] if previous else f"{costume['resource']}.mdt{costume['table']}.{original['message_index']:04x}",
+                             resource=costume['resource'],table=costume['table'],table_hash=costume['hash'],context=costume['context'],
+                             source_sha256=original['source_sha256'],mapping_method='Verified scene variant: upstream costume mapping or identical voice/subtitle IDs; exact count/control',
+                             alias_from_context=normal['context'])
+            indexed[key]=inherited;n+=1
+        aliases.append(dict(scene=event,messages=n))
+    rows=list(indexed.values())
+    covered_tables={r['table_hash'] for r in rows}
+    tables=[{k:v for k,v in t.items() if k not in ('rows','context','resource','table')} for t in source['tables'] if t['hash'] in covered_tables]
+    covered={(r['context'],r['table'],r['message_index']) for r in rows}
+    issues=[i for i in issues if (i['context'],i['table'],i['message']) not in covered]
     catalog=dict(schema_version=1,translation_author='Votri Valley',game_language='fra',
                  permission='Owner authorized reuse of team Switch translation and completion of missing text',strings=rows,tables=tables)
     return catalog,dict(tables=len(tables),messages=len(rows),source_tables=len(source['tables']),source_messages=sum(t['source_message_count'] for t in source['tables']),
-                        unresolved=issues,reviewed=0,hardware_tested=False)
+                        unresolved=issues,costume_aliases=aliases,reviewed=0,hardware_tested=False)
 
 
 def main():

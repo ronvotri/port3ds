@@ -25,18 +25,19 @@ def render(original,spec,font_dir):
     for region in spec['regions']:
         x,y,w,h=region['rect'];value=region['text']
         if not (0<=x<x+w<=image.width and 0<=y<y+h<=image.height):raise ValueError('Label region outside texture')
-        bg=tuple(spec.get('background',(0,0,0,0)))
+        bg=tuple(region.get('background',spec.get('background',(0,0,0,0))))
+        region_fg=tuple(region.get('foreground',fg))
         if not spec.get('style'):ImageDraw.Draw(image).rectangle((x,y,x+w-1,y+h-1),fill=bg)
         layer=Image.new('RGBA',(w,h));draw=ImageDraw.Draw(layer)
         for size in range(max(7,int(h*1.4)),6,-1):
             font=ImageFont.truetype(str(font_dir/spec['font']),size)
-            stroke=1 if h>=18 else 0
+            stroke=region.get('stroke',1 if h>=18 else 0)
             box=draw.multiline_textbbox((0,0),value,font=font,spacing=1,stroke_width=stroke)
             if box[2]-box[0]<=w-2 and box[3]-box[1]<=h-1:break
         else:raise ValueError(f'Text does not fit: {spec["id"]}: {value}')
         align=region.get('align','center');tw,th=box[2]-box[0],box[3]-box[1]
         xx=1 if align=='left' else w-1-tw if align=='right' else (w-tw)//2
-        draw.multiline_text((xx-box[0],(h-th)//2-box[1]),value,font=font,fill=fg,spacing=1,align=align,
+        draw.multiline_text((xx-box[0],(h-th)//2-box[1]),value,font=font,fill=region_fg,spacing=1,align=align,
                             stroke_width=stroke,stroke_fill=(0,0,0,180))
         if spec.get('blur'):layer=layer.filter(ImageFilter.GaussianBlur(spec['blur']))
         image.alpha_composite(layer,(x,y));measure.append(dict(text=value,font_size=size,box=[tw,th],region=region['rect']))
@@ -69,8 +70,11 @@ def main():
     p.add_argument('data',type=Path);p.add_argument('--config',type=Path,required=True)
     p.add_argument('--fonts',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--qa',type=Path,required=True)
     a=p.parse_args()
-    if hashlib.sha256((a.fonts/'NotoSerifJP-Black.otf').read_bytes()).hexdigest()!='b7197366b775ccb6cd3473b7b09f2c5759a2fdfdbfedf975029203828d0ad386':raise ValueError('Pinned Noto Black differs')
     config=json.loads(a.config.read_text(encoding='utf-8'));groups=defaultdict(list)
+    pinned={'NotoSerifJP-Black.otf':'b7197366b775ccb6cd3473b7b09f2c5759a2fdfdbfedf975029203828d0ad386',
+            'NotoSerifJP-SemiBold.otf':'116d06c2b11ceba33ccb3f8c9eb1c86aba3d5761a1199fd37f74e83365e7a53d'}
+    for name in {s['font'] for s in config['textures']}:
+        if name not in pinned or hashlib.sha256((a.fonts/name).read_bytes()).hexdigest()!=pinned[name]:raise ValueError('Pinned Noto face differs')
     for spec in config['textures']:
         for target in spec['targets']:groups[target['file']].append((spec,target))
     a.qa.mkdir(parents=True,exist_ok=True);files={};reports=[];previews={}
@@ -81,15 +85,18 @@ def main():
             raw=path.read_bytes();modified=bytearray(raw);base=0x400 if path.suffix.lower() in ('.das','.drs') else 0
             if base and raw[base:base+3]==b'YZ2':raise ValueError('Compressed archive requires a separate reviewed workflow')
             by_entry=defaultdict(list)
-            for spec,t in targets:by_entry[t['entry']].append((spec,t))
+            for spec,t in targets:by_entry[t.get('entry',-1)].append((spec,t))
             protected=[]
             for entry,items in by_entry.items():
-                start,end=effect_span(raw,entry,base);effect=raw[start:end];changed=bytearray(effect)
-                tpl_table=struct.unpack_from('>I',effect,24)[0]
+                start,end=(0,len(raw)) if entry==-1 and path.suffix.lower()=='.tpl' else effect_span(raw,entry,base)
+                effect=raw[start:end];changed=bytearray(effect)
+                tpl_table=0 if entry==-1 else struct.unpack_from('>I',effect,24)[0]
                 for spec,t in items:
-                    count=struct.unpack_from('>I',effect,tpl_table)[0]
-                    if not 0<=t['tpl']<count:raise ValueError('TPL index moved')
-                    tpl=tpl_table+struct.unpack_from('>I',effect,tpl_table+4+t['tpl']*4)[0]
+                    if entry==-1:tpl=0
+                    else:
+                        count=struct.unpack_from('>I',effect,tpl_table)[0]
+                        if not 0<=t['tpl']<count:raise ValueError('TPL index moved')
+                        tpl=tpl_table+struct.unpack_from('>I',effect,tpl_table+4+t['tpl']*4)[0]
                     desc=descriptors(effect,tpl)[t['descriptor']];original=decode(effect,desc)
                     if hashlib.sha256(original.tobytes()).hexdigest()!=spec['source_rgba_sha256']:raise ValueError(f'Source pixels differ: {resource}/{spec["id"]}')
                     image,measure=render(original,spec,a.fonts)
