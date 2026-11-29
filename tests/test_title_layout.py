@@ -26,9 +26,9 @@ struct System {int language=2;} systemState;
 System* pSys=&systemState;
 '''
             checks='''int main(){ID_UNIT u;IdCalcVertex(&u);
-assert(std::fabs((u.ver[0].y-u.ver[2].y)-18.9f)<0.001f);
-assert(u.ver[0].y-u.ver[2].y<20);assert(u.size_H==14);
-IdCalcVertex(&u);assert(u.size_H==14);assert(u.ver[0].y-u.ver[2].y<20);
+assert(std::fabs((u.ver[0].y-u.ver[2].y)-24.5f)<0.001f);
+assert(u.ver[0].y-u.ver[2].y<30);assert(u.size_H==14);assert(u.size_W==131);
+IdCalcVertex(&u);assert(u.size_H==14);assert(u.ver[0].y-u.ver[2].y<30);
 u.classNo=40;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
 u.classNo=41;systemState.language=1;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
 systemState.language=2;u.size_H=360;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==360);

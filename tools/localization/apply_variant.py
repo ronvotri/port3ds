@@ -71,14 +71,16 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     // The original 14-line title textures shrink to unreadable ~7-pixel letters on a 3DS.
     // Enlarge only translated title labels; restore the source size after computing vertices.
     const float vnOriginalHeight = u->size_H;
+    const float vnOriginalWidth = u->size_W;
     // Actual ID slots are animation IDs (e.g. 164), not TPL indices or texture owner 7.
-    // The source menu rows are 20 units apart: 14 * 1.35 stays inside that spacing.
+    // The draw callback increases row spacing from 20 to 30 units.
     if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
-        u->size_H > 0 && u->size_H <= 14.01f) u->size_H *= 1.35f;
+        u->size_H > 0 && u->size_H <= 14.01f) {u->size_H *= 1.75f;u->size_W *= 1.25f;}
 #endif''')
     replace_once(ids, '\n}\n\n// Mover 1: scale from curve 1', '''
 #if defined(__3DS__) && defined(RE4_VN_TEXT)
     u->size_H = vnOriginalHeight;
+    u->size_W = vnOriginalWidth;
 #endif
 }
 
@@ -98,17 +100,20 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
         GXColor noFog = {0,0,0,0};
         GXSetFog(0, 0.0f, 0.0f, ZNEAR, ZFAR, noFog);
         ID_UNIT label = *u;
+        label.mat[1][3] = -78.0f + (u->mat[1][3] + 78.0f) * 1.5f;
+        if ((u->vtxType & 15) == 1) label.mat[0][3] -= u->size_W * 0.125f;
+        const float vnX=label.mat[0][3], vnY=label.mat[1][3];
         label.blend_type = 0;
         label.tex_flag &= ~1;
         label.col[0] = label.col[1] = label.col[2] = 0;
         label.col[3] = 255;
         const float offsets[4][2] = {{-1.6f,0},{1.6f,0},{0,-1.6f},{0,1.6f}};
         for (int i=0;i<4;i++) {
-            label.mat[0][3] = u->mat[0][3] + offsets[i][0];
-            label.mat[1][3] = u->mat[1][3] + offsets[i][1];
+            label.mat[0][3] = vnX + offsets[i][0];
+            label.mat[1][3] = vnY + offsets[i][1];
             IdCommonTrans(&label);
         }
-        label.mat[0][3] = u->mat[0][3];label.mat[1][3] = u->mat[1][3];
+        label.mat[0][3] = vnX;label.mat[1][3] = vnY;
         label.col[0] = 255;
         label.col[1] = (u->markNo & 1) ? 220 : 255;
         label.col[2] = (u->markNo & 1) ? 100 : 255;
