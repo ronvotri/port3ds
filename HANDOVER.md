@@ -11,6 +11,8 @@
 - Credit thấy tại chân Settings ở tiêu đề trong CPU renderer. Font 361 glyph/197.504 byte; public chỉ delta, không FNT gốc.
 - Build local VN.3 và 18 tests đạt; native integration đủ 208 bảng thật/1.279 câu qua ASan/UBSan. Đọc COMMIT.txt/artifact-report trong artifact để xác định binary, không suy ra từ HEAD tài liệu.
 
+VN.3 cuối: tag vn-beta6-story-test-3-layout1, build commit 6a9b1c57df58c39650b783bb622a9731f3ee22e3. CI 46275095311 build/draft-release success. Bản tag vn-beta6-story-test-3 trước sửa wrap đã bị dừng, không dùng. Xem localization/metadata/vn3-validation.json.
+
 ## Đường dẫn
 
 Windows checkout E:/ROM/3DS/RE 4/PuebloCTR-VN. WSL chuẩn /root/puebloctr/PuebloCTR-VN; baseline /root/puebloctr/baseline. Windows submodule có thể dirty vì case collision; không dùng build engine.

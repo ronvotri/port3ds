@@ -1,0 +1,82 @@
+{
+  "build_commit": "6a9b1c57df58c39650b783bb622a9731f3ee22e3",
+  "tag": "vn-beta6-story-test-3-layout1",
+  "ci": "https://github.com/ronvotri/port3ds/actions/runs/46275095311",
+  "ci_result": "success",
+  "artifact_id": 15315926876,
+  "artifact_zip_sha256": "d131abdb4128cb21fb27877728787b531d9d43ac0dee8f117c623b949661aed3",
+  "translation_author": "Votri Valley",
+  "credit": "Việt hóa bởi Votri Valley",
+  "translation_messages": 1279,
+  "tables": 208,
+  "reviewed": 0,
+  "tests": 18,
+  "native_actual_source_tables": 208,
+  "native_actual_source_messages": 1279,
+  "asan_ubsan": true,
+  "source_patch_tree": "4ed0c3229bfe77247972a3ac937939ac5650220f",
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7487424,
+      "sha256": "b33346173c8f65c23be0692d8f2fb7e3c920db536b85e262b27b112aa76811a1",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7457792
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13052920,
+      "sha256": "83dcfb284a7072b897a8e34cbd42657fd85701d9254028b394e003e17fb14519",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "local_data_checks": [
+    {
+      "disc": "disc0",
+      "fst_changed_byte_positions": [
+        4413,
+        4414,
+        4415
+      ],
+      "font_size": 197504,
+      "font_sha256": "36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d"
+    },
+    {
+      "disc": "disc1",
+      "fst_changed_byte_positions": [
+        3825,
+        3826,
+        3827
+      ],
+      "font_size": 197504,
+      "font_sha256": "36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d"
+    },
+    {
+      "file": "textures.pak",
+      "size": 344550432,
+      "sha256": "c0796e3673db6a1d417ea9c1069118cb0c0c1cfd1819491a03781e5e5381fd64"
+    },
+    {
+      "file": "textures.pre",
+      "size": 227440,
+      "sha256": "b90c9629ba811ff5fca2ae5c60db5d563f47083a975ae67031c2aaec90077c74"
+    },
+    {
+      "file": "vn_text.bin",
+      "size": 130288,
+      "sha256": "4d9178ac08d4b4880885ef0f47e562a151935af64708ad36e154f94f2f1fd5c5"
+    }
+  ],
+  "layout": {
+    "messages": 1279,
+    "max_prose_width_units": 599,
+    "max_page_lines": 3,
+    "possible_layout_review": [],
+    "last_single_word_review": [],
+    "hardware_tested": false
+  },
+  "hardware_tested": false,
+  "full_translation": false
+}

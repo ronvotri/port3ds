@@ -1,11 +1,14 @@
 # VN.3 — kiểm offline ngày 2026-11-29
 
+- CI [46275095311](https://github.com/ronvotri/port3ds/actions/runs/46275095311): build và draft-release success; tag `vn-beta6-story-test-3-layout1`, commit `6a9b1c57df58c39650b783bb622a9731f3ee22e3`.
+- CIA SHA256 `b33346173c8f65c23be0692d8f2fb7e3c920db536b85e262b27b112aa76811a1`; 3DSX `83dcfb284a7072b897a8e34cbd42657fd85701d9254028b394e003e17fb14519` (khớp local). Pack `4d9178ac08d4b4880885ef0f47e562a151935af64708ad36e154f94f2f1fd5c5`.
 - Docker chính thức build CIA/3DSX thành công; Title ID 000400000F565600. Checksum cuối cùng đọc artifact-report.json và COMMIT.txt kèm binary.
 - 18 tests qua, có ASan/UBSan native reader, fallback gói hỏng/font sai, delta source/bounds/hash và FST chỉ đổi 4 byte độ dài.
 - Private integration dùng toàn bộ 208 MDT gốc được chọn/1.279 câu: hash ngữ cảnh và exact words sau wrap đúng, chỉ x0 của block đích đổi, language English không trả nhầm tiếng Việt. ASan/UBSan qua.
 - Catalog nhập 1.279 câu riêng từ nguồn Switch được chủ dự án cho phép; 0 reviewed. Pack 130.288 byte, 0 rejected khi compile. Font 197.504 byte, SHA256 36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d.
 - Dựng/xem 11 màn UI CPU thật 320×240 với credit Việt hóa bởi Votri Valley; mẫu font offline 400×240 có dấu Việt. Không phải ảnh gameplay hoặc console.
 - SD-VN3 tạo riêng từ baseline, font/FST áp lại theo hash; Prep VN đã tái tạo texture pack/pre: 50.109 ảnh nguồn, 10.205 texture riêng, 18.728 key texture/alias, 0 lỗi giải mã; preload 408 file/27.816 key. Không ghi đè baseline/VN.2.
+- Dàn lại dòng mềm Switch thành hội thoại cân đối. Audit 1.279 câu: tối đa 599 đơn vị chiều rộng, 3 dòng/trang; không có dòng cuối một từ ở prose và không có mục vượt ngưỡng. Ranh giới trang/đoạn trống và hàng chọn giữ riêng.
 - Chưa đầy đủ nội dung, chưa thử máy thật/save/load/subtitle timing/Disc 2/Verdugo/playthrough. Xem SWITCH_IMPORT.vi.md và HARDWARE_QA.vi.md.
 
 ---
