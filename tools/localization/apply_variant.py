@@ -2,6 +2,7 @@
 """Deterministic VN engine overlay, called after upstream make_tree. Never touches the submodule."""
 import json
 from pathlib import Path
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +18,9 @@ def replace_once(path, old, new):
 def main():
     tree = Path(sys.argv[1]).resolve()
     if not (tree / 'port/whole/3ds/ui_bottom_3ds.cpp').is_file(): raise SystemExit('Not a PuebloCTR build tree')
+    generated = ROOT / 'build/vn-ui_assets.h'
+    if not generated.is_file(): raise SystemExit('Run tools/localization/generate_ui.py first')
+    shutil.copy2(generated, tree / 'port/whole/3ds/ui_assets.h')
     changed = []
     # Data, saves, settings, logs, caches, preflight and Prep all share the same isolated root.
     for p in (tree / 'port').rglob('*'):

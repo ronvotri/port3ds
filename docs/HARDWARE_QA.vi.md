@@ -1,0 +1,17 @@
+# Checklist New 3DS
+
+Ghi mẫu máy, Luma, phiên bản port, SHA artifact, khu vực/revision dữ liệu, SD và cách cài. Bắt đầu từ save bản sao.
+
+- [ ] CIA cài và mở; thấy nhãn VN; bản gốc vẫn mở với save/settings riêng.
+- [ ] 3DSX qua title takeover có đủ bộ nhớ.
+- [ ] Dấu Việt đọc rõ: ă â đ ê ô ơ ư, sắc/huyền/hỏi/ngã/nặng, cả chữ hoa; không cắt dấu hoặc chồng hàng.
+- [ ] Tất cả trang Màn hình/Điều khiển/Gian lận, gán nút 4 trang, chọn vũ khí, sửa túi, vứt đồ Có/Không.
+- [ ] Đổi English/vi, thoát mở lại và giữ lựa chọn; startup cảnh báo dùng tiếng Việt.
+- [ ] Phim mở đầu có hình/tiếng đồng bộ, không treo. Subtitles gốc chưa Việt hóa.
+- [ ] Save tại máy chữ, thoát, mở và load; cập nhật CIA cùng Title ID vẫn giữ save; phục hồi bản sao.
+- [ ] Map, tầng, mề đay, túi cảm ứng, lắp đạn/ghép đồ, D-pad hoạt động.
+- [ ] Đối chiếu baseline tại cùng save khi có lỗi.
+- [ ] Đặc biệt sau Verdugo: thử cửa khác, thang máy và khu bắn; nếu đen màn hình bật RE4_3DS_LOG=1 trong /3ds/pueblo-vn/pueblo.cfg, giữ log/crash và save trước lỗi. Chưa đánh dấu lỗi upstream đã sửa.
+- [ ] Chuyển Disc 2, game cuối và các chế độ phụ: cần chơi thật; không suy ra từ kiểm dữ liệu.
+
+Ghi kết quả pass/fail/chưa thử và ảnh mỗi lỗi. Không đánh dấu toàn bộ game đạt chỉ vì vào được làng.

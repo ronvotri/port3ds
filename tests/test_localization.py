@@ -34,5 +34,13 @@ class UpdateSafety(unittest.TestCase):
     def test_placeholder_counts_include_repetition(self):
         self.assertNotEqual(c.Counter(c.TOKENS.findall('{0} {0}')), c.Counter(c.TOKENS.findall('{0}')))
 
+    def test_removed_id_can_return_without_losing_review(self):
+        old = self.row()
+        removed, _ = c.merge([old], [])
+        removed_again, _ = c.merge(removed, [])
+        restored, _ = c.merge(removed_again, [self.row() | {'translation': '', 'status': 'untranslated'}])
+        self.assertEqual(restored[0]['translation'], old['translation'])
+        self.assertEqual(restored[0]['status'], 'reviewed')
+
 
 if __name__ == '__main__': unittest.main()

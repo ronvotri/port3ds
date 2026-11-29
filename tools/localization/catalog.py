@@ -62,6 +62,8 @@ def merge(old, new):
         else:
             for key in ('translation', 'status', 'review_notes', 'reviewer', 'history'):
                 if key in before: row[key] = copy.deepcopy(before[key])
+            if row['status'] == 'obsolete':
+                row['status'] = before.get('previous_status', 'needs_review')
             if before['source_sha256'] != row['source_sha256']:
                 row.setdefault('history', []).append(before)
                 row['status'] = 'needs_review'
@@ -72,7 +74,7 @@ def merge(old, new):
     # Keep removed entries and their translations; never discard reviewed work.
     for row in previous.values():
         row = copy.deepcopy(row)
-        row['previous_status'] = row['status']
+        row.setdefault('previous_status', row['status'])
         row['status'] = 'obsolete'
         merged.append(row)
         report['removed'].append(row['id'])
@@ -115,7 +117,8 @@ def main():
     if args.command in ('extract', 'sync'):
         old = json.loads(args.catalog.read_text(encoding='utf-8'))['strings'] if args.catalog.exists() else []
         rows, report = merge(old, source_rows())
-        sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+        lock = ROOT / 'localization/metadata/upstream-lock.json'
+        sha = json.loads(lock.read_text(encoding='utf-8'))['commit'] if lock.exists() else subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         write(args.catalog, dict(schema_version=1, upstream_commit=sha, strings=rows))
         write(ROOT / 'localization/metadata/ui-update-report.json', report)
         print(json.dumps({k: len(v) for k, v in report.items()}))

@@ -1,0 +1,64 @@
+name: Vietnamese build
+on:
+  workflow_dispatch:
+  push:
+    branches: [vn, 'update/**']
+    tags: ['vn-*']
+  pull_request:
+    branches: [vn]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Validate catalogs and update safety
+        run: |
+          python3 tools/localization/catalog.py validate
+          python3 -m unittest discover -s tests -v
+      - name: Generate Vietnamese bitmaps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil python3-numpy
+          bash tools/fetch_fonts.sh
+          python3 tools/localization/generate_ui.py
+      - name: Official build environment
+        run: docker build -t puebloctr-build docker
+      - name: Build CIA and 3DSX
+        shell: bash
+        run: |
+          set -o pipefail
+          docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c \
+            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.1-UI-TEST"' 2>&1 | tee build-vn.log
+          python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
+          git rev-parse HEAD > dist/COMMIT.txt
+          cp localization/metadata/upstream-lock.json dist/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PuebloCTR-VN-${{ github.sha }}
+          path: |
+            dist/
+            build-vn.log
+            build/qa/
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/vn-')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PuebloCTR-VN-${{ github.sha }}
+          path: artifact
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifact/dist/* --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --title "$GITHUB_REF_NAME" \
+            --notes 'Vietnamese UI TEST. Story text is not translated. See HANDOVER.md. No ROM or game data included.'
