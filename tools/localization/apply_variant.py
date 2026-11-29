@@ -83,6 +83,40 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
 }
 
 // Mover 1: scale from curve 1''')
+    replace_once(ids, 'void IdGeneralTrans(ID_UNIT* u)\n{', '''void IdGeneralTrans(ID_UNIT* u)
+{
+#if defined(__3DS__) && defined(RE4_VN_TEXT)
+    if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
+        u->type != 1 && u->size_H > 0 && u->size_H <= 14.01f) {
+        u->be_flag &= ~0x10;
+        // The layout has one always-visible normal label and one selected label per row.
+        // Draw exactly one, retaining the real cursor through the original visible flag.
+        if ((u->markNo & 1) == 0) {
+            ID_UNIT* selected = IdSys.unitPtr((u8)(u->markNo - 1), IDC_TITLE_MENU);
+            if (selected && (selected->be_flag & 8)) return;
+        }
+        GXColor noFog = {0,0,0,0};
+        GXSetFog(0, 0.0f, 0.0f, ZNEAR, ZFAR, noFog);
+        ID_UNIT label = *u;
+        label.blend_type = 0;
+        label.tex_flag &= ~1;
+        label.col[0] = label.col[1] = label.col[2] = 0;
+        label.col[3] = 255;
+        const float offsets[4][2] = {{-1.6f,0},{1.6f,0},{0,-1.6f},{0,1.6f}};
+        for (int i=0;i<4;i++) {
+            label.mat[0][3] = u->mat[0][3] + offsets[i][0];
+            label.mat[1][3] = u->mat[1][3] + offsets[i][1];
+            IdCommonTrans(&label);
+        }
+        label.mat[0][3] = u->mat[0][3];label.mat[1][3] = u->mat[1][3];
+        label.col[0] = 255;
+        label.col[1] = (u->markNo & 1) ? 220 : 255;
+        label.col[2] = (u->markNo & 1) ? 100 : 255;
+        IdCommonTrans(&label);
+        LightMgr.setFog();
+        return;
+    }
+#endif''')
     prep = tree / 'port/puebloprep/puebloprep.cpp'
     replace_once(prep, 'void makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)',
                  'std::string gVnOpeningCard;\n\nvoid makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)')
