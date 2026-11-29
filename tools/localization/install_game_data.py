@@ -68,6 +68,15 @@ def main():
                             fst_original_sha256=hashlib.sha256(before).hexdigest(),fst_patched_sha256=hashlib.sha256(after).hexdigest()))
     pack,report=compile_pack(catalog,patch['target_fnv64'],patch.get('advances'))
     (root/'vn_text.bin').write_bytes(pack)
+    manifest_path=a.output/'LOCAL-DATA-MANIFEST.json'
+    manifest=json.loads(manifest_path.read_text())
+    modified={'data/'+d+'/'+p for d in ('disc0','disc1') for p in ('files/font/common_p.fnt','sys/fst.bin')}
+    for entry in manifest['files']:
+        if entry['file'] in modified:
+            data=(root/entry['file']).read_bytes();entry.update(size=len(data),sha256=hashlib.sha256(data).hexdigest())
+    manifest['files'].append(dict(file='vn_text.bin',size=len(pack),sha256=hashlib.sha256(pack).hexdigest()))
+    manifest['localization']='Votri Valley VN.3 test; font/FST modified, archives unchanged'
+    manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
     (a.output/'VN-DATA-REPORT.json').write_text(json.dumps(dict(game_id='G4BP08',revision=0,font_changes=changes,text=report,
                                                                save_format_changed=False,hardware_tested=False),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Prepared VN test data: {report["messages"]} messages / {report["tables"]} tables. Regenerate textures.pak/pre with the VN Prep CLI.')

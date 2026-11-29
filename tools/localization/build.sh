@@ -6,6 +6,9 @@ export PUEBLO_VARIANT=vi
 export PUEBLO_CLANG_EXTRA="${PUEBLO_CLANG_EXTRA:-} -DRE4_VN_TEXT=1"
 VERSION=${1:-Beta6-VN.3-TEST}
 if [ "${#VERSION}" -gt 17 ]; then echo 'Version label exceeds the 17-character screen field'; exit 2; fi
+mkdir -p dist
+python3 tools/localization/compile_game.py localization/vi/game.json --font-patch localization/fonts/common-p-vn.patch.json --out dist/vn_text.bin --report dist/game-text-report.json
+cp localization/fonts/common-p-vn.patch.json dist/
 bash tools/build.sh --release --version "$VERSION" --jobs "${JOBS:-8}"
 O=build/tree/port/build/3ds-release
 C=build/tree/port/whole/3ds/cia
