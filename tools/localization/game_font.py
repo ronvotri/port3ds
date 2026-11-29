@@ -45,12 +45,17 @@ def main():
     a=p.parse_args()
     if a.baseline.resolve()==a.output.resolve():raise SystemExit('Never overwrite the baseline font')
     raw=a.baseline.read_bytes();info=decode_font(raw)
+    if hashlib.sha256(a.noto.read_bytes()).hexdigest()!='116d06c2b11ceba33ccb3f8c9eb1c86aba3d5761a1199fd37f74e83365e7a53d':
+        raise ValueError('Use the pinned Noto Serif JP SemiBold from tools/fetch_fonts.sh')
     new=Image.new('RGBA',(1024,384));new.paste(info['image'],(0,0));draw=ImageDraw.Draw(new)
     metrics=bytearray(raw[info['widths']:info['widths']+192*2])+bytearray((361-192)*2)
     face=ImageFont.truetype(str(a.noto),23)
     measured=[]
     for glyph,char in sorted(GLYPHS.items()):
         if glyph<3:continue
+        # These four codepoints are absent from the pinned JP face. Preserve their original glyphs,
+        # including PTAS (172); all 101 added Vietnamese characters were checked in its cmap.
+        if glyph in (134,149,150,172):continue
         if glyph>360 or len(char)!=1:raise ValueError('Unexpected Vietnamese glyph map')
         x,y=glyph%32*32,glyph//32*32
         draw.rectangle((x,y,x+31,y+31),fill=(0,0,0,0))
@@ -88,7 +93,7 @@ def main():
     Image.fromarray(info['palette'][indices]).save(a.qa/'gc-vn-font.png')
     report=dict(glyphs=361,original_symbol_indices_preserved=True,regenerated_latin_and_vietnamese_glyphs=len(measured),height=384,width=1024,
                 size=len(result),sha256=hashlib.sha256(result).hexdigest(),font='Noto Serif JP SemiBold; SIL OFL 1.1',
-                original_font_asset_in_public_repository=False,metrics=measured,hardware_tested=False)
+                original_font_asset_in_public_repository=False,preserved_missing_unicode_glyphs=[134,149,150,172],metrics=measured,hardware_tested=False)
     (a.qa/'font-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     # Sparse literal changes only; original symbol artwork is recovered from the owner's baseline.
     operations=[];i=0
