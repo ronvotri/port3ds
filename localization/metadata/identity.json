@@ -1,0 +1,10 @@
+{
+  "application": "PuebloCTR VN",
+  "publisher": "PuebloCTR / Votri Valley",
+  "unique_id": "0xF5656",
+  "title_id": "000400000F565600",
+  "product_code": "CTR-H-PBVN",
+  "data_root": "/3ds/pueblo-vn",
+  "save_format": "upstream memcard.bin; unchanged",
+  "status": "homebrew ID chosen for this project; global uniqueness not guaranteed"
+}

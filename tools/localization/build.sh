@@ -1,0 +1,16 @@
+#!/bin/bash
+# Run in the official build image, after generate_ui.py on a Linux host with fonts/Pillow/numpy.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export PUEBLO_VARIANT=vi
+VERSION=${1:-Beta6-VN.1-UI-TEST}
+bash tools/build.sh --release --version "$VERSION" --jobs "${JOBS:-8}"
+O=build/tree/port/build/3ds-release
+C=build/tree/port/whole/3ds/cia
+bannertool makebanner -i "$C/banner.png" -a "$C/banner.wav" -o "$O/banner.bnr"
+bannertool makesmdh -s "PuebloCTR VN" -l "Votri Valley - Vietnamese UI test, $VERSION" -p "PuebloCTR / Votri Valley" -i "$C/icon.png" -o "$O/icon.smdh"
+makerom -f cia -o "$O/PuebloCTR-VN.cia" -elf "$O/re4.elf" -rsf "$C/PuebloCTR.rsf" -icon "$O/icon.smdh" -banner "$O/banner.bnr" -target t
+/opt/devkitpro/tools/bin/3dsxtool "$O/re4.elf" "$O/PuebloCTR-VN.3dsx" --smdh="$O/icon.smdh"
+mkdir -p dist
+cp "$O/PuebloCTR-VN.cia" "$O/PuebloCTR-VN.3dsx" dist/
+(cd dist && sha256sum PuebloCTR-VN.cia PuebloCTR-VN.3dsx > SHA256SUMS.txt)

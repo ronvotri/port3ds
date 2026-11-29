@@ -1,0 +1,14 @@
+{
+  "release": "v0.1.0-beta6",
+  "commit": "c649886a4af6395e7f96264f04f4910d11be04e0",
+  "submodules": {
+    "external/CubeEvil4": "0fd100af076c6806c06ef17016f4dc98e211597f"
+  },
+  "docker_base": "devkitpro/devkitarm:20260610",
+  "docker_base_digest": "sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5",
+  "llvm": "22.1.8",
+  "devkitARM": "r68",
+  "libctru": "2.7.0",
+  "citro3d": "1.7.1",
+  "checked_date": "2026-11-29"
+}

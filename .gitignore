@@ -1,2 +1,19 @@
 /build/
 .DS_Store
+
+# Local game data and build products must never be distributed through Git.
+/dist/
+/private/
+/work/
+/DELIVERY/
+*.iso
+*.gcm
+*.rvz
+*.cia
+*.3dsx
+*.gci
+*.gcs
+memcard.bin
+settings.bin
+__pycache__/
+*.pyc

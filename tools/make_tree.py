@@ -49,6 +49,8 @@ def main():
     removed = [l.strip() for l in (root / "patches/cubeevil4-removed.txt").read_text().splitlines() if l.strip()]
     for p in removed:
         (out / p).unlink(missing_ok=True)
+    if os.environ.get("PUEBLO_VARIANT") == "vi":
+        subprocess.run([sys.executable, str(root / "tools/localization/apply_variant.py"), str(out)], check=True)
     print(f"make_tree: {out}: CubeEvil4 {base[:8]}, {n} files of PuebloCTR, patch applied, {len(removed)} removed")
 
 
