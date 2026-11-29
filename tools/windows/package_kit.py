@@ -39,7 +39,7 @@ def package(output, downloads, game):
     for name in ['LICENSE','THIRD-PARTY.md']:copy(ROOT/name,name)
     for f in (ROOT/'licenses').rglob('*'):
         if f.is_file():copy(f,Path('licenses')/f.relative_to(ROOT/'licenses'))
-    copy(ROOT/'tools/windows/README.vi.md','DOC-TRUOC-KHI-CHAY.vi.md')
+    (output/'HUONG-DAN.txt').write_text((ROOT/'tools/windows/HUONG-DAN.txt').read_text(encoding='utf-8'),encoding='utf-8-sig')
     (output/'ROMS').mkdir();(output/'ROMS/BO-HAI-ROM-VAO-DAY.txt').write_text('Bỏ đúng 2 ROM Resident Evil 4 GameCube Europe G4BP08 revision 0 vào đây.\nĐủ Disc 1 + Disc 2; nhận .rvz (Zstd/None), .iso, .gcm. Không cần đổi tên.\nQuay ra ngoài và bấm TAO-SD-VIET-HOA.cmd.\n',encoding='utf-8-sig')
     files=[dict(file=f.relative_to(output).as_posix(),size=f.stat().st_size,sha256=sha(f)) for f in sorted(output.rglob('*')) if f.is_file()]
     manifest=dict(build_commit=(game/'COMMIT.txt').read_text().strip(),kit_source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),platform='Windows 10 1903+ / 11 x64',first_run_internet_for_ffmpeg=True,files=files)
