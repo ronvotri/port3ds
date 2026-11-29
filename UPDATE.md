@@ -5,7 +5,7 @@
 3. Tạo update/<release> từ vn. Merge tag upstream vào nhánh này; không reset hoặc force push. Giữ main đồng bộ upstream bằng fast-forward khi có thể, không đưa thay đổi VN vào main.
 4. Update submodule đúng gitlink, rà patches và overlay. Cập nhật upstream-lock.json sau khi kiểm tra thực tế. Nếu anchor overlay đổi, công cụ dừng để người tiếp quản rà soát.
 5. Chạy python3 tools/localization/catalog.py sync. Giữ nguyên bản dịch không đổi; nguồn đổi được lưu history và needs_review; ID mất trở thành obsolete, không bị xóa. Xem localization/metadata/ui-update-report.json.
-6. Rà chuỗi mới/đổi, placeholder/tag, NFC, font coverage và chiều rộng. Không tự chuyển reviewed. Bản catalog game sẽ cần mapping riêng trước khi có thể đồng bộ toàn bộ cốt truyện.
+6. Rà chuỗi mới/đổi, placeholder/tag, NFC, font coverage và chiều rộng. Không tự chuyển reviewed. Catalog game VN.3 dùng mapping Switch/MDT theo source hash, context và German reference; import lại giữ reviewed, đổi nguồn thành needs_review. Không đoán ID di chuyển. Cần dữ liệu đĩa đúng để kiểm lại font và hash; xem docs/SWITCH_IMPORT.vi.md.
 7. Chạy tests, generate_ui, baseline của bản mới và build VN; kiểm artifact, phim và data cục bộ. So sánh save bằng bản sao, không dùng save duy nhất để thử downgrade.
 8. Thử máy thật theo docs/HARDWARE_QA.vi.md. Merge update/* vào vn khi đạt yêu cầu. Tag vn-* chỉ tạo draft release sau CI, không tự phát hành công khai.
 

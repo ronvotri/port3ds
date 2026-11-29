@@ -1,3 +1,17 @@
+# VN.3 — kiểm offline ngày 2026-11-29
+
+- Docker chính thức build CIA/3DSX thành công; Title ID 000400000F565600. Checksum cuối cùng đọc artifact-report.json và COMMIT.txt kèm binary.
+- 16 tests qua, có ASan/UBSan native reader, fallback gói hỏng/font sai, delta source/bounds/hash và FST chỉ đổi 4 byte độ dài.
+- Private integration dùng toàn bộ 208 MDT gốc được chọn/1.279 câu: hash ngữ cảnh và exact words sau wrap đúng, chỉ x0 của block đích đổi, language English không trả nhầm tiếng Việt. ASan/UBSan qua.
+- Catalog nhập 1.279 câu riêng từ nguồn Switch được chủ dự án cho phép; 0 reviewed. Pack 132.274 byte, 0 rejected khi compile. Font 197.504 byte, SHA256 36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d.
+- Dựng/xem 11 màn UI CPU thật 320×240 với credit Việt hóa bởi Votri Valley; mẫu font offline 400×240 có dấu Việt. Không phải ảnh gameplay hoặc console.
+- SD-VN3 tạo riêng từ baseline, font/FST áp lại theo hash; Prep VN đã tái tạo texture pack/pre: 50.109 ảnh nguồn, 10.205 texture riêng, 18.728 key texture/alias, 0 lỗi giải mã; preload 408 file/27.816 key. Không ghi đè baseline/VN.2.
+- Chưa đầy đủ nội dung, chưa thử máy thật/save/load/subtitle timing/Disc 2/Verdugo/playthrough. Xem SWITCH_IMPORT.vi.md và HARDWARE_QA.vi.md.
+
+---
+
+## Bằng chứng lịch sử VN.2 (không dùng checksum này cho VN.3)
+
 # Báo cáo kiểm tra — 2026-11-29
 
 Bản kiểm thử UI, không phải Việt hóa toàn game. Build tag `vn-beta6-ui-test-2`, commit `b642e04abe635f1c8d311256281843e2493c05bd`.

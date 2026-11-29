@@ -15,11 +15,11 @@ bash tools/fetch_fonts.sh
 build/assets-venv/bin/python tools/localization/generate_ui.py
 build/assets-venv/bin/python tools/localization/generate_branding.py
 docker build -t puebloctr-build docker
-docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.2-UI'
+docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.3-TEST'
 python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
 ```
 
-Kết quả: dist/PuebloCTR-VN.cia, PuebloCTR-VN.3dsx, SHA256SUMS.txt. generate_ui tạo build/vn-ui_assets.h; make_tree chỉ áp overlay VN khi PUEBLO_VARIANT=vi. Font tải từ tag cố định và kiểm SHA256 theo công cụ upstream. CI thực hiện cùng quy trình, không có dữ liệu game.
+Kết quả: dist/PuebloCTR-VN.cia, PuebloCTR-VN.3dsx, vn_text.bin, common-p-vn.patch.json, game-text-report.json và SHA256SUMS.txt. Gói chữ không chạy với font gốc: tạo SD mới theo docs/SWITCH_IMPORT.vi.md và tạo lại texture pack/pre. Build entry bật RE4_VN_TEXT cho hook runtime. generate_ui tạo build/vn-ui_assets.h; make_tree chỉ áp overlay VN khi PUEBLO_VARIANT=vi. Font tải từ tag cố định và kiểm SHA256 theo công cụ upstream. CI thực hiện cùng quy trình, không có dữ liệu game.
 
 ## Baseline
 
@@ -38,3 +38,13 @@ build/prep-cli/puebloprep-cli --in DISC1.rvz --in DISC2.rvz --check /PRIVATE/SD-
 ```
 
 GUI: dùng tools/build_puebloprep.sh linux|windows VERSION trên Linux theo upstream; SDL release-3.4.16, ImGui v1.92.9b. Đây là bước khác với CLI đã tự build và kiểm tra. Không chạy file bị cảnh báo.
+
+CLI VN (chạy sau generate_ui/generate_branding ở trên) dùng root `/3ds/pueblo-vn`. Không dùng `--in` khi chỉ tái tạo texture sau khi installer đã áp font, vì đọc lại ROM sẽ phục hồi font gốc:
+
+```bash
+PUEBLO_VARIANT=vi python3 tools/make_tree.py external/CubeEvil4 . build/prep-vn-tree
+cmake -S build/prep-vn-tree/port/puebloprep -B build/prep-vn3-cli -G Ninja -DCMAKE_BUILD_TYPE=Release -DPUEBLOPREP_VERSION=Beta6-VN.3
+cmake --build build/prep-vn3-cli -j 6
+# Tạo SD bằng install_game_data.py trước; xem docs/SWITCH_IMPORT.vi.md.
+build/prep-vn3-cli/puebloprep-cli --out /PRIVATE/SD-VN3 --textures
+```

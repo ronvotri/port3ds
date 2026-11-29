@@ -7,7 +7,7 @@ Ghi mẫu máy, Luma, phiên bản port, SHA artifact, khu vực/revision dữ l
 - [ ] Dấu Việt đọc rõ: ă â đ ê ô ơ ư, sắc/huyền/hỏi/ngã/nặng, cả chữ hoa; không cắt dấu hoặc chồng hàng.
 - [ ] Tất cả trang Màn hình/Điều khiển/Gian lận, gán nút 4 trang, chọn vũ khí, sửa túi, vứt đồ Có/Không.
 - [ ] Đổi English/vi, thoát mở lại và giữ lựa chọn; startup cảnh báo dùng tiếng Việt.
-- [ ] Phim mở đầu có hình/tiếng đồng bộ, không treo. Subtitles gốc chưa Việt hóa.
+- [ ] Phim mở đầu có hình/tiếng đồng bộ, không treo. VN.3: bật phụ đề, kiểm 10 câu phim mở đầu và cảnh ông già; xác nhận tiếng Việt, dấu, ngắt dòng và đồng bộ, không suy ra từ video decode offline.
 - [ ] Save tại máy chữ, thoát, mở và load; cập nhật CIA cùng Title ID vẫn giữ save; phục hồi bản sao.
 - [ ] Map, tầng, mề đay, túi cảm ứng, lắp đạn/ghép đồ, D-pad hoạt động.
 - [ ] Đối chiếu baseline tại cùng save khi có lỗi.
