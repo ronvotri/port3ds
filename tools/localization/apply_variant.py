@@ -123,6 +123,20 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     }
 #endif''')
     prep = tree / 'port/puebloprep/puebloprep.cpp'
+    idtex = tree / 'src/game/id_tex.cpp'
+    replace_once(idtex, '#include "gx.h"', '#include "gx.h"\n#include "global.h"\n#include "main.h"')
+    replace_once(idtex, '    GXLoadTexObj(tex, 0);', '''#if defined(__3DS__) && defined(RE4_VN_TEXT)
+    const bool vnTitleLabel = pSys && pSys->language == 4 && StaFlagChk(pG, STA_TITLE) &&
+        (id == 164 || id == 165 || id == 189 || id == 223 || id == 161 ||
+         id == 162 || id == 170 || id == 187 || id == 188);
+    if (vnTitleLabel) {
+        // Keep the original texture object intact: only this title-label draw uses point sampling.
+        GXTexObj sharp = *tex;
+        GXInitTexObjLOD(&sharp, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXLoadTexObj(&sharp, 0);
+    } else
+#endif
+    GXLoadTexObj(tex, 0);''')
     replace_once(prep, 'void makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)',
                  'std::string gVnOpeningCard;\n\nvoid makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)')
     replace_once(prep, 'if (fileSize(mvd, &mvdBytes) && mvdBytes > 32 && fileSize(pcm, &pcmBytes) && pcmBytes > 0) {',
