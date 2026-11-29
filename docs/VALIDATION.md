@@ -1,3 +1,16 @@
+# VN.4 — kiểm offline ngày 2026-11-29
+
+- Catalog 3.229/3.229 bản ghi, 284 bảng có nội dung; 0 unresolved/rejected, reviewed=0. Pack 325.434 byte. Chi tiết coverage: localization/metadata/vn4-coverage.json.
+- 26 tests Linux đạt; native ASan/UBSan kiểm đủ 284 bảng MDT nguồn thật/3.229 câu, exact words sau wrap, context hash, chỉ stamp x0 và fallback ngôn ngữ gốc.
+- Audit layout: tối đa 600 đơn vị font, 8 dòng/trang, không có mục vượt ngưỡng. Các dòng cuối một từ bị đánh dấu đều là placeholder aaa của nguồn. Mẫu font thực 400×240 đã xem offline.
+- Delta 133 spec/394 binding/37 biến thể tệp áp vào 74 tệp hai đĩa. Đối chiếu từng byte xác nhận chỉ 1.349.456 byte texel trong các texture đã chọn thay đổi; header/palette/offset/MDT giữ nguyên. Font và FST khớp delta, FST chỉ đổi độ dài font.
+- Prep VN.4: 50.109 ảnh nguồn, 10.222 texture riêng, 18.745 texture/mip key, 0 lỗi giải mã; preload 408 tệp/27.812 key. Cache và manifest SD mới đã cập nhật, baseline/VN.3 giữ nguyên.
+- CI/hash binary cuối được bổ sung sau build, đọc COMMIT.txt và artifact-report.json đi kèm. Không dùng hash VN.3 dưới đây cho VN.4.
+- Chưa kiểm console, save/load, timing phụ đề, toàn bộ nhánh gameplay, Disc 2 hoặc Verdugo. Checklist: docs/HARDWARE_QA.vi.md.
+
+---
+
+## Lịch sử VN.3
 # VN.3 — kiểm offline ngày 2026-11-29
 
 - CI [46275095311](https://github.com/ronvotri/port3ds/actions/runs/46275095311): build và draft-release success; tag `vn-beta6-story-test-3-layout1`, commit `6a9b1c57df58c39650b783bb622a9731f3ee22e3`.

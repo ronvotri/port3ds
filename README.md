@@ -2,13 +2,13 @@
 
 Port Resident Evil 4 cho **New 3DS / New 2DS XL**, dựa trên [PuebloCTR](https://github.com/lonelyversemaker/PuebloCTR) và [CubeEvil4](https://github.com/Andiweli/CubeEvil4-Android).
 
-**Bản thử Beta6-VN.3-TEST: 180 chuỗi UI màn dưới và 1.279 câu từ bản dịch Switch của Votri Valley, kèm font Việt màn trên. Chưa dịch đủ menu/tài liệu/vật phẩm và chưa kiểm thử trên máy thật.** Không gọi đây là bản hoàn chỉnh hoặc 100%.
+**Beta6-VN.4-TEST đã phủ 3.229/3.229 bản ghi của bộ trích xuất, gồm menu, tên/mô tả vật phẩm, tài liệu, liên lạc, phụ đề và các biến thể cảnh; kèm 116 nhãn ảnh, 17 hình hướng dẫn và 180 chuỗi UI màn dưới. Chưa kiểm trên máy thật hoặc playthrough.** Số liệu gồm bản ghi dùng chung, tên riêng và placeholder gốc; không lấy số bản ghi làm tỷ lệ trải nghiệm đã nghiệm thu.
 
 Repository công khai: https://github.com/ronvotri/port3ds — nhánh `main` giữ upstream, nhánh `vn` phát triển tiếng Việt. Không chứa ROM hoặc dữ liệu game. Bạn cần hai đĩa GameCube cùng khu vực/revision. Bộ dữ liệu cục bộ hiện có: Europe G4BP08, revision 0, đĩa 1 và 2.
 
 Tài liệu: [BUILD](BUILD.md), [INSTALL](docs/INSTALL.vi.md), [UPDATE](UPDATE.md), [LOCALIZATION](LOCALIZATION.md), [HANDOVER](HANDOVER.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [tiến độ](docs/PROGRESS.md).
 
-Chi tiết chuyển đổi, phạm vi và cách tạo dữ liệu SD: [Switch → 3DS](docs/SWITCH_IMPORT.vi.md). **Việt hóa bởi Votri Valley**; bản dịch Switch cũ do chủ dự án cùng team thực hiện, được cho phép dùng lại.
+Chi tiết bản đầy đủ theo kiểm kê và cách tạo SD: [VN.4](docs/VN4.vi.md). Nguồn nhập giai đoạn đầu: [Switch → 3DS](docs/SWITCH_IMPORT.vi.md). **Việt hóa bởi Votri Valley**; bản dịch Switch cũ do chủ dự án cùng team thực hiện, được cho phép dùng lại.
 
 ## Ghi công và giấy phép
 

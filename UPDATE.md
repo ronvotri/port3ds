@@ -1,3 +1,7 @@
+# VN.4 hiện tại
+
+Quy trình đầy đủ: [docs/VN4.vi.md](docs/VN4.vi.md). Catalog hiện tại 3.229/3.229 bản ghi, 284 bảng, 133 spec menu/ảnh hướng dẫn; runtime khóa source/context/font, alias cảnh khóa bằng chứng. Khi nguồn đổi phải giải lại dữ liệu cục bộ, kiểm hash/control và tạo lại delta/menu cache. Không tái dùng alias nếu bằng chứng không khớp. Các mục VN.3 bên dưới là lịch sử.
+
 # Cập nhật upstream
 
 1. Sao lưu memcard.bin, settings.bin và cấu hình từ /3ds/pueblo-vn. Lưu checksum; không ghi đè bản gốc.

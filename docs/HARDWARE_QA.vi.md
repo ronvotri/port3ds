@@ -1,3 +1,10 @@
+# Kiểm thêm cho VN.4
+
+- Mở toàn bộ menu Options, shop, map, inventory, kết quả và chế độ phụ; kiểm chữ texture không sót/đè icon.
+- Đọc tài liệu dài, tiêu đề động và mô tả vật phẩm; tên một dòng, dấu không cắt, trang không đè nút.
+- Kiểm ảnh hướng dẫn, màn terminal và 43 cảnh biến thể/trang phục trong lượt chơi phù hợp.
+- Ghi ảnh/video, phiên bản và COMMIT.txt khi báo lỗi. Chưa có kết quả console cho VN.4.
+
 # Checklist New 3DS
 
 Ghi mẫu máy, Luma, phiên bản port, SHA artifact, khu vực/revision dữ liệu, SD và cách cài. Bắt đầu từ save bản sao.

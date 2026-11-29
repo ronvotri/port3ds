@@ -1,5 +1,14 @@
 # Changelog
 
+## Beta6-VN.4-TEST — 2026-11-29
+
+- Phủ 3.229/3.229 bản ghi trong 284 bảng MDT có nội dung; 7 bảng rỗng không cần gói chữ. Bổ sung menu, vật phẩm, toàn bộ 157 trang/tiêu đề tài liệu, codec và nội dung thiếu.
+- 116 nhãn ảnh menu/HUD và 17 hình hướng dẫn được Việt hóa bằng Noto OFL, giữ kích thước/header/offset archive. Đã tạo lại texture cache từ dữ liệu mới.
+- Đồng bộ 43 biến thể cảnh/323 câu bằng mapping trang phục upstream hoặc hash lệnh phát thoại + ID phụ đề; giữ thời gian cảnh đích và các mã điều khiển chức năng.
+- Giữ tên vật phẩm một dòng; giữ ngắt dòng tiêu đề mô tả, cân dòng hội thoại/tài liệu. 26 tests và native integration 284 bảng/3.229 câu đạt.
+- Đây là bản full theo dữ liệu đã kiểm kê; chưa nghiệm thu console/playthrough, không tự nhận đã sửa lỗi upstream.
+
+
 ## Beta6-VN.3-TEST — 2026-11-29 (partial story test)
 
 - Nhập 1.279 câu từ bản Switch được chủ dự án cho phép, khóa nguồn theo ngữ cảnh/MDT và control; không sửa archive gameplay.

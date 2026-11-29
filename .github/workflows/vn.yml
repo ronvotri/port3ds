@@ -71,4 +71,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" artifact/dist/* --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --title "$GITHUB_REF_NAME" \
-            --notes 'Votri Valley Vietnamese menu, items, files and story text TEST. Includes sparse menu texture/font deltas; original discs required. See coverage and unresolved legacy-source records in HANDOVER.md. Console gameplay remains unverified. No ROM or full original game assets included.'
+            --notes 'Votri Valley Vietnamese menu, items, files and story text TEST. Includes sparse menu texture/font deltas; original discs required. See full extracted-record coverage and remaining hardware QA in docs/VN4.vi.md. Console gameplay remains unverified. No ROM or full original game assets included.'

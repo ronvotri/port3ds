@@ -18,3 +18,5 @@ memcard.bin
 settings.bin
 __pycache__/
 *.pyc
+
+/puebloprep.log

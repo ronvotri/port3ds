@@ -14,3 +14,5 @@
 
 PuebloCTR ships no game data. The game's files, textures and movies are made on the player's computer by PuebloPrep from
 the player's own discs.
+
+VN.4 dùng cùng font Noto Serif JP (OFL) đã khóa SHA cho nhãn menu/HUD và ảnh hướng dẫn. Public texture patch chỉ chứa thay đổi pixel được tạo lại trong vùng chữ; không phát hành archive/ảnh game gốc.

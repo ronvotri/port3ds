@@ -1,4 +1,6 @@
-# Chuyển bản dịch Switch sang GameCube/3DS — VN.3
+# Chuyển bản dịch Switch sang GameCube/3DS — lịch sử VN.3
+
+Bản hiện tại VN.4 đã bổ sung toàn bộ bảng văn bản hợp lệ và ảnh menu/hướng dẫn theo kiểm kê. Đọc [VN4.vi.md](VN4.vi.md); những giới hạn số lượng dưới đây mô tả giai đoạn VN.3.
 
 Nguồn do chủ dự án cung cấp cục bộ, xác nhận là bản dịch cũ của mình cùng team và cho phép dùng lại. Ghi công theo yêu cầu: **Việt hóa bởi Votri Valley**. Dòng này hiện ở chân màn hình Settings tại tiêu đề; không sửa ảnh nền game gốc. Không đưa thư mục Switch, archive, DDS, FNT gốc hoặc ROM lên GitHub.
 

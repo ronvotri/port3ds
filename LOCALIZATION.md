@@ -1,3 +1,7 @@
+# VN.4 hiện tại
+
+Quy trình đầy đủ: [docs/VN4.vi.md](docs/VN4.vi.md). Catalog hiện tại 3.229/3.229 bản ghi, 284 bảng, 133 spec menu/ảnh hướng dẫn; runtime khóa source/context/font, alias cảnh khóa bằng chứng. Khi nguồn đổi phải giải lại dữ liệu cục bộ, kiểm hash/control và tạo lại delta/menu cache. Không tái dùng alias nếu bằng chứng không khớp. Các mục VN.3 bên dưới là lịch sử.
+
 # Kiến trúc Việt hóa
 
 Catalog UI: localization/vi/ui.json, UTF-8 NFC. Mỗi chuỗi có ID ui.<tên enum upstream>, resource/key, source_language/source, SHA256 nguồn, translation, status, context, font/size/spacing và review_notes. Trạng thái: untranslated, translated, reviewed, needs_review, obsolete. Hash nhận diện nội dung; ID tên enum không phụ thuộc dòng hoặc offset. Công cụ chỉ phân tích AST whitelist các bảng của ui_assets.py, không chạy generator khi trích xuất.
