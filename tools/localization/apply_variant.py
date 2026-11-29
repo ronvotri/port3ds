@@ -64,6 +64,7 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     const char* v = lang == CFG_LANGUAGE_DE''')
     setup = tree / 'port/whole/3ds/setup_3ds.cpp'
     ids = tree / 'src/game/id_sys.cpp'
+    replace_once(ids, '#include "global.h"', '#include "global.h"\n#include "main.h"')
     replace_once(ids, 'void IdCalcVertex(ID_UNIT* u)\n{', '''void IdCalcVertex(ID_UNIT* u)
 {
 #if defined(__3DS__) && defined(RE4_VN_TEXT)
