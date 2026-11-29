@@ -12,6 +12,31 @@ sys.path.insert(0,str(ROOT/'tools/localization'))
 import re4_text as text
 from compile_game import compile_pack, safe_message, wrap
 from import_switch import controls, fnv, canonical
+from install_game_data import apply_font, update_fst
+import base64
+import hashlib
+
+
+class LocalDataSafety(unittest.TestCase):
+    def test_fst_changes_only_the_font_length(self):
+        # Root, font directory, one font file, unrelated file; offsets must remain intact.
+        fst=struct.pack('>12I',0x1000000,0,4,0x1000001,0,3,6,0x123400,100,19,0x567800,80)+b'\0font\0common_p.fnt\0other.bin\0'
+        changed,index=update_fst(fst,'font/common_p.fnt',197504)
+        self.assertEqual(index,2)
+        self.assertEqual(changed[:32],fst[:32])
+        self.assertEqual(changed[36:],fst[36:])
+        self.assertEqual(struct.unpack_from('>I',changed,32)[0],197504)
+        with self.assertRaises(ValueError):update_fst(fst,'font/missing.fnt',10)
+
+    def test_font_delta_checks_source_bounds_and_result(self):
+        source=b'original';target=b'original-new'
+        patch=dict(source_sha256=hashlib.sha256(source).hexdigest(),target_sha256=hashlib.sha256(target).hexdigest(),
+                   target_size=len(target),operations=[[8,base64.b64encode(b'-new').decode()]])
+        self.assertEqual(apply_font(source,patch),target)
+        with self.assertRaises(ValueError):apply_font(b'different',patch)
+        with self.assertRaises(ValueError):apply_font(source,dict(patch,target_size=230689))
+        with self.assertRaises(ValueError):apply_font(source,dict(patch,operations=[[12,'YQ==']]))
+        with self.assertRaises(ValueError):apply_font(source,dict(patch,target_sha256='0'*64))
 
 
 class TextFormats(unittest.TestCase):
