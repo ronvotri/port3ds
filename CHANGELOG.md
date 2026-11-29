@@ -29,3 +29,9 @@
 - Thêm vi vào renderer màn hình dưới, overlay engine có kiểm anchor và quy trình tái tạo.
 - Tách Title ID 000400000F565600, dữ liệu/save/settings tại /3ds/pueblo-vn; giữ save format upstream.
 - Thêm CI và tài liệu tiếp quản; chưa dịch story và chưa thử máy thật.
+# Beta6-VN.5-TEST — chữ menu rõ và phim mở đầu
+
+- Menu chính và chọn độ khó dùng chung phông Sans Bold, tăng stroke, phóng 1,5×, canh giữa và giãn hàng; chữ trắng có viền đen, mục chọn màu vàng. Điều kiện runtime dùng French=4, khác với block MDT=2.
+- Thay “Six years later…” bằng “6 năm sau…” trong phim mở đầu; giữ 2.278 khung hình và cùng thời lượng.
+- Ba bộ riêng: Windows một nút có TXT, SD làm sẵn riêng và cập nhật từ VN.4 giữ save/cấu hình. Các thay đổi dữ liệu cần chép thư mục 3ds kèm cài CIA mới.
+

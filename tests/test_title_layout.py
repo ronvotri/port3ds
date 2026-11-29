@@ -39,14 +39,17 @@ void IdShimmerTrans(ID_UNIT*,int,int){}
 '''
             checks='''int main(){ID_UNIT u;IdCalcVertex(&u);
 assert(std::fabs((u.ver[0].y-u.ver[2].y)-21.0f)<0.001f);
+assert(std::fabs((u.ver[1].x-u.ver[0].x)-196.5f)<0.001f);
 assert(u.ver[0].y-u.ver[2].y<30);assert(u.size_H==14);assert(u.size_W==131);
 IdCalcVertex(&u);assert(u.size_H==14);assert(u.ver[0].y-u.ver[2].y<30);
 u.classNo=40;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
 u.classNo=41;systemState.language=1;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
 systemState.language=4;u.size_H=360;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==360);
-u.size_H=14;u.markNo=2;selectedUnit.be_flag=0;IdGeneralTrans(&u);
+u.size_H=14;u.vtxType=1;u.mat[0][3]=-34;u.mat[1][3]=-58;IdCalcVertex(&u);u.markNo=2;selectedUnit.be_flag=0;IdGeneralTrans(&u);
 assert(draws.size()==5);for(int i=0;i<4;i++)assert(draws[i].col[0]==0 && draws[i].col[3]==255);
 assert(draws.back().col[0]==255 && draws.back().col[1]==255 && draws.back().col[3]==255);
+assert(std::fabs(draws.back().mat[0][3]+(draws.back().ver[0].x+draws.back().ver[1].x)/2)<0.001f);
+assert(draws.back().mat[1][3]==-48);assert(u.mat[0][3]==-34 && u.mat[1][3]==-58);
 assert(u.col[0]==128 && u.col[3]==128);draws.clear();selectedUnit.be_flag=8;IdGeneralTrans(&u);assert(draws.empty());
 u.markNo=1;IdGeneralTrans(&u);assert(draws.size()==5);assert(draws.back().col[0]==255 && draws.back().col[1]==220 && draws.back().col[2]==100);
 }'''
