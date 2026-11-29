@@ -9,11 +9,13 @@ git clone --recursive --branch vn https://github.com/ronvotri/port3ds.git
 cd port3ds
 python3 tools/localization/catalog.py validate
 python3 -m unittest discover -s tests -v
+python3 -m venv build/assets-venv
+build/assets-venv/bin/pip install -r tools/requirements-assets.txt
 bash tools/fetch_fonts.sh
-python3 tools/localization/generate_ui.py
-python3 tools/localization/generate_branding.py
+build/assets-venv/bin/python tools/localization/generate_ui.py
+build/assets-venv/bin/python tools/localization/generate_branding.py
 docker build -t puebloctr-build docker
-docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.1-UI'
+docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.2-UI'
 python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
 ```
 

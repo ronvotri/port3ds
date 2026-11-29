@@ -24,11 +24,11 @@ jobs:
           python3 -m unittest discover -s tests -v
       - name: Generate Vietnamese bitmaps
         run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-pil python3-numpy
+          python3 -m venv build/assets-venv
+          build/assets-venv/bin/pip install -r tools/requirements-assets.txt
           bash tools/fetch_fonts.sh
-          python3 tools/localization/generate_ui.py
-          python3 tools/localization/generate_branding.py
+          build/assets-venv/bin/python tools/localization/generate_ui.py
+          build/assets-venv/bin/python tools/localization/generate_branding.py
       - name: Official build environment
         run: docker build -t puebloctr-build docker
       - name: Build CIA and 3DSX
@@ -37,7 +37,7 @@ jobs:
           set -o pipefail
           mkdir -p dist
           docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c \
-            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.1-UI"' 2>&1 | tee build-vn.log
+            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.2-UI"' 2>&1 | tee build-vn.log
           python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
           git rev-parse HEAD > dist/COMMIT.txt
           cp localization/metadata/upstream-lock.json dist/

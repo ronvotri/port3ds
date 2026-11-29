@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PUEBLO_VARIANT=vi
-VERSION=${1:-Beta6-VN.1-UI}
+VERSION=${1:-Beta6-VN.2-UI}
 if [ "${#VERSION}" -gt 17 ]; then echo 'Version label exceeds the 17-character screen field'; exit 2; fi
 bash tools/build.sh --release --version "$VERSION" --jobs "${JOBS:-8}"
 O=build/tree/port/build/3ds-release
