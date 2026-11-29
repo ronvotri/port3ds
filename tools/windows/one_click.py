@@ -129,7 +129,7 @@ def finalize_manifest(output, build):
     root = output / '3ds/pueblo-vn'
     for entry in data['files']:
         actual = root / entry['file']
-        if entry['file'] in ('textures.pak', 'textures.pre'):
+        if entry['file'] in ('textures.pak', 'textures.pre', 'movie/opening.mvd', 'movie/opening.pcm'):
             entry.update(size=actual.stat().st_size, sha256=sha256(actual))
         elif actual.stat().st_size != entry['size'] or sha256(actual) != entry['sha256']:
             raise PreparationError(f'Du lieu khong khop manifest: {entry["file"]}')
@@ -176,7 +176,7 @@ def main():
             run([sys.executable,'-X','utf8',ROOT/'tools/localization/install_game_data.py',baseline,vn,
                  '--catalog',ROOT/'localization/vi/game.json','--font-patch',ROOT/'localization/fonts/common-p-vn.patch.json',
                  '--texture-patch',ROOT/'localization/textures/menu-vn.patch.json'],work,log)
-            print('[5/6] Tao lai texture Viet hoa...', flush=True)
+            print('[5/6] Cap nhat menu va phim Viet hoa...', flush=True)
             run([ROOT/'tools/windows/puebloprep-vn-cli.exe','--out',vn,'--textures','--movies',
                  '--opening-card',ROOT/'localization/movies/opening-card-vn.png','--ffmpeg',ffmpeg],work,log)
             print('[6/6] Kiem tra va chuan bi thu muc chep vao the...', flush=True)

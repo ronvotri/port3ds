@@ -107,7 +107,7 @@ def main():
         if entry['file'] in modified:
             data=(root/entry['file']).read_bytes();entry.update(size=len(data),sha256=hashlib.sha256(data).hexdigest())
     manifest['files'].append(dict(file='vn_text.bin',size=len(pack),sha256=hashlib.sha256(pack).hexdigest()))
-    manifest['localization']='Votri Valley VN.4 test; font/FST and menu texels modified; archive sizes/MDT/offsets preserved'
+    manifest['localization']='Votri Valley Vietnamese test data; font/FST and menu texels modified; archive sizes/MDT/offsets preserved'
     manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
     (a.output/'VN-DATA-REPORT.json').write_text(json.dumps(dict(game_id='G4BP08',revision=0,font_changes=changes,menu_texture_changes=texture_changes,text=report,
                                                                save_format_changed=False,hardware_tested=False),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
