@@ -1,3 +1,14 @@
+# Bộ Windows một nút — 2026-11-30
+
+- Đã chạy quy trình native Windows từ hai RVZ Europe G4BP08 revision 0 tới CHEP_VAO_THE: giải hai đĩa, tạo texture, chuyển đủ 9 phim/9 track âm thanh, áp font/menu/chữ và tái tạo cache.
+- Python embedded có chữ ký hợp lệ của Python Software Foundation; FFmpeg tải trực tiếp, kiểm SHA256 trước khi chạy. Hai Prep EXE tự build từ nguồn và nhúng manifest UTF-8; chỉ phụ thuộc DLL hệ thống KERNEL32/msvcrt.
+- Chạy thật trong đường dẫn có dấu Việt, dấu cách và ký tự &; nhận đĩa theo header, không theo tên tệp. Đã sửa việc truyền chế độ UTF-8 cho Python con. 29 tests Linux đạt.
+- Đủ 2.635 tệp khớp manifest. Font/FST hai đĩa, vn_text.bin, textures.pak/pre khớp SHA256 với bộ VN.4 Linux đã chốt; 74 tệp menu khớp target SHA. ROM gốc giữ SHA ban đầu.
+- File CMD mở từ thư mục khác vẫn đúng đường dẫn, từ chối thiếu ROM; chặn chạy đồng thời; chạy lại sau hoàn tất từ chối ghi đè, toàn bộ kết quả giữ nguyên hash.
+- ZIP Windows 65 tệp, 25.667.963 byte, SHA256 `f7b49dc53ec68fe4d9f18aa70d741e4781d03442ce6530c8c5b9264bbe07fb47`. Không có ROM, SD game, save hoặc FFmpeg cache. Chi tiết: localization/metadata/windows-oneclick-validation.json. Binary game vẫn là build VN.4 bên dưới; đây là kiểm công cụ chuẩn bị SD, không phải gameplay máy thật.
+
+---
+
 # VN.4 — kiểm offline ngày 2026-11-29
 
 - Catalog 3.229/3.229 bản ghi, 284 bảng có nội dung; 0 unresolved/rejected, reviewed=0. Pack 325.434 byte. Chi tiết coverage: localization/metadata/vn4-coverage.json.

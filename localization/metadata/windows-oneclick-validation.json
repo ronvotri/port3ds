@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-30",
+  "os": "Windows-11-10.0.26300-SP0",
+  "game_build_commit": "ca7dc8fc8d61f3bed1d93b22d4941bb648bc1f57",
+  "kit_source_commit": "09239f510810a98f4861fbf968ecef055825edfc",
+  "native_windows_end_to_end": true,
+  "input_formats_e2e": [
+    "RVZ Zstd"
+  ],
+  "unit_tests": 29,
+  "path_with_vietnamese_spaces_and_ampersand": true,
+  "embedded_python_no_installed_runtime_required": true,
+  "python_authenticode_signer": "Python Software Foundation (Valid)",
+  "ffmpeg_download_sha256_verified": true,
+  "movies": 9,
+  "audio_tracks": 9,
+  "sd_manifest_files": 2635,
+  "all_sd_manifest_sha256_matched": true,
+  "menu_asset_files_verified": 74,
+  "reference_linux_output_matches": [
+    {
+      "file": "vn_text.bin",
+      "size": 325434,
+      "sha256": "6e178fa86a5bd73d3625cc5d56670a86041789d76242d5cfdd282b9b32ab9f41"
+    },
+    {
+      "file": "textures.pak",
+      "size": 344956400,
+      "sha256": "473c196875744c708181ac53f8b29ce5576df30c119e15e8f88be8701e4adb15"
+    },
+    {
+      "file": "textures.pre",
+      "size": 227408,
+      "sha256": "de4dbd23fd8752dbee000aa360a74bf4f4a8415b1a3a9bdc42586a0b29e7cc7a"
+    },
+    {
+      "file": "data/disc0/files/font/common_p.fnt",
+      "size": 197504,
+      "sha256": "36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d"
+    },
+    {
+      "file": "data/disc0/sys/fst.bin",
+      "size": 30312,
+      "sha256": "1d4cfeacef4bfdc118d80cadf9a2ab66a930accdd8b69a2c8193f1d732b92151"
+    },
+    {
+      "file": "data/disc1/files/font/common_p.fnt",
+      "size": 197504,
+      "sha256": "36e18e4a60a6cc69646cdc3c8d1e71591f416f9fbbcf4fea0b56c3e227fdc25d"
+    },
+    {
+      "file": "data/disc1/sys/fst.bin",
+      "size": 29174,
+      "sha256": "008461311a11984dce2e9359d81c5cd0149883178805bd481f3928c29a8f4b08"
+    }
+  ],
+  "original_rom_hashes_preserved": true,
+  "batch_entry_missing_rom_safe": true,
+  "concurrent_launch_refused": true,
+  "existing_output_refused_and_unchanged": true,
+  "console_hardware_tested": false
+}
