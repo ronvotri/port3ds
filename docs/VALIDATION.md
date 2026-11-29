@@ -5,7 +5,10 @@
 - Audit layout: tối đa 600 đơn vị font, 8 dòng/trang, không có mục vượt ngưỡng. Các dòng cuối một từ bị đánh dấu đều là placeholder aaa của nguồn. Mẫu font thực 400×240 đã xem offline.
 - Delta 133 spec/394 binding/37 biến thể tệp áp vào 74 tệp hai đĩa. Đối chiếu từng byte xác nhận chỉ 1.349.456 byte texel trong các texture đã chọn thay đổi; header/palette/offset/MDT giữ nguyên. Font và FST khớp delta, FST chỉ đổi độ dài font.
 - Prep VN.4: 50.109 ảnh nguồn, 10.222 texture riêng, 18.745 texture/mip key, 0 lỗi giải mã; preload 408 tệp/27.812 key. Cache và manifest SD mới đã cập nhật, baseline/VN.3 giữ nguyên.
-- CI/hash binary cuối được bổ sung sau build, đọc COMMIT.txt và artifact-report.json đi kèm. Không dùng hash VN.3 dưới đây cho VN.4.
+- CI [46283304502](https://github.com/ronvotri/port3ds/actions/runs/46283304502) success; tag `vn-beta6-full-test-4`, build commit `ca7dc8fc8d61f3bed1d93b22d4941bb648bc1f57`. Artifact ZIP SHA256 `3383324a14beb01c911abedf37547edc8eb084c79c3e9edc704b1e133c7238f7`.
+- PuebloCTR-VN.cia SHA256 `99066aa98d466174ba70fba781846db380c33d1503344c01b2ccfd8ee8c07c81`.
+- PuebloCTR-VN.3dsx SHA256 `48f612e7c389fe4f9b0b7c941563cb5ad27bfeda2007052ba5ea5bc13d2c359c`.
+- Pack SHA256 `6e178fa86a5bd73d3625cc5d56670a86041789d76242d5cfdd282b9b32ab9f41`. Toàn bộ 2.635 tệp SD/3.340.853.907 byte khớp manifest. Đọc COMMIT.txt và artifact-report.json đi kèm; không dùng hash VN.3 dưới đây cho VN.4.
 - Chưa kiểm console, save/load, timing phụ đề, toàn bộ nhánh gameplay, Disc 2 hoặc Verdugo. Checklist: docs/HARDWARE_QA.vi.md.
 
 ---

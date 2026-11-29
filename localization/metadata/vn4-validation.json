@@ -1,0 +1,60 @@
+{
+  "build_commit": "ca7dc8fc8d61f3bed1d93b22d4941bb648bc1f57",
+  "tag": "vn-beta6-full-test-4",
+  "ci": "https://github.com/ronvotri/port3ds/actions/runs/46283304502",
+  "ci_result": "success",
+  "artifact_id": 15319360630,
+  "artifact_zip_sha256": "3383324a14beb01c911abedf37547edc8eb084c79c3e9edc704b1e133c7238f7",
+  "translation_author": "Votri Valley",
+  "credit": "Việt hóa bởi Votri Valley",
+  "translation_messages": 3229,
+  "tables": 284,
+  "reviewed": 0,
+  "tests": 26,
+  "native_actual_source_tables": 284,
+  "native_actual_source_messages": 3229,
+  "asan_ubsan": true,
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7487424,
+      "sha256": "99066aa98d466174ba70fba781846db380c33d1503344c01b2ccfd8ee8c07c81",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7457792
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13052920,
+      "sha256": "48f612e7c389fe4f9b0b7c941563cb5ad27bfeda2007052ba5ea5bc13d2c359c",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "layout": {
+    "messages": 3229,
+    "max_prose_width_units": 600,
+    "max_page_lines": 8,
+    "possible_layout_review": [],
+    "hardware_tested": false,
+    "source_placeholder_single_word_flags": 96
+  },
+  "assets": {
+    "asset_files": 74,
+    "changed_bytes": 1349456,
+    "only_selected_base_level_texels_changed": true,
+    "headers_palettes_offsets_mdt_untouched": true,
+    "font_and_fst_verified": true,
+    "hardware_tested": false
+  },
+  "sd": {
+    "files": 2635,
+    "bytes": 3340853907,
+    "all_sha256_matched": true,
+    "texture_cache_regenerated": true,
+    "hardware_tested": false
+  },
+  "hardware_tested": false,
+  "playthrough_tested": false,
+  "community_zip_has_original_game_assets": false
+}
