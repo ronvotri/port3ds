@@ -21,4 +21,4 @@ Linux baseline: /root/puebloctr/baseline. Linux VN: /root/puebloctr/PuebloCTR-VN
 
 Ưu tiên tiếp: kiểm UI TEST trên New 3DS, khảo sát atlas common_p.fnt và bảng glyph bằng dữ liệu gốc; trích MDT kèm control words nguyên vẹn; xây roundtrip archive/font trước khi dịch hàng loạt. Ghi rõ nguồn và ngữ cảnh từng câu. Lỗi Verdugo thuộc upstream, cần thử có log và save bản sao.
 
-Bản UI cuối của giai đoạn nền tảng: tag vn-beta6-ui-test-1 / 65243b1f4350bd4dc4a84197a14a0ab43566b83a. CI và draft release đã thành công. Xem docs/VALIDATION.md để biết checksum, giới hạn và các phần còn lại. Công cụ kiểm kê/host-render bổ sung ở nhánh vn có thể mới hơn commit của binary; không nhầm HEAD tài liệu với COMMIT.txt của artifact.
+Bản UI cuối của giai đoạn nền tảng: tag vn-beta6-ui-test-2 / b642e04abe635f1c8d311256281843e2493c05bd. CI và draft release đã thành công. Xem docs/VALIDATION.md để biết checksum, giới hạn và các phần còn lại. Công cụ kiểm kê/host-render bổ sung ở nhánh vn có thể mới hơn commit của binary; không nhầm HEAD tài liệu với COMMIT.txt của artifact.
