@@ -20,7 +20,7 @@ Slot Pháp được chọn nội bộ khi có gói, vì block English của nhi�
 
 ## Font và dữ liệu SD
 
-Font màn trên: 361 glyph, atlas 1024×384 CI4, 197.504 byte, nhỏ hơn buffer common-font gốc 230.688 byte. Giữ chỉ số biểu tượng; chữ Latin/Việt được dựng nhất quán từ Noto Serif JP SemiBold có OFL 1.1. Bốn ký tự thiếu trong font Noto được giữ từ ROM cục bộ. Không thu hẹp toàn bộ font. Có xuống dòng theo advance và giới hạn queue; cần xem vị trí, cỡ chữ, ngắt trang và dấu trên máy thật.
+Font màn trên: 361 glyph, atlas 1024×384 CI4, 197.504 byte, nhỏ hơn buffer common-font gốc 230.688 byte. Giữ chỉ số biểu tượng; chữ Latin/Việt được dựng nhất quán từ Noto Serif JP SemiBold có OFL 1.1. Bốn ký tự thiếu trong font Noto được giữ từ ROM cục bộ. Không thu hẹp toàn bộ font. Hội thoại được nối lại từ các dòng mềm của Switch rồi chia dòng cân đối theo advance; tính cả dòng cuối để tránh một từ đứng lẻ. Giữ ranh giới trang, đoạn trống và hàng lựa chọn có cursor. Có kiểm giới hạn queue; cần xem vị trí, cỡ chữ, ngắt trang và dấu trên máy thật.
 
 Public chỉ có `localization/fonts/common-p-vn.patch.json`, một delta có hash nguồn/đích; cần font gốc đúng từ đĩa của người dùng để áp dụng. Installer chỉ thay font và **4 byte độ dài** entry font trong FST từng đĩa; tên/offset/FST còn lại và archive gameplay giữ nguyên. Sau đó phải tạo lại textures.pak/pre bằng Prep VN từ nguồn. Phim H.264 gốc không bị ghi chữ lên video; phụ đề dùng MDT/MVD của engine.
 
@@ -45,7 +45,7 @@ Nếu tái tạo delta font thay vì dùng delta đã có, chạy `game_font.py 
 ## Bằng chứng và giới hạn
 
 - Docker chính thức build được CIA/3DSX VN.3; kiểm CIA/NCCH đúng Title ID 000400000F565600.
-- 16 unit/integration tests qua; có kiểm delta font, FST chỉ đổi độ dài và native reader bị hỏng gói/font.
+- 18 unit/integration tests qua; có kiểm delta font, FST chỉ đổi độ dài và native reader bị hỏng gói/font.
 - Native C++ chạy với **toàn bộ 208 bảng nguồn thật/1.279 câu**: hash/ngữ cảnh đúng, exact words sau wrap, chỉ word dấu đổi, tiếng Anh không trả nhầm chuỗi Việt; ASan/UBSan qua.
 - 11 màn UI từ renderer CPU thật ở 320×240 đã dựng; thấy credit đúng yêu cầu. Có mẫu font 400×240 offline; đây không phải ảnh chụp gameplay.
 - Chưa kiểm console, phụ đề đồng bộ cảm nhận, lưu/tải, chuyển đĩa, Verdugo, game cuối hoặc chế độ phụ. Không gọi VN.3 là full/100%.

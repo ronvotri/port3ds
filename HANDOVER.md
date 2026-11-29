@@ -9,7 +9,7 @@
 - VN.2 là UI: tag vn-beta6-ui-test-2, binary commit b642e04abe635f1c8d311256281843e2493c05bd. Giữ gói cũ đối chiếu.
 - VN.3 thêm 1.279 câu/208 bảng từ Switch + font màn trên, giữ 180 UI draft. Không viết lại archive gameplay. Runtime khóa nguồn/context/font; importer giữ control và không đoán bảng lệch ID. Xem docs/SWITCH_IMPORT.vi.md.
 - Credit thấy tại chân Settings ở tiêu đề trong CPU renderer. Font 361 glyph/197.504 byte; public chỉ delta, không FNT gốc.
-- Build local VN.3 và 16 tests đạt; native integration đủ 208 bảng thật/1.279 câu qua ASan/UBSan. Đọc COMMIT.txt/artifact-report trong artifact để xác định binary, không suy ra từ HEAD tài liệu.
+- Build local VN.3 và 18 tests đạt; native integration đủ 208 bảng thật/1.279 câu qua ASan/UBSan. Đọc COMMIT.txt/artifact-report trong artifact để xác định binary, không suy ra từ HEAD tài liệu.
 
 ## Đường dẫn
 

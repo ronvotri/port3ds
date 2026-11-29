@@ -40,6 +40,24 @@ class LocalDataSafety(unittest.TestCase):
 
 
 class TextFormats(unittest.TestCase):
+    def test_prose_reflow_removes_imported_orphan_line_and_balances(self):
+        reverse={c:g+0x80 for g,c in text.GLYPHS.items()}
+        sentence='Con gái của tổng thống đã bị bắt cóc ngay trước\nkhi\ntôi nhận nhiệm vụ...'
+        codes=[0]+[3 if c=='\n' else reverse[c] for c in sentence]+[1]
+        result=wrap(codes,[16]*361,600)
+        self.assertEqual(controls(result),controls(codes))
+        rendered=''.join(text.GLYPHS[t[1]] if t[0]=='g' else '\n' if t[1]==3 else '' for t in text.tokens(result))
+        self.assertEqual(' '.join(rendered.split()),' '.join(sentence.split()))
+        self.assertEqual(len(rendered.splitlines()),2)
+        self.assertTrue(all(len(line.split())>=3 for line in rendered.splitlines()))
+
+    def test_reflow_keeps_choice_rows_and_page_boundaries(self):
+        codes=[0,7,0xa7,3,7,0xa8,8,4,0xa9,3,0xaa,1]
+        result=wrap(codes,[8]*361,600)
+        self.assertEqual(result[:9],codes[:9])
+        self.assertEqual(controls(result),controls(codes))
+        self.assertIn(4,result)
+
     def test_switch_64bit_offsets_and_french_slot(self):
         blocks=[struct.pack('<IIQ3H',0,1,16,0,0x80+i,1) for i in range(6)]
         offsets=[48+22*i for i in range(6)]

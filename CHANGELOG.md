@@ -4,8 +4,9 @@
 
 - Nhập 1.279 câu từ bản Switch được chủ dự án cho phép, khóa nguồn theo ngữ cảnh/MDT và control; không sửa archive gameplay.
 - Thêm font Việt màn trên dạng delta OFL, gói chữ tùy chọn kiểm font/hash và fallback. Slot Pháp giữ phụ đề EVD; cấu hình ngôn ngữ thủ công vẫn ưu tiên.
+- Dàn lại dòng hội thoại theo chiều rộng font, cân cả dòng cuối, giữ trang/đoạn và lựa chọn; sửa câu có từ khi đứng lẻ do ngắt dòng Switch.
 - Credit tại màn hình Settings tiêu đề: Việt hóa bởi Votri Valley. Giữ Title ID/data root/save format.
-- 16 tests và native integration toàn bộ 208 bảng/1.279 câu đạt. Chưa đủ nội dung và chưa thử console; xem docs/SWITCH_IMPORT.vi.md.
+- 18 tests và native integration toàn bộ 208 bảng/1.279 câu đạt. Chưa đủ nội dung và chưa thử console; xem docs/SWITCH_IMPORT.vi.md.
 
 ## Beta6-VN.2-UI — 2026-11-29 (UI TEST)
 

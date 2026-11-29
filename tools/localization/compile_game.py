@@ -10,7 +10,7 @@ import re4_text as text
 from import_switch import controls, fnv
 
 
-def wrap(codes,advances,limit=600):
+def _greedy_wrap(codes,advances,limit):
     out=[];width=0;space=-1;line_start=0
     for token in text.tokens(codes):
         if token[0]=='g':
@@ -25,6 +25,68 @@ def wrap(codes,advances,limit=600):
             out[space]=3;line_start=space+1;space=-1
             width=sum((8 if t[1]==0 else max(0,advances[t[1]]-1)) if t[0]=='g' else
                       160 if t[1] in (2,15,16,17) else 0 for t in text.tokens(out[line_start:]))
+    return out
+
+
+def _balanced_line(tokens, advances, limit):
+    """Reflow a prose paragraph; include the last line in the raggedness cost."""
+    words=[];current=[]
+    for token in tokens:
+        if token==('g',0):
+            if current:words.append(current);current=[]
+        else:current.append(token)
+    if current:words.append(current)
+    if not words:return []
+    def width(word):
+        return sum(max(0,advances[t[1]]-1) if t[0]=='g' else
+                   160 if t[1] in (2,15,16,17) else 120 if t[1]==10 else 0 for t in word)
+    widths=[width(w) for w in words];n=len(words)
+    # Minimize line count first, then balance all lines. This prevents a stranded final word.
+    best=[None]*(n+1);best[n]=(0,0,[])
+    for start in range(n-1,-1,-1):
+        used=0;choices=[]
+        for end in range(start,n):
+            used+=widths[end]+(8 if end>start else 0)
+            if used>limit and end>start:break
+            tail=best[end+1]
+            if tail:
+                choices.append((1+tail[0],(limit-used)**2+tail[1],[end+1]+tail[2]))
+        best[start]=min(choices,key=lambda x:(x[0],x[1]))
+    result=[];start=0
+    for end in best[0][2]:
+        if result:result.append(3)
+        for i in range(start,end):
+            if i>start:result.append(0x80)
+            for t in words[i]:result.extend([t[1]+0x80] if t[0]=='g' else t[1:])
+        start=end
+    return result
+
+
+def wrap(codes,advances,limit=600):
+    """Treat imported single newlines as soft prose breaks, retaining pages and choice layouts."""
+    parsed=text.tokens(codes);out=[];page=[]
+    def flush():
+        if not page:return
+        if any(t[0]=='c' and t[1]==7 for t in page):
+            # Cursor positions depend on these rows; do not merge selectable menu lines.
+            original=[]
+            for t in page:original.extend([t[1]+0x80] if t[0]=='g' else t[1:])
+            out.extend(_greedy_wrap(original,advances,limit));page.clear();return
+        paragraph=[]
+        for i,t in enumerate(page):
+            if t==('c',3):
+                # Blank/leading/trailing lines retain explicit paragraph/layout meaning.
+                hard=i==0 or i==len(page)-1 or page[i-1]==('c',3) or page[i+1]==('c',3)
+                if hard:
+                    out.extend(_balanced_line(paragraph,advances,limit));paragraph=[];out.append(3)
+                else:paragraph.append(('g',0))
+            else:paragraph.append(t)
+        out.extend(_balanced_line(paragraph,advances,limit));page.clear()
+    for t in parsed:
+        if t[0]=='c' and t[1] in (0,1,4,14):
+            flush();out.extend(t[1:])
+        else:page.append(t)
+    flush()
     return out
 
 
