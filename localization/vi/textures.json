@@ -2567,7 +2567,7 @@
       "source_rgba_sha256": "d84ff254b180948343e0c808c0ccd13d2ece7931337b7217351e1b32925a677a",
       "width": 185,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2595,7 +2595,7 @@
       "source_rgba_sha256": "7b01bbecc375bee0b284b77e7de45e787750cdd0dea09821ec801cb917c1a77f",
       "width": 196,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2623,7 +2623,7 @@
       "source_rgba_sha256": "81045bcd4bd65635c28520b68291ef1c63f56ecc94a3c6df9af1e79b388d2ba5",
       "width": 131,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2651,7 +2651,7 @@
       "source_rgba_sha256": "4bdf35a192b50149cdd7ac5b45e9781f5ad1f25550470c8341dda2d1465abbd5",
       "width": 87,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2717,7 +2717,7 @@
       "source_rgba_sha256": "00243410e97b71ca7b09265f131c27c8106f9b043ce93262d1232d59d3e659fd",
       "width": 160,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2782,7 +2782,7 @@
       "source_rgba_sha256": "c7fe5428deb677eb40ff4feef8479247bb365520b5caab6645dfc10900386ec4",
       "width": 87,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2810,7 +2810,7 @@
       "source_rgba_sha256": "e18793e1c3e03323ca0de48568fd24d25b93b317e641c02f2def91dc16818c4e",
       "width": 100,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2865,7 +2865,7 @@
       "source_rgba_sha256": "1a828ce0688795da98fb3b0cb8e53d9164ae36159df7f066d3d58daff5cb84ab",
       "width": 188,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2893,7 +2893,7 @@
       "source_rgba_sha256": "34bc2f4bb1171a7262c6695002512dfa3ff9324baa8db6aad4c39233cd8069ee",
       "width": 272,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2921,7 +2921,7 @@
       "source_rgba_sha256": "7298fdd6cbd37554c5d3da598da857963fb262db03cf39c2bcc541fef97f4439",
       "width": 90,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2949,7 +2949,7 @@
       "source_rgba_sha256": "2328d525afc8d31bdd3c3ccc0d7ac2868224fa53a65abafe7e6d58abf78c1344",
       "width": 106,
       "height": 18,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -2977,7 +2977,7 @@
       "source_rgba_sha256": "645e89a0007bf1ae4c56b58a7673d924f88c79fabc96e4fe23290742a0239b6f",
       "width": 98,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -3005,7 +3005,7 @@
       "source_rgba_sha256": "d7c7498a0e77e9e468b80e425abbc29a16a179e571849e60c2570ca198974e2a",
       "width": 101,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -3033,7 +3033,7 @@
       "source_rgba_sha256": "676fec953c84f90dd4cd019e22ccd4ba5b5d5a2e8409bf3b036d89e30a69ea86",
       "width": 88,
       "height": 19,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",
@@ -3517,7 +3517,7 @@
       "source_rgba_sha256": "feb6503aec2f13712c2e4eec74ad26dd5dd36a95aaf412c7d25961e5517ba685",
       "width": 74,
       "height": 14,
-      "font": "NotoSerifJP-Black.otf",
+      "font": "DejaVuSans-Bold.ttf",
       "targets": [
         {
           "file": "ss/Fra/title.dat",

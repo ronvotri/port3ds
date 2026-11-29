@@ -10,6 +10,11 @@ import struct
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from tpl_codec import descriptors, decode, patch_texture
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def font_file(font_dir,name):
+    return ROOT/'localization/fonts'/name if name=='DejaVuSans-Bold.ttf' else font_dir/name
 
 
 def render(original,spec,font_dir):
@@ -31,18 +36,19 @@ def render(original,spec,font_dir):
         layer=Image.new('RGBA',(w,h));draw=ImageDraw.Draw(layer)
         if spec.get('crisp_title'):
             # Accents must occupy the native texel height, with no black stroke eating thin stems.
-            font=ImageFont.truetype(str(font_dir/spec['font']),64)
-            box=draw.textbbox((0,0),value,font=font)
-            glyph=Image.new('L',(box[2]-box[0],box[3]-box[1]));ImageDraw.Draw(glyph).text((-box[0],-box[1]),value,font=font,fill=255)
+            font=ImageFont.truetype(str(font_file(font_dir,spec['font'])),64)
+            # One shared baseline and cap/diacritic range: all menu words have the same font size.
+            box=font.getbbox('ẮẢỄỘỨỴ',anchor='ls')
+            glyph=Image.new('L',(round(font.getlength(value))+2,box[3]-box[1]));ImageDraw.Draw(glyph).text((1,-box[1]),value,font=font,anchor='ls',fill=255,stroke_width=1,stroke_fill=255)
             scale=min((h-1)/glyph.height,(w-2)/glyph.width)
             gw=min(w-2,max(1,round(glyph.width*scale*1.3)));gh=h-1
-            glyph=glyph.resize((gw,gh),Image.Resampling.LANCZOS).point(lambda a:255 if a>=96 else 0)
-            glyph=glyph.filter(ImageFilter.MaxFilter(3))
+            glyph=glyph.resize((gw,gh),Image.Resampling.LANCZOS)
+            glyph=Image.blend(glyph,glyph.filter(ImageFilter.MaxFilter(3)),0.35).point(lambda a:255 if a>=128 else 0)
             layer.paste(region_fg,((w-gw)//2,0),glyph)
             image.alpha_composite(layer,(x,y));measure.append(dict(text=value,font_size=gh,box=[gw,gh],region=region['rect'],crisp_title=True))
             continue
         for size in range(max(7,int(h*1.4)),6,-1):
-            font=ImageFont.truetype(str(font_dir/spec['font']),size)
+            font=ImageFont.truetype(str(font_file(font_dir,spec['font'])),size)
             stroke=region.get('stroke',1 if h>=18 else 0)
             box=draw.multiline_textbbox((0,0),value,font=font,spacing=1,stroke_width=stroke)
             if box[2]-box[0]<=w-2 and box[3]-box[1]<=h-1:break
@@ -84,9 +90,10 @@ def main():
     a=p.parse_args()
     config=json.loads(a.config.read_text(encoding='utf-8'));groups=defaultdict(list)
     pinned={'NotoSerifJP-Black.otf':'b7197366b775ccb6cd3473b7b09f2c5759a2fdfdbfedf975029203828d0ad386',
-            'NotoSerifJP-SemiBold.otf':'116d06c2b11ceba33ccb3f8c9eb1c86aba3d5761a1199fd37f74e83365e7a53d'}
+            'NotoSerifJP-SemiBold.otf':'116d06c2b11ceba33ccb3f8c9eb1c86aba3d5761a1199fd37f74e83365e7a53d',
+            'DejaVuSans-Bold.ttf':'a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890'}
     for name in {s['font'] for s in config['textures']}:
-        if name not in pinned or hashlib.sha256((a.fonts/name).read_bytes()).hexdigest()!=pinned[name]:raise ValueError('Pinned Noto face differs')
+        if name not in pinned or hashlib.sha256(font_file(a.fonts,name).read_bytes()).hexdigest()!=pinned[name]:raise ValueError('Pinned font face differs')
     for spec in config['textures']:
         for target in spec['targets']:groups[target['file']].append((spec,target))
     a.qa.mkdir(parents=True,exist_ok=True);files={};reports=[];previews={}
