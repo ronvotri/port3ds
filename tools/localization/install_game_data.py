@@ -85,7 +85,8 @@ def main():
         boot=(a.baseline/'3ds/pueblo/data'/disc/'sys/boot.bin').read_bytes()
         if boot[:6]!=b'G4BP08' or boot[7]!=0:raise SystemExit('This test is pinned to Europe G4BP08 revision 0')
         apply_font((a.baseline/'3ds/pueblo/data'/disc/'files/font/common_p.fnt').read_bytes(),patch)
-    subprocess.run([sys.executable,str(Path(__file__).with_name('prepare_sd.py')),str(a.baseline),str(a.output)],check=True)
+    # Embedded Python runs isolated on Windows; -X is not inherited by child interpreters.
+    subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('prepare_sd.py')),str(a.baseline),str(a.output)],check=True)
     root=a.output/'3ds/pueblo-vn';changes=[]
     texture_changes=[]
     for relative,item in texture_targets:
