@@ -16,3 +16,5 @@ PuebloCTR ships no game data. The game's files, textures and movies are made on 
 the player's own discs.
 
 VN.4 dùng cùng font Noto Serif JP (OFL) đã khóa SHA cho nhãn menu/HUD và ảnh hướng dẫn. Public texture patch chỉ chứa thay đổi pixel được tạo lại trong vùng chữ; không phát hành archive/ảnh game gốc.
+
+VN.5 title/difficulty labels use DejaVu Sans Bold. Bitstream Vera license and public-domain DejaVu changes: licenses/DejaVu-fonts.txt. Font SHA256 is pinned in build_texture_patch.py. No original game font is redistributed.

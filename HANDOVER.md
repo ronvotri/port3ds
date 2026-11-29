@@ -1,3 +1,11 @@
+# Bàn giao VN.5 — 2026-11-30
+
+Bản cuối: tag vn-beta6-menu-movie-fix-5-sharp, game commit 1fbfee9bc99d72e298cab54ab33c868a31d29724; CI 46293004067 success. Native sampler nearest chỉ cho ID nhãn menu ở STA_TITLE; French runtime=4 khác MDT block=2. Menu chính và độ khó Sans Bold, stroke, 1,5×, trục giữa chung, viền đen; thẻ phim “6 năm sau…” giữ 2.278 frame. 30 tests CI qua; Windows pipeline native đã hoàn tất. Review/hardware playthrough chưa nghiệm thu.
+
+Gói Windows sạch để cộng đồng; SD làm sẵn và update từ VN.4 chứa dữ liệu game, chỉ lưu riêng. Ba gói có hướng dẫn TXT. Đường dẫn mới: DELIVERY/SD-VN5-MENU-NET-PHIM-VIET; công cụ/QA riêng work/vn5. Không đổi Title ID/root/save format. Đọc localization/metadata/vn5-validation.json và work/vn5/packages.json cho hash. Các tag layout trước là thử nghiệm hoặc đã lỗi, không dùng thay tag sharp.
+
+## Lịch sử VN.4
+
 # Bàn giao — VN.4, 2026-11-29
 
 Bổ sung bộ Windows một nút: tools/windows/README.vi.md và build_prep.sh/package_kit.py. Runtime Python embedded kèm riêng; FFmpeg tải lần đầu từ URL/SHA cố định. Bỏ 2 ROM vào ROMS, bấm TAO-SD-VIET-HOA.cmd, kết quả CHEP_VAO_THE. Không sửa ROM/ghi thẻ/ghi đè kết quả cũ. Không phát hành ROMS/work/_cache/logs. Binary game vẫn là tag vn-beta6-full-test-4; bộ Windows chỉ đổi công cụ chuẩn bị SD.

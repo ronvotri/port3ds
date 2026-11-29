@@ -1,0 +1,55 @@
+{
+  "version": "Beta6-VN.5-TEST",
+  "build_commit": "1fbfee9bc99d72e298cab54ab33c868a31d29724",
+  "tag": "vn-beta6-menu-movie-fix-5-sharp",
+  "ci": "https://github.com/ronvotri/port3ds/actions/runs/46293004067",
+  "artifact_id": 15322228821,
+  "artifact_zip_sha256": "f8be8fc84ab2dbee90126aeb9cc886dcefc24be0fddf85ad204ea8f56a45ff12",
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7488448,
+      "sha256": "f5379df3e79c05f589b3cd25c4b913f756a07863c8edc5c321b021cfd9fda38d",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7458816
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13054132,
+      "sha256": "ee5e5bd2f34021f411626de46f84150a8db7814265dcc2a4a59d0e849122f25d",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "text_messages": 3229,
+  "tests": 30,
+  "title_glyph_pixels_crisp": true,
+  "title_height_factor": 1.5,
+  "source_row_spacing": 30,
+  "enlarged_label_height": 21.0,
+  "opening_card": "6 năm sau...",
+  "opening_frames": 2278,
+  "opening_dimensions": [
+    512,
+    256
+  ],
+  "title_id": "000400000F565600",
+  "save_format_changed": false,
+  "hardware_tested": false,
+  "changed_manifest_files": [
+    "data/disc0/files/ss/Fra/title.dat",
+    "data/disc1/files/ss/Fra/title.dat",
+    "movie/opening.mvd",
+    "textures.pak"
+  ],
+  "runtime_game_language": 4,
+  "mdt_block_language": 2,
+  "title_width_factor": 1.5,
+  "title_labels_centered": true,
+  "title_font": "DejaVu Sans Bold",
+  "title_label_sampling": "nearest, title-only; original sampler object preserved",
+  "difficulty_labels_same_style": true,
+  "windows_native_full_preparation_passed": true,
+  "windows_opening_decoded_frames": 2278
+}

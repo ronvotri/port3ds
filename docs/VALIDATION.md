@@ -1,3 +1,13 @@
+# VN.5 — menu rõ và phim Việt, 2026-11-30
+
+- CI [46293004067](https://github.com/ronvotri/port3ds/actions/runs/46293004067) success; tag `vn-beta6-menu-movie-fix-5-sharp`, source `1fbfee9bc99d72e298cab54ab33c868a31d29724`. 30 tests, gồm native ASan/UBSan cho hình học menu, trục giữa, màu/viền và lựa chọn.
+- Phông Sans Bold chung baseline, stroke, kích thước 1,5×; hàng 30 đơn vị, chữ cao 21 đơn vị. Runtime French=4, block MDT=2. Point sampling chỉ cho các nhãn menu chính/độ khó khi STA_TITLE, không sửa sampler nguồn.
+- Phim opening có “6 năm sau…”, giữ 512×256, 30.000/1.001 fps, 2.278 frame. Đã giải mã lại MVD Windows và xem mẫu 400×240; các record đúng biên.
+- Windows native đã chạy đủ hai RVZ, 9 phim và 6 bước chuẩn bị SD. Tạo lại cache từ delta cuối; áp update lên VN.4 đối chiếu khớp toàn bộ cây 3ds/cia của bản VN.5. Không kèm save/settings.
+- CIA SHA256 `f5379df3e79c05f589b3cd25c4b913f756a07863c8edc5c321b021cfd9fda38d`; 3DSX `ee5e5bd2f34021f411626de46f84150a8db7814265dcc2a4a59d0e849122f25d`. Chi tiết: localization/metadata/vn5-validation.json. Chưa nghiệm thu toàn bộ gameplay trên máy thật.
+
+---
+
 # Bộ Windows một nút — 2026-11-30
 
 - Đã chạy quy trình native Windows từ hai RVZ Europe G4BP08 revision 0 tới CHEP_VAO_THE: giải hai đĩa, tạo texture, chuyển đủ 9 phim/9 track âm thanh, áp font/menu/chữ và tái tạo cache.
