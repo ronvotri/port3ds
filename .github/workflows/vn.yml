@@ -28,6 +28,7 @@ jobs:
           sudo apt-get install -y python3-pil python3-numpy
           bash tools/fetch_fonts.sh
           python3 tools/localization/generate_ui.py
+          python3 tools/localization/generate_branding.py
       - name: Official build environment
         run: docker build -t puebloctr-build docker
       - name: Build CIA and 3DSX

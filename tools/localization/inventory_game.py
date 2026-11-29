@@ -6,7 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -37,6 +39,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('data', type=Path, help='Prepared data folder containing disc0 and disc1')
     p.add_argument('output', type=Path, help='Private directory outside the Git checkout')
+    p.add_argument('--prep', type=Path, help='Optional source-built native PuebloPrep for faster yz2 decompression')
     a = p.parse_args()
     output = a.output.resolve()
     if output.is_relative_to(ROOT): raise SystemExit('Game-derived catalogs must stay outside the public checkout')
@@ -55,8 +58,16 @@ def main():
             if names[0] == 'ss' and len(names) > 2 and names[1] not in ('eng', 'cmn', 'item'): continue
             try:
                 arc = archive.Archive(str(path))
+                entries = None
+                if a.prep and path.suffix.lower() == '.das':
+                    raw = path.read_bytes()
+                    if archive.yz2.is_yz2(raw, archive.drs.TABLE_SIZE):
+                        with tempfile.TemporaryDirectory(prefix='pueblo-mdt-') as temp:
+                            body = Path(temp) / 'body.bin'
+                            subprocess.run([str(a.prep), '--yz2', str(path), str(body)], check=True, capture_output=True)
+                            entries = [(tag, payload, None) for tag, payload in archive.parse_body(body.read_bytes())]
                 mdt_no = 0
-                for index, (tag, data, label) in enumerate(arc._load()):
+                for index, (tag, data, label) in enumerate(entries if entries is not None else arc._load()):
                     if tag != 'MDT': continue
                     identity = label.strip() if label else f'MDT:{mdt_no}'
                     mdt_no += 1

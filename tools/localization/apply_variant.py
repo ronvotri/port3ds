@@ -21,6 +21,10 @@ def main():
     generated = ROOT / 'build/vn-ui_assets.h'
     if not generated.is_file(): raise SystemExit('Run tools/localization/generate_ui.py first')
     shutil.copy2(generated, tree / 'port/whole/3ds/ui_assets.h')
+    for name in ('icon.png', 'banner.png', 'banner.wav'):
+        branding = ROOT / 'build/vn-branding' / name
+        if not branding.is_file(): raise SystemExit('Run tools/localization/generate_branding.py first')
+        shutil.copy2(branding, tree / 'port/whole/3ds/cia' / name)
     changed = []
     # Data, saves, settings, logs, caches, preflight and Prep all share the same isolated root.
     for p in (tree / 'port').rglob('*'):

@@ -12,7 +12,7 @@ Yêu cầu đầy đủ của người dùng được giữ riêng tại E:/ROM/
 
 ## Chưa hoàn thành
 
-Việt hóa cốt truyện, font và menu màn hình trên, phụ đề phim, toàn bộ nội dung game, importer/exporter game hoàn chỉnh; review bản dịch theo bối cảnh; icon/banner riêng; kiểm console, playthrough, update/save migration trên console. Đọc docs/PROGRESS.md để phân biệt số lượng UI và tổng game chưa biết. Không trình bày nền tảng này là dự án hoàn thành.
+Việt hóa cốt truyện, font và menu màn hình trên, phụ đề phim, toàn bộ nội dung game, importer/exporter game hoàn chỉnh; review bản dịch theo bối cảnh; kiểm console, playthrough, update/save migration trên console. Icon V/banner CTR VN có quy trình tái tạo riêng dựa trên renderer upstream, chưa xem trên console. Đọc docs/PROGRESS.md để phân biệt số lượng UI và tổng game chưa biết. Không trình bày nền tảng này là dự án hoàn thành.
 
 ## Đường dẫn và tiếp tục
 

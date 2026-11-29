@@ -6,6 +6,6 @@ Kiểm tra ngày 2026-11-29; https://github.com/lonelyversemaker/PuebloCTR/issue
 - Upstream #5 (open): GUI không cho để trống Disc 1/2 khi tạo lại danh sách texture theo hướng dẫn cập nhật. Dùng CLI từ nguồn nếu cần; chưa tuyên bố sửa GUI. https://github.com/lonelyversemaker/PuebloCTR/issues/5
 - README upstream chỉ báo thử khoảng một phần ba game; phần còn lại và chế độ phụ chưa kiểm đầy đủ. Hiệu ứng đọc lại framebuffer còn thiếu; đèn có thể xuyên tường, cảnh nặng giảm FPS, đổi khu có ảnh đứng ngắn. HOME Menu sau FTP vẫn cần khởi động lại máy trước khi chơi. https://github.com/lonelyversemaker/PuebloCTR/tree/v0.1.0-beta6
 - Bản VN hiện chỉ UI màn dưới; story, top-screen menu và movie subtitles còn nguyên bản. Không ghi 100% trên release.
-- Icon/banner hiện dùng thiết kế trung tính của upstream; nhãn app và Title ID đã tách. Cần thiết kế nhận diện riêng ở giai đoạn sau.
+- Icon/banner VN được sinh từ renderer trung tính upstream: monogram V và dòng CTR VN, giữ ghi công tác giả. Cần xem trực tiếp trên HOME Menu để kiểm độ rõ thực tế.
 - Chưa thử New 3DS, MVD thật, save/load, cài song song và cập nhật qua FBI. Kiểm header/build không thay cho kiểm máy thật.
 - Homebrew Title ID đã chọn khác upstream, chưa có chứng nhận không trùng mọi homebrew khác.
