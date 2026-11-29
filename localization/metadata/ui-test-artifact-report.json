@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7482304,
+      "sha256": "4069291434ea9a8cfae39d0f2cd59672c0ac6db87b542a324fd8ab82d6e3e81f",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7452672
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13037024,
+      "sha256": "fb79359405be6efce10f10470c35841df5ae1cce673a7df0896e596d9739adc1",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "runtime_tested": false
+}

@@ -1,0 +1,21 @@
+{
+  "fonts": [
+    {
+      "font": "NotoSerifJP-Regular.otf",
+      "required_codepoints": 165,
+      "missing": []
+    },
+    {
+      "font": "NotoSerifJP-SemiBold.otf",
+      "required_codepoints": 165,
+      "missing": []
+    },
+    {
+      "font": "NotoSerifJP-Black.otf",
+      "required_codepoints": 165,
+      "missing": []
+    }
+  ],
+  "scope": "All 180 Vietnamese UI translations and Vietnamese language label; no top-screen game font validation",
+  "hardware_tested": false
+}

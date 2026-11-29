@@ -10,3 +10,5 @@
 8. Thử máy thật theo docs/HARDWARE_QA.vi.md. Merge update/* vào vn khi đạt yêu cầu. Tag vn-* chỉ tạo draft release sau CI, không tự phát hành công khai.
 
 Title ID và data root giữ cố định. Không đổi save format theo số phiên bản. CI chạy được không chứng minh chơi hết game. Nếu việc merge thay đổi dữ liệu/font gốc, phải tạo lại SD từ ROM trên máy cá nhân.
+
+Kiểm release tự động (gồm prerelease): `python3 tools/localization/check_upstream.py --out /PRIVATE/upstream-check.json`. Công cụ resolve tag tới commit thực và gitlink CubeEvil4 qua GitHub, so với lock, không tự cập nhật lock.

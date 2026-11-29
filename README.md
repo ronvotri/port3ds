@@ -13,3 +13,7 @@ Tài liệu: [BUILD](BUILD.md), [INSTALL](docs/INSTALL.vi.md), [UPDATE](UPDATE.m
 PuebloCTR: lonelyversemaker (MIT cho phần việc riêng, xem LICENSE). CubeEvil4: Andiweli; decompilation: adonis-singh/re4; dolsdk2004 và cộng đồng doldecomp. Game, nhân vật, nội dung và dữ liệu thuộc Capcom/các chủ sở hữu. Không có sự bảo trợ của Capcom hay Nintendo. Giữ nguyên THIRD-PARTY.md và licenses/. Font Noto Serif JP/SC theo SIL OFL 1.1. Lớp công cụ và bản dịch tự viết của Votri Valley trong repository này dùng MIT như LICENSE; điều đó không cấp lại quyền cho tài nguyên game hoặc bản dịch bên thứ ba.
 
 Xem hướng dẫn upstream tại https://github.com/lonelyversemaker/PuebloCTR/tree/v0.1.0-beta6 .
+
+Ảnh dưới do mã renderer CPU thực tế dựng offline ở 320×240 mỗi màn, **không phải gameplay hoặc kiểm thử console**.
+
+![UI tiếng Việt dựng offline](docs/previews/vi-tabs-native.png)

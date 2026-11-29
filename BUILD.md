@@ -13,7 +13,7 @@ bash tools/fetch_fonts.sh
 python3 tools/localization/generate_ui.py
 python3 tools/localization/generate_branding.py
 docker build -t puebloctr-build docker
-docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.1-UI-TEST'
+docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c 'git config --global --add safe.directory "*"; bash tools/localization/build.sh Beta6-VN.1-UI'
 python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
 ```
 

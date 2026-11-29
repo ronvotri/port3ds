@@ -1,0 +1,10 @@
+{
+  "archives_parsed": 781,
+  "mdt_tables": 352,
+  "unique_records": 2668,
+  "encoding_verified": false,
+  "translated": 0,
+  "message_instances": 4462,
+  "skipped_or_unparsed": 46,
+  "scope": "Local MDT inventory only; not full localization coverage"
+}

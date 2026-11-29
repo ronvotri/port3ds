@@ -1,0 +1,123 @@
+{
+  "movies": [
+    {
+      "file": "adaend_c.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 2698,
+      "nal_count": 2824,
+      "video_seconds": 90.023,
+      "audio_seconds": 90.0,
+      "duration_difference_seconds": -0.023,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "adaend_m.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 2698,
+      "nal_count": 2820,
+      "video_seconds": 90.023,
+      "audio_seconds": 90.0,
+      "duration_difference_seconds": -0.023,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "demo0.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 1845,
+      "nal_count": 1965,
+      "video_seconds": 61.562,
+      "audio_seconds": 61.362,
+      "duration_difference_seconds": -0.2,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "demo1.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 5195,
+      "nal_count": 5481,
+      "video_seconds": 173.34,
+      "audio_seconds": 173.339,
+      "duration_difference_seconds": -0.001,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "ending.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 6475,
+      "nal_count": 6703,
+      "video_seconds": 216.049,
+      "audio_seconds": 216.0,
+      "duration_difference_seconds": -0.049,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "opening.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 2278,
+      "nal_count": 2360,
+      "video_seconds": 76.009,
+      "audio_seconds": 76.0,
+      "duration_difference_seconds": -0.009,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "r214_ev.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 213,
+      "nal_count": 223,
+      "video_seconds": 7.107,
+      "audio_seconds": 7.107,
+      "duration_difference_seconds": -0.0,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "r229_ev.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 141,
+      "nal_count": 157,
+      "video_seconds": 4.705,
+      "audio_seconds": 4.704,
+      "duration_difference_seconds": -0.001,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    },
+    {
+      "file": "r333_ev.mvd",
+      "width": 512,
+      "height": 256,
+      "frames": 216,
+      "nal_count": 238,
+      "video_seconds": 7.207,
+      "audio_seconds": 7.207,
+      "duration_difference_seconds": -0.0,
+      "container": "pass",
+      "ffmpeg_decode": "pass",
+      "mvd_hardware_tested": false
+    }
+  ],
+  "subtitles_translated": false,
+  "hardware_tested": false
+}
