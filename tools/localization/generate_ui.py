@@ -29,6 +29,7 @@ STRINGS = [(name, fname, size, spacing,
             ([texts] * (len(LANGS) - 1) if isinstance(texts, str) else texts[:len(LANGS)-1]) + [VN_TEXT[name]])
            for name, fname, size, spacing, texts in STRINGS]
 STRINGS.append(('S_L_VI', SERIF, 10, 0, ['Tiếng Việt'] * len(LANGS)))
+STRINGS.append(('VN_CREDIT', SERIF_R, 10, 0, ['Việt hóa bởi Votri Valley'] * len(LANGS)))
 TEMPLATES = [(name, texts[:len(LANGS)-1] + [VN_TEXT[name]]) for name, texts in TEMPLATES]
 '''
     code = code.replace(anchor, injection + '\n' + anchor)

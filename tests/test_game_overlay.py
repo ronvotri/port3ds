@@ -1,0 +1,92 @@
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools/localization'))
+import re4_text as text
+from compile_game import compile_pack, safe_message, wrap
+from import_switch import controls, fnv, canonical
+
+
+class TextFormats(unittest.TestCase):
+    def test_switch_64bit_offsets_and_french_slot(self):
+        blocks=[struct.pack('<IIQ3H',0,1,16,0,0x80+i,1) for i in range(6)]
+        offsets=[48+22*i for i in range(6)]
+        data=struct.pack('<7I',6,*offsets)+bytes(20)+b''.join(blocks)
+        self.assertEqual(text.mdt(data,'<',8,2),[[0,0x82,1]])
+
+    def test_control_argument_is_not_a_glyph(self):
+        self.assertEqual(text.tokens([0,18,0x180,0xa7,1]),[('c',0),('c',18,0x180),('g',39),('c',1)])
+
+    def test_control_changes_are_rejected(self):
+        row=dict(target_words=[0,18,2,0xa7,1],translation=text.decode([0,18,2,0xa7,1]),source_controls=[['c',0],['c',18,1],['c',1]])
+        with self.assertRaises(ValueError):safe_message(row)
+
+    def test_line_wrap_preserves_visible_characters_and_commands(self):
+        codes=[0]+([0xa7]*8+[0x80])*5+[18,2,1]
+        wrapped=wrap(codes,[8]*361,100)
+        self.assertEqual(controls(codes),controls(wrapped))
+        self.assertEqual([x for x in codes if x==0xa7],[x for x in wrapped if x==0xa7])
+        self.assertIn(3,wrapped)
+
+    def test_reference_ignores_only_layout_and_spacing(self):
+        self.assertEqual(canonical([0,0xa7,0x80,3,0xa8,1]),canonical([0,0xa7,0xa8,1]))
+        self.assertNotEqual(canonical([0,17,2,1]),canonical([0,17,3,1]))
+
+
+@unittest.skipUnless(shutil.which('g++'),'native integration requires Linux g++')
+class NativeOverlay(unittest.TestCase):
+    def test_real_cpp_reader_hash_gate_and_fallback(self):
+        with tempfile.TemporaryDirectory(prefix='vn-overlay-test-') as td:
+            temp=Path(td);font=temp/'font.fnt';font.write_bytes(b'synthetic-font-fixture')
+            original=struct.pack('>3I3H',0,1,12,0,0xa7,1)
+            context='st1/test.das'
+            key=fnv(context.encode()+b'\0'+original.rstrip(b'\0\xcd'))
+            reverse={c:g for g,c in text.GLYPHS.items()}
+            codes=[0]+[reverse[c]+0x80 for c in 'Chào']+[1]
+            row=dict(id='test',message_index=0,target_words=codes,translation=text.decode(codes),status='translated',
+                     source_controls=[list(x) for x in controls(codes)],table_hash=f'{key:016x}')
+            catalog=dict(tables=[dict(hash=f'{key:016x}',source_message_count=1)],strings=[row])
+            pack,report=compile_pack(catalog,f'{fnv(font.read_bytes()):016x}')
+            self.assertEqual(report['messages'],1)
+            binary=temp/'vn_text.bin';binary.write_bytes(pack)
+            source=temp/'main.cpp';exe=temp/'check'
+            data=','.join(str(x) for x in original)
+            source.write_text('''#include <cassert>
+#include <cstring>
+extern "C" void re4_log(const char*,...) {}
+extern "C" void re4_vn_mdt_register(void*,const unsigned char*,unsigned,const char*);
+extern "C" unsigned short* re4_vn_mdt_lookup(unsigned,int,unsigned);
+int main(int argc,char**) {
+unsigned char b[]={'''+data+'''};
+unsigned char copy[sizeof b];memcpy(copy,b,sizeof b);
+re4_vn_mdt_register(b,b,sizeof b,"St1/test.das");
+unsigned stamp=(unsigned(b[0])<<24)|(unsigned(b[1])<<16)|(unsigned(b[2])<<8)|b[3];
+auto p=re4_vn_mdt_lookup(stamp,0,2);
+if(argc>1){assert(!p);assert(!memcmp(b,copy,sizeof b));return 0;}
+assert(p && p[0]==0 && p[1]=='''+str(codes[1])+''' && p[5]==1);
+assert(!memcmp(b+4,copy+4,sizeof b-4));
+assert(!re4_vn_mdt_lookup(stamp,1,2));
+assert(!re4_vn_mdt_lookup(stamp,0,1));
+unsigned char changed[sizeof b];memcpy(changed,copy,sizeof b);changed[15]^=1;
+re4_vn_mdt_register(changed,changed,sizeof changed,"st1/test.das");
+assert(changed[0]==0 && changed[1]==0 && changed[2]==0 && changed[3]==0);
+}
+''')
+            subprocess.run(['g++','-std=c++17','-O1','-fsanitize=address,undefined','-DVN_HOST_TEST',
+                            '-DVN_TEXT_PATH="'+str(binary)+'"','-DVN_FONT_PATH="'+str(font)+'"',
+                            str(source),str(ROOT/'overlay/port/whole/3ds/vn_text_3ds.cpp'),'-o',str(exe)],check=True)
+            subprocess.run([str(exe)],check=True)
+            corrupted=bytearray(pack);corrupted[-1]^=1;binary.write_bytes(corrupted)
+            subprocess.run([str(exe),'expect-fallback'],check=True)
+            binary.write_bytes(pack);font.write_bytes(b'wrong-font')
+            subprocess.run([str(exe),'expect-fallback'],check=True)
+
+
+if __name__=='__main__':unittest.main()

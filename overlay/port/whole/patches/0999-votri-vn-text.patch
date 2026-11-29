@@ -1,0 +1,27 @@
+--- a/src/game/mes.cpp
++++ b/src/game/mes.cpp
+@@ -24,2 +24,6 @@
+ #include <stdio.h>
++#if defined(__3DS__) && defined(RE4_VN_TEXT)
++extern "C" unsigned short* re4_vn_mdt_lookup(unsigned int, int, unsigned int);
++extern "C" unsigned int re4_vn_text_ready(void);
++#endif
+ 
+@@ -246,2 +249,7 @@
+     }
++#if defined(__3DS__) && defined(RE4_VN_TEXT)
++    if (u16* vi = re4_vn_mdt_lookup(blk->x0, no, m_language)) {
++        return vi;
++    }
++#endif
+     return (u16*) ((u8*) blk + blk->ofs[no]);
+@@ -297,1 +307,8 @@
+-    setLineGap(no, p_layout[5]);
++#if defined(__3DS__) && defined(RE4_VN_TEXT)
++    if (MesData.getLanguage() == 2 && re4_vn_text_ready() && p_layout[5] < p_layout[1]) {
++        setLineGap(no, p_layout[1]);
++    } else
++#endif
++    {
++        setLineGap(no, p_layout[5]);
++    }

@@ -13,6 +13,7 @@
 *.3dsx
 *.gci
 *.gcs
+*.fnt
 memcard.bin
 settings.bin
 __pycache__/
