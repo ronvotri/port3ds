@@ -21,10 +21,10 @@ jobs:
       - name: Validate catalogs and update safety
         run: |
           python3 tools/localization/catalog.py validate
-          python3 -m unittest discover -s tests -v
           mkdir -p dist
           python3 tools/localization/compile_game.py localization/vi/game.json --font-patch localization/fonts/common-p-vn.patch.json --out dist/vn_text.bin --report dist/game-text-report.json
           cp localization/fonts/common-p-vn.patch.json dist/
+          cp localization/textures/menu-vn.patch.json dist/
       - name: Generate Vietnamese bitmaps
         run: |
           python3 -m venv build/assets-venv
@@ -32,6 +32,8 @@ jobs:
           bash tools/fetch_fonts.sh
           build/assets-venv/bin/python tools/localization/generate_ui.py
           build/assets-venv/bin/python tools/localization/generate_branding.py
+      - name: Test text, pixel formats and update safety
+        run: build/assets-venv/bin/python -m unittest discover -s tests -v
       - name: Official build environment
         run: docker build -t puebloctr-build docker
       - name: Build CIA and 3DSX
@@ -40,7 +42,7 @@ jobs:
           set -o pipefail
           mkdir -p dist
           docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c \
-            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.3-TEST"' 2>&1 | tee build-vn.log
+            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.4-TEST"' 2>&1 | tee build-vn.log
           python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
           git rev-parse HEAD > dist/COMMIT.txt
           cp localization/metadata/upstream-lock.json dist/
@@ -69,4 +71,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" artifact/dist/* --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --title "$GITHUB_REF_NAME" \
-            --notes 'Vietnamese Switch-to-3DS text import TEST by Votri Valley. Partial coverage; see game-text-report.json and HANDOVER.md. Console gameplay remains unverified. No ROM or original game assets included.'
+            --notes 'Votri Valley Vietnamese menu, items, files and story text TEST. Includes sparse menu texture/font deltas; original discs required. See coverage and unresolved legacy-source records in HANDOVER.md. Console gameplay remains unverified. No ROM or full original game assets included.'

@@ -1,0 +1,3696 @@
+{
+  "schema_version": 1,
+  "author": "Votri Valley",
+  "font_license": "SIL OFL 1.1",
+  "textures": [
+    {
+      "id": "texture.chap01-0-5-0",
+      "source_rgba_sha256": "2c20ad1e62de15d907cf64d3e74901749586e9e279b97d27b9dd06859e9fe353",
+      "width": 258,
+      "height": 29,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            258,
+            29
+          ],
+          "text": "KẾT THÚC CHƯƠNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap01-0-8-0",
+      "source_rgba_sha256": "2b524e88cd388f1da264f5b868111b6414f894b699f32d581920c5a8bc288d80",
+      "width": 169,
+      "height": 17,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            169,
+            17
+          ],
+          "text": "CHƯƠNG TIẾP",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap01-0-9-0",
+      "source_rgba_sha256": "c15c59cbc45ea8a7d764c5f2b5abe7843b1cd5d6187300682aaaa4aac5c67386",
+      "width": 212,
+      "height": 20,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            212,
+            20
+          ],
+          "text": "ĐỘ CHÍNH XÁC",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap01-0-10-0",
+      "source_rgba_sha256": "3e30d58c68e6adf805b9fce140fd707cb2292a3fc2c4d876ed73f250f9b2ca02",
+      "width": 128,
+      "height": 22,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 10,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            22
+          ],
+          "text": "ĐỊCH ĐÃ HẠ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap01-0-11-0",
+      "source_rgba_sha256": "2298970b04c8167072b9b60ed29d574c0458a654f1cc038eb43a1bcfd9be63bc",
+      "width": 214,
+      "height": 20,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 11,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 10,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            214,
+            20
+          ],
+          "text": "SỐ LẦN CHẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap06-0-2-0",
+      "source_rgba_sha256": "bb0896913a9624c96252fbe757ed59cc7e961faaf1557131c99ddad35987eb61",
+      "width": 319,
+      "height": 23,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            319,
+            23
+          ],
+          "text": "TIẾP: CHƯƠNG CUỐI",
+          "align": "center"
+        }
+      ],
+      "background": [
+        205,
+        205,
+        185,
+        255
+      ],
+      "foreground": [
+        40,
+        25,
+        20,
+        255
+      ]
+    },
+    {
+      "id": "texture.id22c-0-3-0",
+      "source_rgba_sha256": "325034737bb9930af30e3e91b0732462188fcb54d37c4e1e495e514d70154527",
+      "width": 432,
+      "height": 80,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id22c.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            432,
+            80
+          ],
+          "text": "NHẬN THƯỞNG HIẾM!",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.id22c-0-4-0",
+      "source_rgba_sha256": "08736304704b01f61349b2c31b05484c5d72407e24bb0b87f51a805204afa157",
+      "width": 432,
+      "height": 80,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id22c.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            432,
+            80
+          ],
+          "text": "NHẬN THƯỞNG!",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.id22c-0-7-0",
+      "source_rgba_sha256": "04367975adb8d52f9ecad29d17a7e69740866061e11324615464ac06c388fb9b",
+      "width": 512,
+      "height": 119,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id22c.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            119
+          ],
+          "text": "ĐIỂM CAO NHẤT",
+          "align": "center"
+        }
+      ],
+      "style": "plaque"
+    },
+    {
+      "id": "texture.id22c-4-0-0",
+      "source_rgba_sha256": "8bdd78dc3ed91c260849e95f88cc4fef2e5c3874381c54fcfdd8aec6e4631239",
+      "width": 400,
+      "height": 52,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id22c.dat",
+          "entry": 4,
+          "tpl": 0,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            400,
+            52
+          ],
+          "text": "THỜI GIAN NẠP",
+          "align": "center"
+        }
+      ],
+      "style": "plaque"
+    },
+    {
+      "id": "texture.id400-0-4-0",
+      "source_rgba_sha256": "489d001f95fb82b036b4612db9cc190a331ed63fb046f572994008a3ac26925a",
+      "width": 184,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id400.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            184,
+            48
+          ],
+          "text": "LIÊN TIẾP",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.id400-0-5-0",
+      "source_rgba_sha256": "2491ad85aa4d267712101fc0278fa28204eb5b33000256af74bcb602df8e4972",
+      "width": 352,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id400.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            352,
+            32
+          ],
+          "text": "BẮT ĐẦU NHIỆM VỤ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.id400-0-7-0",
+      "source_rgba_sha256": "9a370c877304b0b099d58ae0dd95802163a8faed24a28d0b81839c7dd5f41da8",
+      "width": 176,
+      "height": 56,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id400.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            176,
+            56
+          ],
+          "text": "THỜI GIAN THƯỞNG\n+",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.id400-0-8-0",
+      "source_rgba_sha256": "d0aa731e527aa172e2923b8994f61e2259daa769b289d10770b57601c261f59e",
+      "width": 376,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/id400.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            376,
+            32
+          ],
+          "text": "KẾT THÚC NHIỆM VỤ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.omk_t0-0-2-0",
+      "source_rgba_sha256": "58006af94e6d1aab5e449f30db1e66703dff41d8a20d83a09d43b3bccb93cd75",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/omk_t0.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/omk_t1.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Điểm cao nhất",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.omk_t0-0-8-0",
+      "source_rgba_sha256": "f35ae6a78b917a5d54a022841bf14cf1e0ddd7bfebf35686d3431d3b0e5ceef9",
+      "width": 176,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/omk_t0.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/omk_t1.dat",
+          "entry": 0,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            176,
+            24
+          ],
+          "text": "BẮT ĐẦU",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.omk_t0-0-9-0",
+      "source_rgba_sha256": "9132c382cc277ad0e05f91340225313fa6b96c9bc0b8e1fe439821bf85633d73",
+      "width": 176,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/omk_t0.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/omk_t1.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            176,
+            24
+          ],
+          "text": "TRỞ LẠI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.omk_t0-0-18-0",
+      "source_rgba_sha256": "439f3369b8f5b90582ca77d6150219771abf48cad217f7d96850ec4801546832",
+      "width": 486,
+      "height": 42,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/omk_t0.dat",
+          "entry": 0,
+          "tpl": 18,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/omk_t1.dat",
+          "entry": 0,
+          "tpl": 18,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            486,
+            42
+          ],
+          "text": "LÍNH ĐÁNH THUÊ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-0-0",
+      "source_rgba_sha256": "586101370683b44c8a8f09216077b3a8347403ecd522f90a0b423afb2de06bcb",
+      "width": 536,
+      "height": 251,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 0,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            536,
+            251
+          ],
+          "text": "BẠN ĐÃ CHẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-1-0",
+      "source_rgba_sha256": "831e13a9602c66d814c012e119a25a9d7a805ee11974ec28b9b26f5e2696fd86",
+      "width": 176,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 1,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            176,
+            26
+          ],
+          "text": "Đang tải...",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-4-0",
+      "source_rgba_sha256": "c094772914dcdbadabad1d7d9bb98887e6af26589805e2571af9bfe7df2dd4c6",
+      "width": 248,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            248,
+            26
+          ],
+          "text": "Tiếp tục /",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-5-0",
+      "source_rgba_sha256": "824bbb7e5c861a2409e5b7e1283488109275bbd8f51498c221ab8f9776e11f2d",
+      "width": 366,
+      "height": 40,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            366,
+            40
+          ],
+          "text": "NHIỆM VỤ THẤT BẠI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-1-0",
+      "source_rgba_sha256": "b4853ad55a31b02900c00f447ee215f46bd979bf045668271642f2db5201f1f8",
+      "width": 190,
+      "height": 42,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 1,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            190,
+            42
+          ],
+          "text": "TÙY CHỌN",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-2-0",
+      "source_rgba_sha256": "7aca1b108891ae076dbf62e76e76ce177143cbe9121b44756b1f15f0d7be8d2c",
+      "width": 265,
+      "height": 31,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            265,
+            31
+          ],
+          "text": "CHƠI LẠI hoặc TẢI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-3-0",
+      "source_rgba_sha256": "990ff8841999e9513f8c668ea6f2f33b950ecb6c4aef2f965ff9d3421e48b93a",
+      "width": 357,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            357,
+            26
+          ],
+          "text": "CÀI ĐẶT ĐIỀU KHIỂN",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-4-0",
+      "source_rgba_sha256": "fbeb47a77ef249fbe88e8c14339e6779f6ca3574e07bc797ddbafd3f2814e91a",
+      "width": 242,
+      "height": 31,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            242,
+            31
+          ],
+          "text": "CHỈNH ĐỘ SÁNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-5-0",
+      "source_rgba_sha256": "05a87ffac1633b87a4ea396e164bf6bc9b48f4ef1f1de3cd4938a290ad3c4ffc",
+      "width": 256,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            256,
+            26
+          ],
+          "text": "CÀI ĐẶT ÂM THANH",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-6-0",
+      "source_rgba_sha256": "127ab4325d5ffa9e86289bc5a57cad9a5dea1ed7a71020816051b38ca5bbb4bc",
+      "width": 91,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 6,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            91,
+            26
+          ],
+          "text": "TRỞ LẠI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-7-0",
+      "source_rgba_sha256": "8ae6abfc8423eb1b5bbf37a74a79e053cca7cf54c0f4c06006e65cdbec6add54",
+      "width": 523,
+      "height": 53,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            523,
+            53
+          ],
+          "text": "CHƠI LẠI hoặc TẢI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-8-0",
+      "source_rgba_sha256": "2fc39448de961f6654854b4c6dc2dacf89535f9e58347b746b9b6256b4041a17",
+      "width": 491,
+      "height": 36,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            491,
+            36
+          ],
+          "text": "CHƠI LẠI TỪ ĐIỂM TIẾP TỤC",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-9-0",
+      "source_rgba_sha256": "fe9ea701887288ca123c149f75f65b9e1c4ac648b8b484c10497103fbb6733d2",
+      "width": 191,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 9,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            191,
+            26
+          ],
+          "text": "TẢI LƯỢT CHƠI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-10-0",
+      "source_rgba_sha256": "3119126ed16606d8cd3d794918cee11901dcf358f7a30377c0c17927deb6db2d",
+      "width": 297,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 10,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            297,
+            26
+          ],
+          "text": "KHỞI ĐỘNG LẠI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-11-0",
+      "source_rgba_sha256": "1add41f6a078340b8cd2740db9134c722976075d023ec675e11680592e0b0816",
+      "width": 476,
+      "height": 53,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 11,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            476,
+            53
+          ],
+          "text": "CHỈNH ĐỘ SÁNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-12-0",
+      "source_rgba_sha256": "5466b1fe585ef172603359567e2a510982d24bb9bbebba348763cb479225fbd7",
+      "width": 618,
+      "height": 38,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 12,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            618,
+            38
+          ],
+          "text": "CÀI ĐẶT ĐIỀU KHIỂN",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-13-0",
+      "source_rgba_sha256": "8144394f4d82e438864781fe7f18d260b90f219de4f3bdf1490266fdde1849ed",
+      "width": 504,
+      "height": 42,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 13,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            504,
+            42
+          ],
+          "text": "CÀI ĐẶT ÂM THANH",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-14-0",
+      "source_rgba_sha256": "532510d0b3d12b06633bb5f6a62b327ce9aaf9e9d99dc40a59116be79eaa2117",
+      "width": 185,
+      "height": 31,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 14,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            185,
+            31
+          ],
+          "text": "ĐẢO CHIỀU NGẮM",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-15-0",
+      "source_rgba_sha256": "41cc6359152180f496f9a11d67372e657505d14b3afaef0851a6c2a673facddb",
+      "width": 129,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 15,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            129,
+            26
+          ],
+          "text": "RUNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-25-0",
+      "source_rgba_sha256": "d697fb05032bf0b58fbba05afb0f9987fc4eab8eaf12c7d678d3b0770d01e623",
+      "width": 190,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 25,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            190,
+            26
+          ],
+          "text": "RÚT DAO NHANH",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-27-0",
+      "source_rgba_sha256": "6bc6fe3acf33d404910810e2aeb9f3b0fbabf561d59414659cec8851b93749ec",
+      "width": 91,
+      "height": 25,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 27,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            91,
+            25
+          ],
+          "text": "KIỂU II",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.result-0-4-0",
+      "source_rgba_sha256": "9954d43b43412b388b4d323c6bb449f6b3f22dde02aa3b3e3fcdad1da424a369",
+      "width": 523,
+      "height": 175,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/result.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            160,
+            34
+          ],
+          "text": "Kết quả",
+          "align": "left"
+        },
+        {
+          "rect": [
+            140,
+            40,
+            260,
+            28
+          ],
+          "text": "Độ chính xác:",
+          "align": "right"
+        },
+        {
+          "rect": [
+            220,
+            77,
+            165,
+            27
+          ],
+          "text": "Địch đã hạ:",
+          "align": "right"
+        },
+        {
+          "rect": [
+            110,
+            113,
+            275,
+            27
+          ],
+          "text": "Số lần chết:",
+          "align": "right"
+        },
+        {
+          "rect": [
+            260,
+            149,
+            120,
+            26
+          ],
+          "text": "Thời gian:",
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cap-1-2-0",
+      "source_rgba_sha256": "db0efae8f55f9e6c9835cfa4bec4dd7aee3cd112e271c2c513f26ee1e1f2e338",
+      "width": 328,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cap.dat",
+          "entry": 1,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            24,
+            0,
+            136,
+            32
+          ],
+          "text": "Xoay",
+          "align": "center"
+        },
+        {
+          "rect": [
+            287,
+            0,
+            41,
+            32
+          ],
+          "text": "Âm",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cap-1-3-0",
+      "source_rgba_sha256": "e82242cb1d963089df4e8cf4bbd73330a5eb68f482e1ffb43bc38b2860f1647a",
+      "width": 224,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cap.dat",
+          "entry": 1,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            28,
+            0,
+            196,
+            24
+          ],
+          "text": "Xem chi tiết",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-0-0",
+      "source_rgba_sha256": "cb629316d901113d7e067b2784034c3583c7c5e6b11603ceac2ea0cd11cb055a",
+      "width": 320,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 0,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 0,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            26,
+            0,
+            294,
+            32
+          ],
+          "text": "Đổi lựa chọn",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-1-0",
+      "source_rgba_sha256": "35f46aedf2c6c49fdd69b2039cdc1d844995036c24a2eae280f6a83107d52b23",
+      "width": 80,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 1,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 1,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            80,
+            16
+          ],
+          "text": "Trở lại",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-2-0",
+      "source_rgba_sha256": "4b76b71146230db40c72c059be28e43a8e6869ca3fbe6914b33a5e1742e00c08",
+      "width": 112,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 2,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            112,
+            32
+          ],
+          "text": "Vũ khí\nHồi phục",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-3-0",
+      "source_rgba_sha256": "d806ff9dccfb8893557ca814a90a7ec77e609f73b48c4c41741ba918d315d9fb",
+      "width": 96,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 3,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            96,
+            32
+          ],
+          "text": "Chìa khóa\nKho báu",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-5-0",
+      "source_rgba_sha256": "88cd082040aa681e1b3b59569be293d0aff8762d3490f80420674df6c2c62fe1",
+      "width": 115,
+      "height": 20,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            115,
+            20
+          ],
+          "text": "Bán kính nổ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-7-0",
+      "source_rgba_sha256": "636f3770576f2d4ea6c607f4f25c0460da5669eedca5019c35477cebec89dfc1",
+      "width": 85,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            85,
+            16
+          ],
+          "text": "Kiểm tra",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-9-0",
+      "source_rgba_sha256": "cb15df2795d51d7b42edfefb954cb1a91883b1614450e14964f3b38a9e620181",
+      "width": 85,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 9,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 9,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            85,
+            16
+          ],
+          "text": "Kết hợp",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-12-0",
+      "source_rgba_sha256": "c409aec2896482c7ef6f71025b6d983a168ef31db9061886a38b1f8e1efb64c2",
+      "width": 88,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 12,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 12,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            88,
+            16
+          ],
+          "text": "Tài liệu",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-14-0",
+      "source_rgba_sha256": "656d76cc48959d482be33d115ae35166a3bf3989da2080300a316941f0b75e3a",
+      "width": 104,
+      "height": 22,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 14,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 14,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            104,
+            22
+          ],
+          "text": "Trang bị",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-16-0",
+      "source_rgba_sha256": "b0c994b3f6bf10116fed64db492de4cf42c4efb4dd8232a599732a13adbea6b1",
+      "width": 96,
+      "height": 19,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 16,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 16,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            96,
+            19
+          ],
+          "text": "Vứt",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-17-0",
+      "source_rgba_sha256": "8d514f4e865802d1579ea92174a0f9b7a47c247130b3f019abcd5a98b5b65f80",
+      "width": 84,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 17,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 17,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            84,
+            16
+          ],
+          "text": "Dùng",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-23-0",
+      "source_rgba_sha256": "537e2cf8e94036a317ed6c6afb64480797de8fee3d41ab631ec58da4f9c83ec9",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 23,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 23,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Cấp",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-24-0",
+      "source_rgba_sha256": "34efc41a233e183246c3a9bb82f5f1ff4456db8c91ef2414c085f78a84c461dc",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 24,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 24,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Tốc độ nạp",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-25-0",
+      "source_rgba_sha256": "956d4ba88bcc6d0f395b709915ae2089750f31c683700ab48635739eaa3bfafa",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 25,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 25,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Nhịp bắn",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-26-0",
+      "source_rgba_sha256": "c43f7ee7de6f82f95b69ddc2fcfee5a006f19bfc31f221971ec798c9838f6ce0",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 26,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 26,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Sức chứa",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-27-0",
+      "source_rgba_sha256": "8f1f7fc474f56446112d04aba2be09d3a04300eb41754d0fa1633401502d7a2a",
+      "width": 128,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 27,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 27,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            24
+          ],
+          "text": "Uy lực",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_item-1-1-0",
+      "source_rgba_sha256": "63c95275b4514eb94b08565bb0b8ce6f2204fae64a84f537ab44911b496af076",
+      "width": 144,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_item.dat",
+          "entry": 1,
+          "tpl": 1,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 14,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            144,
+            24
+          ],
+          "text": "Kho báu",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_item-1-8-0",
+      "source_rgba_sha256": "b0595cf742e9a98669253a7f66883c4c83a982fb43685a1fb4e5d228f67064ee",
+      "width": 104,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_item.dat",
+          "entry": 1,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            104,
+            24
+          ],
+          "text": "Vật quan trọng",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-4-0",
+      "source_rgba_sha256": "96d956464b975b7a47089834941c003911c45c0cb7876833260f76b6f6349c48",
+      "width": 144,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            144,
+            24
+          ],
+          "text": "Điểm đến",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-5-0",
+      "source_rgba_sha256": "477e8602ebbcec6dcc11b97dcb06d0c2a14b364e7cfa9fa1ead18ab0b37abd89",
+      "width": 144,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            144,
+            24
+          ],
+          "text": "Thương nhân",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-11-0",
+      "source_rgba_sha256": "6c91a9bf78cdf8454e5cb980be8edd8badd3440100cd2ce3a7c1f75440d4692e",
+      "width": 472,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 11,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            57,
+            0,
+            69,
+            32
+          ],
+          "text": "Toàn cảnh",
+          "align": "center"
+        },
+        {
+          "rect": [
+            253,
+            0,
+            66,
+            32
+          ],
+          "text": "Cuộn",
+          "align": "center"
+        },
+        {
+          "rect": [
+            341,
+            0,
+            100,
+            32
+          ],
+          "text": "Chọn dấu",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-12-0",
+      "source_rgba_sha256": "4d10bf89bd3785a989f64d17e0ac53ca8664a938db2f17209122517e6a3dc251",
+      "width": 472,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 12,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            134,
+            0,
+            65,
+            32
+          ],
+          "text": "Chi tiết",
+          "align": "center"
+        },
+        {
+          "rect": [
+            221,
+            0,
+            103,
+            32
+          ],
+          "text": "Chọn dấu",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-13-0",
+      "source_rgba_sha256": "0233e5ec337844c9315cf5afde73a3b9113b5e1bfd0216f301bc7f50a4aee7b9",
+      "width": 144,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 13,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            144,
+            24
+          ],
+          "text": "Nhiệm vụ phụ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-15-0",
+      "source_rgba_sha256": "baffdbdb1e4edc7732932bf841ef48ea02317b55991b651d992fd9d16dcbf425",
+      "width": 144,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 15,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            144,
+            24
+          ],
+          "text": "Máy chữ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-16-0",
+      "source_rgba_sha256": "63dab1ca00991c9f5d9a6497fc8d9d1ae0907fafdc324608512e829525f8f7b2",
+      "width": 112,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 16,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            112,
+            24
+          ],
+          "text": "LÂU ĐÀI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-17-0",
+      "source_rgba_sha256": "1759079cab2ba856e5d610394e86384ab954183541532a8fd81884cc84fd2c64",
+      "width": 112,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 17,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            112,
+            24
+          ],
+          "text": "HÒN ĐẢO",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-18-0",
+      "source_rgba_sha256": "e4430cdffe4a588163c69c9d404e2784643e19aa378d78e85065b5228bbab6d3",
+      "width": 112,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 18,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            112,
+            24
+          ],
+          "text": "NGÔI LÀNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_map-0-22-0",
+      "source_rgba_sha256": "b4dcb3fe10f4c34f64556f7b02e62404cf6035ff2ff05d912b45ba5c97162c51",
+      "width": 472,
+      "height": 32,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_map.dat",
+          "entry": 0,
+          "tpl": 22,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            174,
+            0,
+            64,
+            32
+          ],
+          "text": "Có/Không",
+          "align": "center"
+        },
+        {
+          "rect": [
+            259,
+            0,
+            60,
+            32
+          ],
+          "text": "Trở lại",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-2-0",
+      "source_rgba_sha256": "cba4f32b2f841d89fdab4bf4a06f0f0bd6a4cec0d1ad13508a57f93c60ca862b",
+      "width": 104,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            104,
+            24
+          ],
+          "text": "Mua",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-3-0",
+      "source_rgba_sha256": "9b57bd85b32c5ec23a7a169aacdccf90f5649f1bbab0880f787b736a8b004dcc",
+      "width": 104,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            104,
+            24
+          ],
+          "text": "Bán",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-4-0",
+      "source_rgba_sha256": "ec4620dc5fec34fa69ae9cd31036ad4bcbd6055532d0793c108cba99ab8273de",
+      "width": 104,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            104,
+            24
+          ],
+          "text": "Nâng cấp",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-5-0",
+      "source_rgba_sha256": "597a8e2a66aec7543587f0b933de8a1656f6bd59d8ec7a6c6d7ecf14205ef137",
+      "width": 160,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            160,
+            24
+          ],
+          "text": "Hết hàng",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-6-0",
+      "source_rgba_sha256": "5e87c28525a6a1b969d925eeb6c8a3308577dd7687a9f84c21409bd229869b3d",
+      "width": 160,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            160,
+            24
+          ],
+          "text": "Có sẵn",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-7-0",
+      "source_rgba_sha256": "1e8315002e4fe48bbf51f7671fbfcd81b5e01dfcc06a9e42b33bfe2b0bac623c",
+      "width": 100,
+      "height": 37,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            100,
+            37
+          ],
+          "text": "Hàng mới",
+          "align": "center"
+        }
+      ],
+      "style": "plaque"
+    },
+    {
+      "id": "texture.ss_shop-0-10-0",
+      "source_rgba_sha256": "9cc378e0ba34c22db5e687154e706d18d1f08bd015e19b9b7766e6c688f5c254",
+      "width": 536,
+      "height": 104,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 10,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            74,
+            14,
+            84,
+            29
+          ],
+          "text": "Bán",
+          "align": "center"
+        },
+        {
+          "rect": [
+            175,
+            14,
+            87,
+            29
+          ],
+          "text": "Mua",
+          "align": "center"
+        },
+        {
+          "rect": [
+            279,
+            14,
+            83,
+            29
+          ],
+          "text": "Nâng cấp",
+          "align": "center"
+        },
+        {
+          "rect": [
+            175,
+            60,
+            87,
+            31
+          ],
+          "text": "Trở lại",
+          "align": "center"
+        }
+      ],
+      "background": [
+        64,
+        55,
+        42,
+        255
+      ],
+      "foreground": [
+        235,
+        224,
+        195,
+        255
+      ]
+    },
+    {
+      "id": "texture.title-0-3-0",
+      "source_rgba_sha256": "c1d9bfb9b92956c0430e430daaaa43f5a8f582ad3f7e24e8e10925b0396dadd9",
+      "width": 387,
+      "height": 20,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            387,
+            20
+          ],
+          "text": "ĐƯỢC NINTENDO CẤP PHÉP",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-19-0",
+      "source_rgba_sha256": "d84ff254b180948343e0c808c0ccd13d2ece7931337b7217351e1b32925a677a",
+      "width": 185,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 19,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            185,
+            14
+          ],
+          "text": "NHIỆM VỤ ADA",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-20-0",
+      "source_rgba_sha256": "7b01bbecc375bee0b284b77e7de45e787750cdd0dea09821ec801cb917c1a77f",
+      "width": 196,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 20,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            196,
+            14
+          ],
+          "text": "LÍNH ĐÁNH THUÊ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-22-0",
+      "source_rgba_sha256": "81045bcd4bd65635c28520b68291ef1c63f56ecc94a3c6df9af1e79b388d2ba5",
+      "width": 131,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 22,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            131,
+            14
+          ],
+          "text": "BẮT ĐẦU",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-23-0",
+      "source_rgba_sha256": "4bdf35a192b50149cdd7ac5b45e9781f5ad1f25550470c8341dda2d1465abbd5",
+      "width": 87,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 23,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            87,
+            14
+          ],
+          "text": "TÙY CHỌN",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-25-0",
+      "source_rgba_sha256": "2583e5a5cf3e923b93ab7c8b83923267c298f34a84df08c698c50b85c41681e3",
+      "width": 528,
+      "height": 132,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 25,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            528,
+            43
+          ],
+          "text": "LƯU Ý",
+          "align": "left"
+        },
+        {
+          "rect": [
+            0,
+            44,
+            528,
+            88
+          ],
+          "text": "Trò chơi có ngôn từ gây sốc\nvà những cảnh bạo lực, đẫm máu.",
+          "align": "left"
+        }
+      ],
+      "blur": 1.2
+    },
+    {
+      "id": "texture.title-0-28-0",
+      "source_rgba_sha256": "00243410e97b71ca7b09265f131c27c8106f9b043ce93262d1232d59d3e659fd",
+      "width": 160,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 28,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            160,
+            14
+          ],
+          "text": "CHUYÊN NGHIỆP",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-29-0",
+      "source_rgba_sha256": "f57f1a023cb9890b5098294d33d3c0c5072802e1c7e0fc77b93adc8faf5f8adf",
+      "width": 528,
+      "height": 132,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 29,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            528,
+            43
+          ],
+          "text": "LƯU Ý",
+          "align": "left"
+        },
+        {
+          "rect": [
+            0,
+            44,
+            528,
+            88
+          ],
+          "text": "Trò chơi có ngôn từ gây sốc\nvà những cảnh bạo lực, đẫm máu.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-45-0",
+      "source_rgba_sha256": "c7fe5428deb677eb40ff4feef8479247bb365520b5caab6645dfc10900386ec4",
+      "width": 87,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 45,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            87,
+            14
+          ],
+          "text": "THƯỜNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-47-0",
+      "source_rgba_sha256": "e18793e1c3e03323ca0de48568fd24d25b93b317e641c02f2def91dc16818c4e",
+      "width": 100,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 47,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            100,
+            14
+          ],
+          "text": "TẢI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-49-0",
+      "source_rgba_sha256": "52b4304e72d0ee3e78499ef2fe0fb39c5b823444ac0eeed183171bea16c78fb8",
+      "width": 560,
+      "height": 180,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 49,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            560,
+            180
+          ],
+          "text": "Bản đang phát triển.\nCó thể phát sinh lỗi ngoài dự kiến.\nMong bạn thông cảm.",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-52-0",
+      "source_rgba_sha256": "1a828ce0688795da98fb3b0cb8e53d9164ae36159df7f066d3d58daff5cb84ab",
+      "width": 188,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 52,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            188,
+            14
+          ],
+          "text": "TRÒ CHƠI MỚI",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-56-0",
+      "source_rgba_sha256": "34bc2f4bb1171a7262c6695002512dfa3ff9324baa8db6aad4c39233cd8069ee",
+      "width": 272,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 56,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            272,
+            14
+          ],
+          "text": "CHỌN NGÔN NGỮ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-57-0",
+      "source_rgba_sha256": "7298fdd6cbd37554c5d3da598da857963fb262db03cf39c2bcc541fef97f4439",
+      "width": 90,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 57,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            90,
+            14
+          ],
+          "text": "TIẾNG ANH",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-58-0",
+      "source_rgba_sha256": "2328d525afc8d31bdd3c3ccc0d7ac2868224fa53a65abafe7e6d58abf78c1344",
+      "width": 106,
+      "height": 18,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 58,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            106,
+            18
+          ],
+          "text": "TIẾNG VIỆT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-59-0",
+      "source_rgba_sha256": "645e89a0007bf1ae4c56b58a7673d924f88c79fabc96e4fe23290742a0239b6f",
+      "width": 98,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 59,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            98,
+            14
+          ],
+          "text": "TIẾNG ĐỨC",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-60-0",
+      "source_rgba_sha256": "d7c7498a0e77e9e468b80e425abbc29a16a179e571849e60c2570ca198974e2a",
+      "width": 101,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 60,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            101,
+            14
+          ],
+          "text": "TIẾNG Ý",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-61-0",
+      "source_rgba_sha256": "676fec953c84f90dd4cd019e22ccd4ba5b5d5a2e8409bf3b036d89e30a69ea86",
+      "width": 88,
+      "height": 19,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 61,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            88,
+            19
+          ],
+          "text": "TÂY BAN NHA",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.chap01-0-7-0",
+      "source_rgba_sha256": "a9f1f190de6788825e999aa2d5a54071dfa64f58ca059919ff04ac720349e95f",
+      "width": 60,
+      "height": 20,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/chap01.dat",
+          "entry": 0,
+          "tpl": 7,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap02.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap03.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap04.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap05.dat",
+          "entry": 0,
+          "tpl": 5,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap06.dat",
+          "entry": 0,
+          "tpl": 6,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/chap07.dat",
+          "entry": 0,
+          "tpl": 4,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            60,
+            20
+          ],
+          "text": "TỔNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-2-0",
+      "source_rgba_sha256": "548dae2d9963c352f904045b2cdd014954b530b1a80cf264f61f64ef7b614cab",
+      "width": 48,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 2,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            24
+          ],
+          "text": "Có",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-0-3-0",
+      "source_rgba_sha256": "87132355002f9a6823ba9e15f43519a5b1dce920b8e5a427a992fe7cdd17b934",
+      "width": 72,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 0,
+          "tpl": 3,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            72,
+            24
+          ],
+          "text": "Không",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-19-0",
+      "source_rgba_sha256": "88fce404b41c52b22157c830270bcbda722f609bad9d33559df859d1ab770368",
+      "width": 47,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 19,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            47,
+            26
+          ],
+          "text": "CÓ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-20-0",
+      "source_rgba_sha256": "5d690a36200f6e597daa3bc1ba4657a9b5098973782ba1ac49bb3729b6cc2dfc",
+      "width": 49,
+      "height": 26,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 20,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            49,
+            26
+          ],
+          "text": "KHÔNG",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.option-4-26-0",
+      "source_rgba_sha256": "804b9b5b61d29b528645cabe78a4492a59580d130c3228d001e929e8838f77fa",
+      "width": 79,
+      "height": 25,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/option.dat",
+          "entry": 4,
+          "tpl": 26,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            79,
+            25
+          ],
+          "text": "KIỂU I",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-8-0",
+      "source_rgba_sha256": "3740b6ebca538220b1611532e23a4f218a57e4d4101de5bfbc742db12a26da55",
+      "width": 64,
+      "height": 17,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 8,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 8,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            64,
+            17
+          ],
+          "text": "Nạp đạn",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-11-0",
+      "source_rgba_sha256": "9f1a29e00cfd3c3d344f3cbfedb7fe450d96871d5df3c5dbecd5467ad4670673",
+      "width": 44,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 11,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 11,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            44,
+            16
+          ],
+          "text": "Đồ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-13-0",
+      "source_rgba_sha256": "102839822bd70734ea6cb2673e943956d81e6f9e600a451fec9e3ff11d88328b",
+      "width": 56,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 13,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 13,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            56,
+            24
+          ],
+          "text": "Bản đồ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-15-0",
+      "source_rgba_sha256": "2cbe86277b6aa9f0620978881a42c3ef69acd675c2b5db0761fede59482214a4",
+      "width": 40,
+      "height": 24,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 15,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 15,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            40,
+            24
+          ],
+          "text": "Trở lại",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-18-0",
+      "source_rgba_sha256": "7c0b89380106ee7a47d8b16edd7340d75b84834bcf4c01d2b4f8892a9c1d6d40",
+      "width": 75,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 18,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 18,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            75,
+            16
+          ],
+          "text": "Tháo",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-19-0",
+      "source_rgba_sha256": "71a9ab731e11d1766b38ce3a4060dd6acd2a4b961ee7071fd24ee6da58ba423d",
+      "width": 34,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 19,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 19,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            34,
+            16
+          ],
+          "text": "Có",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_cmmn-2-20-0",
+      "source_rgba_sha256": "5153f7a5a5556668c1ffac174d29e11c077a133afb161318f695b07bcd4a4e68",
+      "width": 46,
+      "height": 16,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_cmmn.dat",
+          "entry": 2,
+          "tpl": 20,
+          "descriptor": 0
+        },
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 1,
+          "tpl": 20,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            46,
+            16
+          ],
+          "text": "Không",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.ss_shop-0-9-0",
+      "source_rgba_sha256": "106ba10dd4da20bde748ac18be43c586380d5d22b29106e7a69c86cc21665b29",
+      "width": 33,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/ss_shop.dat",
+          "entry": 0,
+          "tpl": 9,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            33,
+            14
+          ],
+          "text": "Mới",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.title-0-46-0",
+      "source_rgba_sha256": "feb6503aec2f13712c2e4eec74ad26dd5dd36a95aaf412c7d25961e5517ba685",
+      "width": 74,
+      "height": 14,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "ss/Fra/title.dat",
+          "entry": 0,
+          "tpl": 46,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            74,
+            14
+          ],
+          "text": "DỄ",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-15-0",
+      "source_rgba_sha256": "16e3692b4610f64f4756cffcb688799ad12ebcf35eb21a8d27bf86c31876e0bc",
+      "width": 48,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 15,
+          "descriptor": 0
+        }
+      ],
+      "style": "badge",
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "text": "HẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-15-1",
+      "source_rgba_sha256": "4ecbfeccaee0f9dba6f088b9f10d7b0d8e98dc1825f1e73fb4fe1cf259267b81",
+      "width": 48,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 15,
+          "descriptor": 1
+        }
+      ],
+      "style": "badge",
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "text": "HẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-15-2",
+      "source_rgba_sha256": "5c244daacc0ce86a9ec22c78b6ab09e4bcd09f011596724af84b2f3360b58ec8",
+      "width": 48,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 15,
+          "descriptor": 2
+        }
+      ],
+      "style": "badge",
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "text": "HẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-15-3",
+      "source_rgba_sha256": "4296790e80d66aa09cbb7d287646fe283a0441ce1d5b80996ddd925c612d56a4",
+      "width": 48,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 15,
+          "descriptor": 3
+        }
+      ],
+      "style": "badge",
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "text": "HẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-15-4",
+      "source_rgba_sha256": "7e8e1b046cb9df3a2ccc9243de372a599e1547f0b51e97094765ba696282b80f",
+      "width": 48,
+      "height": 48,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 15,
+          "descriptor": 4
+        }
+      ],
+      "style": "badge",
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "text": "HẾT",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "texture.core-25-29-0",
+      "source_rgba_sha256": "7177f04ca25e5ed4c7a26bfec30dd8c015d0609043e40fa3a5b22b0df60b2b0a",
+      "width": 47,
+      "height": 23,
+      "font": "NotoSerifJP-Black.otf",
+      "targets": [
+        {
+          "file": "etc/core.das",
+          "entry": 25,
+          "tpl": 29,
+          "descriptor": 0
+        }
+      ],
+      "regions": [
+        {
+          "rect": [
+            0,
+            0,
+            47,
+            23
+          ],
+          "text": "START",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

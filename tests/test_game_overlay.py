@@ -12,12 +12,21 @@ sys.path.insert(0,str(ROOT/'tools/localization'))
 import re4_text as text
 from compile_game import compile_pack, safe_message, wrap
 from import_switch import controls, fnv, canonical
-from install_game_data import apply_font, update_fst
+from install_game_data import apply_font, update_fst, apply_texture
+from extract_game import layout_template
 import base64
 import hashlib
 
 
 class LocalDataSafety(unittest.TestCase):
+    def test_texture_delta_rejects_wrong_source_and_reordering(self):
+        source=b'header-pixels-tail';target=b'header-NEWELS-tail'
+        self.assertEqual(len(source),len(target))
+        patch=dict(source_sha256=hashlib.sha256(source).hexdigest(),target_sha256=hashlib.sha256(target).hexdigest(),size=len(source),operations=[[7,base64.b64encode(b'NEWELS').decode()]])
+        self.assertEqual(apply_texture(source,patch),target)
+        with self.assertRaises(ValueError):apply_texture(source+b'x',patch)
+        with self.assertRaises(ValueError):apply_texture(source,dict(patch,operations=[[7,'YQ=='],[6,'YQ==']]))
+
     def test_fst_changes_only_the_font_length(self):
         # Root, font directory, one font file, unrelated file; offsets must remain intact.
         fst=struct.pack('>12I',0x1000000,0,4,0x1000001,0,3,6,0x123400,100,19,0x567800,80)+b'\0font\0common_p.fnt\0other.bin\0'
@@ -40,6 +49,23 @@ class LocalDataSafety(unittest.TestCase):
 
 
 class TextFormats(unittest.TestCase):
+    def test_template_retains_spaces_around_dynamic_name(self):
+        codes=[0,0xa7,0x80,2,9,0x80,0xa8,8,1]
+        self.assertEqual(layout_template(codes,['first','second']),[[0],'first',[0x80],[2,9],[0x80],'second',[8],[1]])
+
+    def test_item_heading_break_is_kept_but_body_is_reflowed(self):
+        codes=[0,17,3,3,0xa7,0x80,0xa8,3,0xa9,1]
+        result=wrap(codes,[8]*361)
+        self.assertEqual(result[:4],[0,17,3,3])
+        self.assertEqual(result.count(3),2) # one is the argument of call 17; one is the heading newline
+        self.assertEqual(controls(result),controls(codes))
+
+    def test_single_line_labels_are_never_wrapped(self):
+        codes=[0]+[0xa7]*12+[14]
+        row=dict(target_words=codes,translation=text.decode(codes),source_controls=[['c',0],['c',14]],layout='single_line')
+        self.assertEqual(safe_message(row,[8]*361),codes)
+        with self.assertRaises(ValueError):safe_message(row,[60]*361)
+
     def test_prose_reflow_removes_imported_orphan_line_and_balances(self):
         reverse={c:g+0x80 for g,c in text.GLYPHS.items()}
         sentence='Con gái của tổng thống đã bị bắt cóc ngay trước\nkhi\ntôi nhận nhiệm vụ...'

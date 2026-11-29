@@ -76,7 +76,9 @@ def wrap(codes,advances,limit=600):
         for i,t in enumerate(page):
             if t==('c',3):
                 # Blank/leading/trailing lines retain explicit paragraph/layout meaning.
-                hard=i==0 or i==len(page)-1 or page[i-1]==('c',3) or page[i+1]==('c',3)
+                previous=next((x for x in reversed(page[:i]) if x!=('g',0)),None)
+                heading=previous is not None and previous[0]=='c' and previous[1] in (17,)
+                hard=i==0 or i==len(page)-1 or page[i-1]==('c',3) or page[i+1]==('c',3) or heading
                 if hard:
                     out.extend(_balanced_line(paragraph,advances,limit));paragraph=[];out.append(3)
                 else:paragraph.append(('g',0))
@@ -95,7 +97,12 @@ def safe_message(row,advances=None):
     if controls(codes)!=[tuple(x) for x in row['source_controls']]:raise ValueError('functional/control signature changed')
     if text.decode(codes)!=row['translation']:raise ValueError('translation and encoded words disagree')
     if len(codes)>4096:raise ValueError('message too large')
-    if advances:codes=wrap(codes,advances)
+    if advances:
+        if row.get('layout')=='single_line':
+            if any(t==('c',3) for t in text.tokens(codes)):raise ValueError('single-line label contains a newline')
+            width=sum(8 if t[1]==0 else max(0,advances[t[1]]-1) for t in text.tokens(codes) if t[0]=='g')
+            if width>600:raise ValueError('single-line label exceeds measured width budget')
+        else:codes=wrap(codes,advances)
     page,line=0,0
     for token in text.tokens(codes):
         if token[0]=='g':

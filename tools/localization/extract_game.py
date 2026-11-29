@@ -32,6 +32,28 @@ def segments(codes):
     flush();return result
 
 
+def layout_template(codes,unit_ids):
+    """Retain whitespace around functional codes, especially dynamic item-name calls."""
+    result=[];run=[];ids=iter(unit_ids)
+    def flush():
+        if not run:return
+        first=0;last=len(run)
+        while first<last and run[first] in (3,0x80):first+=1
+        while last>first and run[last-1] in (3,0x80):last-=1
+        if first==len(run):result.append(list(run))
+        else:
+            if first:result.append(run[:first])
+            result.append(next(ids))
+            if last<len(run):result.append(run[last:])
+        run.clear()
+    for t in text.tokens(codes):
+        if t[0]=='g':run.append(t[1]+0x80)
+        elif t[1]==3:run.append(3)
+        else:flush();result.append(list(t[1:]))
+    flush()
+    return result
+
+
 def source_entries(path,archive,prep):
     raw=path.read_bytes()
     if path.suffix.lower()=='.das' and archive.yz2.is_yz2(raw,0x400):
@@ -60,7 +82,7 @@ def main():
         for path in sorted(base.rglob('*')):
             if path.suffix.lower() not in ('.das','.drs','.dat','.evd'):continue
             relative=path.relative_to(base).as_posix();parts=relative.lower().split('/')
-            if len(parts)>2 and parts[1] in ('eng','ger','ita','spa','jpn','kor','chs','zht'):continue
+            if len(parts)>2 and parts[1] in ('eng','ger','ita','spa','esp','jpn','kor','chs','zht'):continue
             try:
                 entries=[d for t,d,l in source_entries(path,archive,a.prep) if t=='MDT']
                 hints=None
@@ -97,7 +119,7 @@ def main():
                                 if vn_parts and not record['translation']:record.update(translation=vn_parts[text_no],status='translated',origin='owner Switch translation')
                                 formatted.append(unit);text_no+=1
                             rows.append(dict(message_index=index,source_controls=controls(codes),source_sha256=hashlib.sha256(struct.pack('>'+str(len(codes))+'H',*codes)).hexdigest(),
-                                             segments=formatted,previous_id=oldrow['id'] if oldrow else None))
+                                             segments=layout_template(codes,[s for s in formatted if isinstance(s,str)]),previous_id=oldrow['id'] if oldrow else None))
                         except (ValueError,IndexError) as e:issues.append(dict(origin=origin,message=index,reason=str(e)))
                     table=dict(hash=key,sha256=hashlib.sha256(normalized).hexdigest(),context=context,resource=resource(path) or context,table=number,source_message_count=len(target),origins=[origin],rows=rows)
                     tables[key]=table;(output/'mdt'/f'{key}.bin').write_bytes(data)
