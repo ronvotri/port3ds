@@ -1,5 +1,7 @@
 # Bàn giao — VN.4, 2026-11-29
 
+Bổ sung bộ Windows một nút: tools/windows/README.vi.md và build_prep.sh/package_kit.py. Runtime Python embedded kèm riêng; FFmpeg tải lần đầu từ URL/SHA cố định. Bỏ 2 ROM vào ROMS, bấm TAO-SD-VIET-HOA.cmd, kết quả CHEP_VAO_THE. Không sửa ROM/ghi thẻ/ghi đè kết quả cũ. Không phát hành ROMS/work/_cache/logs. Binary game vẫn là tag vn-beta6-full-test-4; bộ Windows chỉ đổi công cụ chuẩn bị SD.
+
 Đích công khai ronvotri/port3ds, nhánh vn; main giữ upstream. Người dùng cho phép dùng bản Switch mình/team dịch và yêu cầu credit **Việt hóa bởi Votri Valley**.
 
 VN.4 phủ 3.229/3.229 bản ghi trong 284 bảng MDT có nội dung (291 bảng kể cả rỗng), 180 UI, 133 spec texture/menu/ảnh hướng dẫn, 394 binding/37 biến thể tệp. Alias 43 cảnh/323 câu có bằng chứng kiểm source/control/event. Chi tiết và cách tạo SD: docs/VN4.vi.md. Không còn unresolved/rejected trong kiểm kê. Tên riêng/placeholder nguồn giữ nguyên, reviewed=0; chưa console/playthrough/save-load. Không gọi đã chơi thử 100% hoặc sửa Verdugo.

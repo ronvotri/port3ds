@@ -1,5 +1,11 @@
 # Build từ đầu
 
+## Bộ Windows một nút
+
+Từ checkout Linux phân biệt hoa/thường và baseline beta6 đã có build/prep-tree, chạy `bash tools/windows/build_prep.sh /PATH/baseline /PRIVATE/windows-downloads`. Cần mingw-w64 GCC POSIX và windres. Script build hai CLI tĩnh, nhúng manifest UTF-8 để nhận đường dẫn có dấu trên Windows 10 1903+; không tải lại gói EXE từng bị cảnh báo.
+
+Tải Python embedded x64 theo URL và SHA256 trong tools/windows/dependencies.json vào thư mục downloads, rồi dùng `python3 tools/windows/package_kit.py --output /PRIVATE/windows-kit --downloads /PRIVATE/windows-downloads --game /PRIVATE/verified-vn4-dist`. Đích phải chưa tồn tại. Artifact game phải giữ COMMIT.txt, CIA/3DSX và checksum của build VN.4 đã xác minh. Kit chứa Python cùng giấy phép, code/delta và CLI; không chứa ROM, dữ liệu SD hay FFmpeg. Launcher tự tải đúng FFmpeg ZIP đã khóa SHA256, không tự đổi phiên bản khi nhà cung cấp cập nhật. Không đưa ROMS/work/_cache/logs vào ZIP phát hành. Xem tools/windows/README.vi.md.
+
 ## Môi trường
 
 Dùng Linux/WSL với filesystem Linux cho checkout, Git, Docker, Python 3, Pillow, numpy, FFmpeg libx264. Không clone engine lên filesystem Windows để build vì đường dẫn Tools/tools bị trùng. Dockerfile chính thức dùng devkitARM r68, libctru 2.7.0, citro3d 1.7.1, LLVM 22.1.8, makerom 0.19.0 và bannertool 1.2.3. Lock: localization/metadata/upstream-lock.json.

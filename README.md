@@ -8,6 +8,8 @@ Repository công khai: https://github.com/ronvotri/port3ds — nhánh `main` gi�
 
 Tài liệu: [BUILD](BUILD.md), [INSTALL](docs/INSTALL.vi.md), [UPDATE](UPDATE.md), [LOCALIZATION](LOCALIZATION.md), [HANDOVER](HANDOVER.md), [KNOWN_ISSUES](KNOWN_ISSUES.md), [tiến độ](docs/PROGRESS.md).
 
+**Windows một nút:** dùng bộ ZIP Windows riêng, bỏ đủ hai ROM vào `ROMS`, bấm `TAO-SD-VIET-HOA.cmd`, chờ thư mục `CHEP_VAO_THE`. Không cần tự cài Python/WSL; lần đầu tự tải FFmpeg và kiểm SHA256. [Hướng dẫn](tools/windows/README.vi.md). ZIP cộng đồng Linux VN.4 cũ vẫn dùng quy trình CLI riêng.
+
 Chi tiết bản đầy đủ theo kiểm kê và cách tạo SD: [VN.4](docs/VN4.vi.md). Nguồn nhập giai đoạn đầu: [Switch → 3DS](docs/SWITCH_IMPORT.vi.md). **Việt hóa bởi Votri Valley**; bản dịch Switch cũ do chủ dự án cùng team thực hiện, được cho phép dùng lại.
 
 ## Ghi công và giấy phép

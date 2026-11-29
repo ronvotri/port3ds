@@ -74,7 +74,8 @@ def verify_kit(root):
 
 def run(command, cwd, log):
     # Arguments stay separate; ROM names never become shell commands here.
-    print('\n> ' + Path(str(command[0])).name + ' ' + ' '.join(str(x) for x in command[1:]), flush=True)
+    log.write('\nCOMMAND: ' + subprocess.list2cmdline([str(x) for x in command]) + '\n')
+    log.flush()
     with subprocess.Popen([str(x) for x in command], cwd=cwd, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, encoding='utf-8', errors='replace') as process:
         for line in process.stdout:

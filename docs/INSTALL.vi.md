@@ -1,5 +1,7 @@
 # Cài bản thử VN.4
 
+Để tự tạo dữ liệu từ ROM trên Windows, ưu tiên [bộ Windows một nút](../tools/windows/README.vi.md): bỏ hai ROM vào ROMS → bấm TAO-SD-VIET-HOA.cmd → chép 3ds và cia trong CHEP_VAO_THE. Công cụ tự tải FFmpeg lần đầu, không yêu cầu tự cài Python/WSL.
+
 Dùng New 3DS, New 3DS XL hoặc New 2DS XL. VN.4 đã phủ toàn bộ chữ được kiểm kê, menu/vật phẩm/tài liệu và ảnh hướng dẫn; gameplay trên máy thật chưa được xác minh.
 
 1. Sao lưu save: upstream `/3ds/pueblo/saves/memcard.bin`, bản VN `/3ds/pueblo-vn/saves/memcard.bin`. Không thử trên save duy nhất.
