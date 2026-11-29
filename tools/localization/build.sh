@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PUEBLO_VARIANT=vi
 export PUEBLO_CLANG_EXTRA="${PUEBLO_CLANG_EXTRA:-} -DRE4_VN_TEXT=1"
-VERSION=${1:-Beta6-VN.4-TEST}
+VERSION=${1:-Beta6-VN.5-TEST}
 if [ "${#VERSION}" -gt 17 ]; then echo 'Version label exceeds the 17-character screen field'; exit 2; fi
 mkdir -p dist
 python3 tools/localization/compile_game.py localization/vi/game.json --font-patch localization/fonts/common-p-vn.patch.json --out dist/vn_text.bin --report dist/game-text-report.json

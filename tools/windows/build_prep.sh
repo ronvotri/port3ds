@@ -13,7 +13,7 @@ for VARIANT in baseline vn; do
   else
     TREE=$REPO/build/prep-vn4-windows-tree
     PUEBLO_VARIANT=vi python3 "$REPO/tools/make_tree.py" "$REPO/external/CubeEvil4" "$REPO" "$TREE"
-    VERSION=Beta6-VN.4
+    VERSION=Beta6-VN.5
   fi
   BUILD=$REPO/build/windows-prep-$VARIANT
   cmake -S "$TREE/port/puebloprep" -B "$BUILD" -G Ninja \

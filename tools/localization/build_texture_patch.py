@@ -29,6 +29,17 @@ def render(original,spec,font_dir):
         region_fg=tuple(region.get('foreground',fg))
         if not spec.get('style'):ImageDraw.Draw(image).rectangle((x,y,x+w-1,y+h-1),fill=bg)
         layer=Image.new('RGBA',(w,h));draw=ImageDraw.Draw(layer)
+        if spec.get('crisp_title'):
+            # Accents must occupy the native texel height, with no black stroke eating thin stems.
+            font=ImageFont.truetype(str(font_dir/spec['font']),64)
+            box=draw.textbbox((0,0),value,font=font)
+            glyph=Image.new('L',(box[2]-box[0],box[3]-box[1]));ImageDraw.Draw(glyph).text((-box[0],-box[1]),value,font=font,fill=255)
+            scale=min((h-1)/glyph.height,(w-2)/glyph.width)
+            gw=min(w-2,max(1,round(glyph.width*scale*1.3)));gh=h-1
+            glyph=glyph.resize((gw,gh),Image.Resampling.LANCZOS).point(lambda a:255 if a>=96 else 0)
+            layer.paste(region_fg,((w-gw)//2,0),glyph)
+            image.alpha_composite(layer,(x,y));measure.append(dict(text=value,font_size=gh,box=[gw,gh],region=region['rect'],crisp_title=True))
+            continue
         for size in range(max(7,int(h*1.4)),6,-1):
             font=ImageFont.truetype(str(font_dir/spec['font']),size)
             stroke=region.get('stroke',1 if h>=18 else 0)

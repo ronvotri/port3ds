@@ -63,6 +63,40 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     }
     const char* v = lang == CFG_LANGUAGE_DE''')
     setup = tree / 'port/whole/3ds/setup_3ds.cpp'
+    ids = tree / 'src/game/id_sys.cpp'
+    replace_once(ids, 'void IdCalcVertex(ID_UNIT* u)\n{', '''void IdCalcVertex(ID_UNIT* u)
+{
+#if defined(__3DS__) && defined(RE4_VN_TEXT)
+    // The original 14-line title textures shrink to unreadable ~7-pixel letters on a 3DS.
+    // Enlarge only translated title labels; restore the source size after computing vertices.
+    const float vnOriginalHeight = u->size_H;
+    if (pSys && pSys->language == 2 && u->texId == 7 && u->size_H > 0 && u->size_H <= 20) {
+        const int n = u->texNo;
+        if (n == 19 || n == 20 || n == 22 || n == 23 || n == 28 || n == 45 ||
+            n == 46 || n == 47 || n == 52 || (n >= 56 && n <= 61)) u->size_H *= 1.75f;
+    }
+#endif''')
+    replace_once(ids, '\n}\n\n// Mover 1: scale from curve 1', '''
+#if defined(__3DS__) && defined(RE4_VN_TEXT)
+    u->size_H = vnOriginalHeight;
+#endif
+}
+
+// Mover 1: scale from curve 1''')
+    prep = tree / 'port/puebloprep/puebloprep.cpp'
+    replace_once(prep, 'void makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)',
+                 'std::string gVnOpeningCard;\n\nvoid makeMovies(const std::string& data, const std::string& pueblo, const std::string& ffmpeg)')
+    replace_once(prep, 'if (fileSize(mvd, &mvdBytes) && mvdBytes > 32 && fileSize(pcm, &pcmBytes) && pcmBytes > 0) {',
+                 'if (!(std::string(name) == "opening" && !gVnOpeningCard.empty()) && fileSize(mvd, &mvdBytes) && mvdBytes > 32 && fileSize(pcm, &pcmBytes) && pcmBytes > 0) {')
+    replace_once(prep, 'if (!run(shellQuoted(ffmpeg) + " -hide_banner -v error -y -i " + shellQuoted(src) + " -an -vf " + vf +', '''std::string vnInput = " -i " + shellQuoted(src), vnFilter = " -an -vf " + std::string(vf);
+        if (std::string(name) == "opening" && !gVnOpeningCard.empty()) {
+            vnInput += " -i " + shellQuoted(gVnOpeningCard);
+            vnFilter = " -an -filter_complex " + shellQuoted(std::string("[0:v][1:v]overlay=0:0:enable='gte(t,70.0)',") + vf);
+        }
+        if (!run(shellQuoted(ffmpeg) + " -hide_banner -v error -y" + vnInput + vnFilter +''')
+    replace_once(prep, '} else if (a == "--ffmpeg" && i + 1 < argc) {', '''} else if (a == "--opening-card" && i + 1 < argc) {
+            gVnOpeningCard = argv[++i];
+        } else if (a == "--ffmpeg" && i + 1 < argc) {''')
     replace_once(setup, 'kUiLangSteps = 8', 'kUiLangSteps = 9')
     # Default Vietnamese only for this separate application; existing language values keep their meaning.
     replace_once(setup, 'const int kDefaults[kRows] = {0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0}',
