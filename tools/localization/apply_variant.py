@@ -75,7 +75,7 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     // Actual ID slots are animation IDs (e.g. 164), not TPL indices or texture owner 7.
     // The draw callback increases row spacing from 20 to 30 units.
     if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
-        u->size_H > 0 && u->size_H <= 14.01f) {u->size_H *= 1.75f;u->size_W *= 1.25f;}
+        u->size_H > 0 && u->size_H <= 14.01f) {u->size_H *= 1.5f;u->size_W *= 1.5f;}
 #endif''')
     replace_once(ids, '\n}\n\n// Mover 1: scale from curve 1', '''
 #if defined(__3DS__) && defined(RE4_VN_TEXT)
@@ -101,7 +101,7 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
         GXSetFog(0, 0.0f, 0.0f, ZNEAR, ZFAR, noFog);
         ID_UNIT label = *u;
         label.mat[1][3] = -78.0f + (u->mat[1][3] + 78.0f) * 1.5f;
-        if ((u->vtxType & 15) == 1) label.mat[0][3] -= u->size_W * 0.125f;
+        if ((u->vtxType & 15) == 1) label.mat[0][3] = -u->size_W * 0.75f;
         const float vnX=label.mat[0][3], vnY=label.mat[1][3];
         label.blend_type = 0;
         label.tex_flag &= ~1;

@@ -37,6 +37,7 @@ def render(original,spec,font_dir):
             scale=min((h-1)/glyph.height,(w-2)/glyph.width)
             gw=min(w-2,max(1,round(glyph.width*scale*1.3)));gh=h-1
             glyph=glyph.resize((gw,gh),Image.Resampling.LANCZOS).point(lambda a:255 if a>=96 else 0)
+            glyph=glyph.filter(ImageFilter.MaxFilter(3))
             layer.paste(region_fg,((w-gw)//2,0),glyph)
             image.alpha_composite(layer,(x,y));measure.append(dict(text=value,font_size=gh,box=[gw,gh],region=region['rect'],crisp_title=True))
             continue

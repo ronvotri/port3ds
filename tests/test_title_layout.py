@@ -38,7 +38,7 @@ void IdNegativeTrans(ID_UNIT*,int){}
 void IdShimmerTrans(ID_UNIT*,int,int){}
 '''
             checks='''int main(){ID_UNIT u;IdCalcVertex(&u);
-assert(std::fabs((u.ver[0].y-u.ver[2].y)-24.5f)<0.001f);
+assert(std::fabs((u.ver[0].y-u.ver[2].y)-21.0f)<0.001f);
 assert(u.ver[0].y-u.ver[2].y<30);assert(u.size_H==14);assert(u.size_W==131);
 IdCalcVertex(&u);assert(u.size_H==14);assert(u.ver[0].y-u.ver[2].y<30);
 u.classNo=40;IdCalcVertex(&u);assert(u.ver[0].y-u.ver[2].y==14);
