@@ -70,11 +70,10 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
     // The original 14-line title textures shrink to unreadable ~7-pixel letters on a 3DS.
     // Enlarge only translated title labels; restore the source size after computing vertices.
     const float vnOriginalHeight = u->size_H;
-    if (pSys && pSys->language == 2 && u->texId == 7 && u->size_H > 0 && u->size_H <= 20) {
-        const int n = u->texNo;
-        if (n == 19 || n == 20 || n == 22 || n == 23 || n == 28 || n == 45 ||
-            n == 46 || n == 47 || n == 52 || (n >= 56 && n <= 61)) u->size_H *= 1.75f;
-    }
+    // Actual ID slots are animation IDs (e.g. 164), not TPL indices or texture owner 7.
+    // The source menu rows are 20 units apart: 14 * 1.35 stays inside that spacing.
+    if (pSys && pSys->language == 2 && u->classNo == IDC_TITLE_MENU &&
+        u->size_H > 0 && u->size_H <= 14.01f) u->size_H *= 1.35f;
 #endif''')
     replace_once(ids, '\n}\n\n// Mover 1: scale from curve 1', '''
 #if defined(__3DS__) && defined(RE4_VN_TEXT)
