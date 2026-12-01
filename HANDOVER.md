@@ -1,4 +1,8 @@
-# Bàn giao VN.5 — 2026-11-30
+# Bàn giao VN.6 — 2026-12-01
+
+Đã ghép upstream beta7.1 `4e41ac9`; binary VN.6 từ `e29d562`, label `B7.1-VN.6-TEST`. Đọc docs/VN6.vi.md và localization/metadata/vn6-validation.json. Đã build local WSL/Docker exit0; 30 tests và 16 màn host UI qua sanitizer, chưa test máy thật. Gói full và patch từ VN.5 tại DELIVERY; hướng dẫn/log TXT. Chỉ CIA/3DSX thay đổi, dữ liệu VN.5 được giữ nguyên, patch khớp full theo SHA. Không đưa dữ liệu full lên public. Giữ Title ID/root/save; cài đè CIA, không gỡ game. Bộ Windows một nút cũ vẫn tạo VN.5, chưa nâng trong yêu cầu hai gói lần này.
+
+## Bàn giao VN.5 — 2026-11-30
 
 Bản cuối: tag vn-beta6-menu-movie-fix-5-sharp, game commit 1fbfee9bc99d72e298cab54ab33c868a31d29724; CI 46293004067 success. Native sampler nearest chỉ cho ID nhãn menu ở STA_TITLE; French runtime=4 khác MDT block=2. Menu chính và độ khó Sans Bold, stroke, 1,5×, trục giữa chung, viền đen; thẻ phim “6 năm sau…” giữ 2.278 frame. 30 tests CI qua; Windows pipeline native đã hoàn tất. Review/hardware playthrough chưa nghiệm thu.
 

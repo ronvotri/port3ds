@@ -74,3 +74,9 @@ Bản kiểm thử UI, không phải Việt hóa toàn game. Build tag `vn-beta6
 Cài/khởi động CIA và 3DSX trên New 3DS, save/load thực, cập nhật CIA giữ save, cài song song, font Việt trong gameplay, chuyển Disc 2, điểm sau Verdugo, game cuối và chế độ phụ. Thực hiện docs/HARDWARE_QA.vi.md; báo lỗi kèm phiên bản, SHA và log. Không gán kết quả baseline/UI cho toàn game.
 
 VN.2 khóa Pillow 13.0.0 và numpy 2.5.4 theo requirements-assets.txt upstream. Đã tái tạo và xem 11 màn native bằng bộ dependency này, ASan/UBSan đạt. Patch mã nguồn đã thử áp lên beta6 sạch; cây Git sau áp khớp chính xác tree `f2b26acad17f47ecca2d0123455b581be12a774d` của commit VN.2. VN.1 là bản thử trước khi khóa dependency renderer.
+# VN.6 / beta7.1 — 2026-12-01
+
+Binary build `e29d562`, upstream `4e41ac9743ec3b3590376523a12cc57c85f0e67b`, version `B7.1-VN.6-TEST`. Local WSL/Docker build finished exit 0. CIA SHA256 `986cef2585f7fbbb87c4b1c4144391870f0c5203281b08908bf128efd2d4cb58`; 3DSX SHA256 `dd148a71a1cd22ec13e29025a5b21c33ec8a435c20855a5f76425b8b016e2e3f`. Verified CIA Title ID `000400000F565600` and binary structures.
+
+Catalog validate: 197 UI entries, 196 translated, 1 needs_review (retained Chinese language name after source changed); 17 new strings translated. 30 tests passed. Actual CPU renderer produced 16 screens at 320×240 with ASan/UBSan, including three cheat categories, gyro horizontal/vertical and missing/damaged-file screens; inspected images and bitmap bounds. Title geometry/point-sampler code and VN.5 translation data preserved. SHA comparison verified VN.5 + patch reproduces VN.6 full game files; patch changes only CIA/3DSX. Hardware, gameplay, save/load migration and timing are untested for VN.6.
+

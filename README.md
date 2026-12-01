@@ -2,7 +2,7 @@
 
 Port Resident Evil 4 cho **New 3DS / New 2DS XL**, dựa trên [PuebloCTR](https://github.com/lonelyversemaker/PuebloCTR) và [CubeEvil4](https://github.com/Andiweli/CubeEvil4-Android).
 
-**Beta6-VN.5-TEST đã phủ 3.229/3.229 bản ghi của bộ trích xuất, gồm menu, tên/mô tả vật phẩm, tài liệu, liên lạc, phụ đề và các biến thể cảnh; kèm 116 nhãn ảnh, 17 hình hướng dẫn và 180 chuỗi UI màn dưới. Chưa kiểm trên máy thật hoặc playthrough.** Số liệu gồm bản ghi dùng chung, tên riêng và placeholder gốc; không lấy số bản ghi làm tỷ lệ trải nghiệm đã nghiệm thu.
+**B7.1-VN.6-TEST dựa trên PuebloCTR beta7.1**, giữ 3.229/3.229 bản ghi Việt hóa, 116 nhãn ảnh, 17 hình hướng dẫn và có 197 chuỗi UI màn dưới (thêm 17 mục từ beta7.1). Chưa kiểm bản mới trên máy thật hoặc playthrough. Số liệu gồm bản ghi dùng chung, tên riêng và placeholder gốc; không lấy số bản ghi làm tỷ lệ trải nghiệm đã nghiệm thu. Xem [nhật ký VN.6](docs/VN6.vi.md).
 
 Repository công khai: https://github.com/ronvotri/port3ds — nhánh `main` giữ upstream, nhánh `vn` phát triển tiếng Việt. Không chứa ROM hoặc dữ liệu game. Bạn cần hai đĩa GameCube cùng khu vực/revision. Bộ dữ liệu cục bộ hiện có: Europe G4BP08, revision 0, đĩa 1 và 2.
 
@@ -18,7 +18,7 @@ VN.5 sửa menu chính/chọn độ khó: phông đậm đồng cỡ, phóng 1,5
 
 PuebloCTR: lonelyversemaker (MIT cho phần việc riêng, xem LICENSE). CubeEvil4: Andiweli; decompilation: adonis-singh/re4; dolsdk2004 và cộng đồng doldecomp. Game, nhân vật, nội dung và dữ liệu thuộc Capcom/các chủ sở hữu. Không có sự bảo trợ của Capcom hay Nintendo. Giữ nguyên THIRD-PARTY.md và licenses/. Font Noto Serif JP/SC theo SIL OFL 1.1. Lớp công cụ và bản dịch tự viết của Votri Valley trong repository này dùng MIT như LICENSE; điều đó không cấp lại quyền cho tài nguyên game hoặc bản dịch bên thứ ba.
 
-Xem hướng dẫn upstream tại https://github.com/lonelyversemaker/PuebloCTR/tree/v0.1.0-beta6 .
+Xem hướng dẫn upstream tại https://github.com/lonelyversemaker/PuebloCTR/tree/v0.1.0-beta7.1 .
 
 Ảnh dưới do mã renderer CPU thực tế dựng offline ở 320×240 mỗi màn, **không phải gameplay hoặc kiểm thử console**.
 
