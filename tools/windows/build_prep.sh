@@ -16,7 +16,7 @@ for VARIANT in baseline vn; do
     VERSION=B7.1-VN.6
   fi
   BUILD=$REPO/build/windows-prep-$VARIANT
-  cmake -S "$TREE/port/puebloprep" -B "$BUILD" -G Ninja \
+  cmake --fresh -S "$TREE/port/puebloprep" -B "$BUILD" -G Ninja \
     -DCMAKE_TOOLCHAIN_FILE="$REPO/tools/mingw-w64-x86_64.cmake" \
     -DCMAKE_BUILD_TYPE=Release -DPUEBLOPREP_VERSION="$VERSION" \
     -DCMAKE_EXE_LINKER_FLAGS="$REPO/build/windows-resources/utf8.o"
