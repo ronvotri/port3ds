@@ -1,5 +1,7 @@
 # Bàn giao VN.6 — 2026-12-01
 
+Dọn theo yêu cầu người dùng ngày 2026-12-01: đã xóa 47 mục build/test/gói cũ (~50,88 GB), gồm các SD VN.1/3/4/5 và test Windows trùng. Giữ SD VN.6, hai ZIP full/patch VN.6, bộ Windows một nút, baseline, ROM gốc và code. Metadata SD cũ ở private work/metadata/retired-builds; danh sách xóa ở work/metadata/cleanup-2026-12-01.json. Các đường dẫn cũ trong lịch sử bên dưới có thể không còn; không chạy lại script đóng gói cũ nếu chưa thích nghi.
+
 Đã ghép upstream beta7.1 `4e41ac9`; binary VN.6 từ `e29d562`, label `B7.1-VN.6-TEST`. Đọc docs/VN6.vi.md và localization/metadata/vn6-validation.json. Đã build local WSL/Docker exit0; 30 tests và 16 màn host UI qua sanitizer, chưa test máy thật. Gói full và patch từ VN.5 tại DELIVERY; hướng dẫn/log TXT. Chỉ CIA/3DSX thay đổi, dữ liệu VN.5 được giữ nguyên, patch khớp full theo SHA. Không đưa dữ liệu full lên public. Giữ Title ID/root/save; cài đè CIA, không gỡ game. Bộ Windows một nút cũ vẫn tạo VN.5, chưa nâng trong yêu cầu hai gói lần này.
 
 ## Bàn giao VN.5 — 2026-11-30
