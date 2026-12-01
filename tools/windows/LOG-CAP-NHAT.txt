@@ -1,0 +1,13 @@
+VN.6 / PORT BETA7.1 - VIỆT HÓA BỞI VOTRI VALLEY
+
+- Tạo thẳng VN.6 từ hai ROM GameCube Europe G4BP08 rev0, Disc 1 + Disc 2.
+- Đã kèm CIA/3DSX mới, toàn bộ bản dịch, chữ menu sắc nét và “6 năm sau…”.
+- Ghép sửa lỗi beta7/beta7.1: lệch thoại sau load, glow xuyên tường,
+  D-pad màn lưu, độ mượt sau sleep và phòng dung nham.
+- Túi đồ Ashley, gắn/tháo phụ kiện, máu riêng Leon/Ashley, gyro ngang/dọc;
+  dịch thêm 17 mục UI mới. Không cần cài thêm patch VN.6.
+- Giữ Title ID và đường dẫn save; sao lưu save trước khi cài đè.
+
+Nguồn: https://github.com/lonelyversemaker/PuebloCTR/tree/v0.1.0-beta7.1
+Mã nguồn Việt hóa: https://github.com/ronvotri/port3ds/tree/vn
+Chưa kiểm thử bản mới trên máy thật.

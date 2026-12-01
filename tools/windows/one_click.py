@@ -156,6 +156,7 @@ def main():
             raise PreparationError('CHEP_VAO_THE da ton tai, khong ghi de du lieu/save. Dung bo da tao, hoac doi ten thu muc cu truoc khi lam lai.')
         print('[1/6] Kiem tra goi cong cu va hai ROM...', flush=True)
         build = verify_kit(ROOT)
+        print('Phien ban: ' + build['game_version'] + ' | Port ' + build['upstream_release'], flush=True)
         pair = find_pair(ROOT)
         for number, path in enumerate(pair, 1):print(f'Disc {number}: {path.name}', flush=True)
         if shutil.disk_usage(ROOT).free < 12 * 1024 ** 3:
@@ -187,12 +188,13 @@ def main():
             for record in inputs:
                 if sha256(pair[record['disc']]) != record['sha256']:
                     raise PreparationError('ROM da thay doi trong luc tao du lieu. Da dung.')
-            (vn/'BUILD-INFO.json').write_text(json.dumps(dict(inputs=inputs,build=build.get('build_commit'),
+            (vn/'BUILD-INFO.json').write_text(json.dumps(dict(inputs=inputs,build=build.get('build_commit'),version=build['game_version'],upstream_release=build['upstream_release'],
                 title_id='000400000F565600',hardware_tested=False),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
             (vn/'DOC-TRUOC-KHI-CHEP.txt').write_text('Chép hai thư mục 3ds và cia vào GỐC thẻ nhớ. Sao lưu save cũ trước.\n'
                 'Lắp thẻ, mở FBI > SD > cia > PuebloCTR-VN.cia > Install CIA. Về HOME mở game, bật phụ đề.\n'
                 'Chỉ dùng New 3DS / New 3DS XL / New 2DS XL. Không chép cả thư mục CHEP_VAO_THE bao ngoài.\n'
-                'Bản TEST: Việt hóa bởi Votri Valley.\n',encoding='utf-8-sig')
+                'B7.1-VN.6-TEST: Việt hóa bởi Votri Valley. Không gỡ game khi cài đè.\n',encoding='utf-8-sig')
+            shutil.copy2(ROOT/'LOG-CAP-NHAT.txt',vn/'LOG-CAP-NHAT.txt')
             vn.rename(output)
         print('\nHOAN TAT! Mo thu muc CHEP_VAO_THE.\nChep 3ds va cia ben trong vao GOC the nho.\n'
               'Cai cia/PuebloCTR-VN.cia bang FBI, ve HOME mo game va bat phu de.\n'

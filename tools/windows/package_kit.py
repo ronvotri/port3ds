@@ -18,6 +18,11 @@ def sha(path):
 def package(output, downloads, game):
     if output.exists():raise ValueError('Use a fresh kit folder')
     config=json.loads((ROOT/'tools/windows/dependencies.json').read_text())
+    validation=json.loads((ROOT/'localization/metadata/vn6-validation.json').read_text())
+    if (game/'COMMIT.txt').read_text().strip()!=validation['build_commit']:
+        raise ValueError('Game build does not match the current VN release')
+    for entry in validation['artifacts']:
+        if sha(game/entry['file'])!=entry['sha256']:raise ValueError('Game artifact SHA mismatch: '+entry['file'])
     runtime=downloads/'python-3.12.10-embed-amd64.zip'
     if sha(runtime)!=config['python']['sha256']:raise ValueError('Python archive SHA mismatch')
     output.mkdir(parents=True)
@@ -35,14 +40,15 @@ def package(output, downloads, game):
     (output/'TAO-SD-VIET-HOA.cmd').write_bytes((ROOT/'tools/windows/TAO-SD-VIET-HOA.cmd').read_text().replace('\n','\r\n').encode('utf-8'))
     for name in ['puebloprep-baseline-cli.exe','puebloprep-vn-cli.exe']:copy(downloads/name,'tools/windows/'+name)
     for name in ['PuebloCTR-VN.cia','PuebloCTR-VN.3dsx','COMMIT.txt','artifact-report.json','SHA256SUMS.txt']:copy(game/name,'game/'+name)
-    for name in ['vi/game.json','fonts/common-p-vn.patch.json','textures/menu-vn.patch.json','movies/opening-card-vn.png','metadata/upstream-lock.json','metadata/vn4-coverage.json','metadata/vn4-validation.json']:copy(ROOT/'localization'/name,'localization/'+name)
+    for name in ['vi/game.json','fonts/common-p-vn.patch.json','textures/menu-vn.patch.json','movies/opening-card-vn.png','metadata/upstream-lock.json','metadata/vn4-coverage.json','metadata/vn4-validation.json','metadata/vn6-validation.json']:copy(ROOT/'localization'/name,'localization/'+name)
     for name in ['LICENSE','THIRD-PARTY.md']:copy(ROOT/name,name)
     for f in (ROOT/'licenses').rglob('*'):
         if f.is_file():copy(f,Path('licenses')/f.relative_to(ROOT/'licenses'))
     (output/'HUONG-DAN.txt').write_text((ROOT/'tools/windows/HUONG-DAN.txt').read_text(encoding='utf-8'),encoding='utf-8-sig')
+    (output/'LOG-CAP-NHAT.txt').write_text((ROOT/'tools/windows/LOG-CAP-NHAT.txt').read_text(encoding='utf-8'),encoding='utf-8-sig')
     (output/'ROMS').mkdir();(output/'ROMS/BO-HAI-ROM-VAO-DAY.txt').write_text('Bỏ đúng 2 ROM Resident Evil 4 GameCube Europe G4BP08 revision 0 vào đây.\nĐủ Disc 1 + Disc 2; nhận .rvz (Zstd/None), .iso, .gcm. Không cần đổi tên.\nQuay ra ngoài và bấm TAO-SD-VIET-HOA.cmd.\n',encoding='utf-8-sig')
     files=[dict(file=f.relative_to(output).as_posix(),size=f.stat().st_size,sha256=sha(f)) for f in sorted(output.rglob('*')) if f.is_file()]
-    manifest=dict(build_commit=(game/'COMMIT.txt').read_text().strip(),kit_source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),platform='Windows 10 1903+ / 11 x64',first_run_internet_for_ffmpeg=True,files=files)
+    manifest=dict(game_version=validation['version'],upstream_release=validation['upstream_release'],build_commit=(game/'COMMIT.txt').read_text().strip(),kit_source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),platform='Windows 10 1903+ / 11 x64',first_run_internet_for_ffmpeg=True,files=files)
     (output/'KIT-MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return manifest
 

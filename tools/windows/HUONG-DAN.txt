@@ -1,13 +1,14 @@
-RESIDENT EVIL 4 - VIỆT HÓA BỞI VOTRI VALLEY
+RESIDENT EVIL 4 - VN.6 / PORT BETA7.1 - VIỆT HÓA BỞI VOTRI VALLEY
 
 1. Giải nén ZIP ra PC.
 2. Bỏ đủ Disc 1 + Disc 2 vào thư mục ROMS.
    ROM GameCube Europe G4BP08, revision 0; nhận RVZ/ISO/GCM.
 3. Bấm TAO-SD-VIET-HOA.cmd, chờ báo HOÀN TẤT.
 4. Chép 3ds và cia trong CHEP_VAO_THE vào GỐC thẻ nhớ.
-5. Trên New 3DS, mở FBI cài cia/PuebloCTR-VN.cia.
+5. Trên New 3DS, mở FBI cài cia/PuebloCTR-VN.cia. Không gỡ game nếu cài đè.
 6. Về HOME mở game và bật phụ đề.
 
 Windows 10/11 x64. PC trống 12 GB, thẻ trống 4 GB.
 Lần đầu cần Internet. Sao lưu save trước khi chép vào thẻ.
+Đã kèm Việt hóa mới nhất; không cần áp thêm patch VN.6.
 Gặp lỗi: gửi file trong thư mục logs để được hỗ trợ.
