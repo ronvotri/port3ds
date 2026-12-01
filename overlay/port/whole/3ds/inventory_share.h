@@ -17,6 +17,7 @@ struct Re4InvItem {
 
 // (2026-11-27) flags: 8 - may be discarded (not a file, not the weapon in the hands)
 //   16 - on the spare board (the tray: x0 / y0 mean nothing)
+//   (2026-11-29) 32 - a weapon's part on its weapon (lv != 0): DETACH instead of DISCARD
 
 struct Re4Inv {
     int n;                    // items (0: no case - Ashley, ...)
@@ -40,3 +41,4 @@ extern "C" Re4InvOp re4_inv_op_req;
 extern "C" volatile int re4_inv_op_seq, re4_inv_op_done, re4_inv_op_ok;  // asked / done (the same number), done well
 extern "C" int re4_inv_table_combine(int a, int b);  // the game's combination table has the pair (no item touched)
 enum { RE4_INV_TRAY = 5 };  // (2026-11-27) aside: onto the spare board (MOVE lays it back in the case)
+enum { RE4_INV_DETACH = 6 };  // (2026-11-29) a part off its weapon (the case's "detach", ss_pzzl.cpp command 3)

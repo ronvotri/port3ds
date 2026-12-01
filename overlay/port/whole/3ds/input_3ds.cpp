@@ -50,6 +50,10 @@ extern "C" unsigned re4_3ds_controls_pad(unsigned keys, int select);  // control
 extern "C" int re4_3ds_controls_turn(void);                  // controls_3ds.cpp: the quick turn's stick back
 extern "C" void re4_3ds_controls_sticks(int* px, int* py, int* cx, int* cy, int rim);  // controls_3ds.cpp: moves, looks
 
+// (2026-11-28) the sleep: set at ONWAKEUP, the CPU's settings looked at after aptHandleSleep (systemEvents)
+bool gSleepWoke;
+u32 gShareSlept = 0;  // the core-1 share before the sleep
+
 namespace {
 
 // GameCube pad bits (PAD_BUTTON_*)
@@ -110,6 +114,7 @@ extern "C" void re4_3ds_texmiss_flush(void);  // gx_3ds.cpp: the texture misses 
 struct Gyro {
     bool on;
     float gain;     // RE4_GYRO / 10
+    float gainV;    // (2026-11-30) the vertical one (the settings screen: its own; RE4_GYRO at the start)
     float perDps;   // raw units a degree per second (HID's coefficient)
     bool world;     // RE4_GYRO_SPACE: the yaw about the true vertical
     int axis[2];    // RE4_GYRO_AXES: yaw (without world), pitch: the word of angularRate in memory order
@@ -166,6 +171,7 @@ void gyroStart()
     const char* g = getenv("RE4_GYRO");
     const int gain = g && *g ? atoi(g) : 20;
     gGyro.gain = (float) gain / 10.0f;
+    gGyro.gainV = gGyro.gain;
     const char* w = getenv("RE4_GYRO_SPACE");
     gGyro.world = !(w && *w == '0');
     gGyro.axis[0] = 1;
@@ -336,7 +342,7 @@ void gyroRead(unsigned frame, bool aiming)
         if (m < kGyroSoftDps) {
             v[k] *= m / kGyroSoftDps;  // the hand's tremble fades, a slow turn still goes
         }
-        turn[k] = v[k] * dt * gGyro.gain * (3.14159265f / 180.0f);
+        turn[k] = v[k] * dt * (k ? gGyro.gainV : gGyro.gain) * (3.14159265f / 180.0f);  // (2026-11-30: each its own)
     }
     if (gGyro.log) {
         for (int k = 0; k < 3; k++) {
@@ -380,6 +386,17 @@ void systemEvents(unsigned frame)
         plain = !(v && *v == '0');
     }
     aptHandleSleep();
+    if (gSleepWoke) {  // (2026-11-28) libctru gives the 804 MHz back after HOME, not after a sleep: both again
+        gSleepWoke = false;
+        u32 share = 0;
+        APT_GetAppCpuTimeLimit(&share);
+        if (gShareSlept && share != gShareSlept) {
+            APT_SetAppCpuTimeLimit(gShareSlept);
+        }
+        osSetSpeedupEnable(true);
+        re4_log("3ds: APT: after the sleep at frame %u: core 1 share %u %% (before %u %%), the speed-up set again", frame,
+                (unsigned) share, (unsigned) gShareSlept);
+    }
     if (aptShouldJumpToHome()) {
         re4_log("3ds: HOME at frame %u", frame);
         re4_memcard_flush(1);
@@ -518,10 +535,14 @@ void aptEvent(APT_HookType hook, void*)
     re4_log("3ds: APT: %s", hook < APTHOOK_COUNT ? kNames[hook] : "?");
     if (hook == APTHOOK_ONSLEEP && !gSleepParked) {
         gSleepParked = true;
+        if (R_FAILED(APT_GetAppCpuTimeLimit(&gShareSlept))) {
+            gShareSlept = 0;
+        }
         re4_3ds_hud_pause(1);
         re4_gxq_park(1);
     } else if (hook == APTHOOK_ONWAKEUP && gSleepParked) {
         gSleepParked = false;
+        gSleepWoke = true;
         re4_gxq_park(0);
         re4_3ds_hud_pause(0);
     }
@@ -547,6 +568,12 @@ extern "C" void re4_3ds_gyro_set(int gain10)
         gGyro.on = false;
     }
     gGyro.gain = (float) gain10 / 10.0f;
+}
+
+// (2026-11-30, the user) the gyro aim's vertical gain from the settings screen (x10), apart from the horizontal one
+extern "C" void re4_3ds_gyro_set_v(int gain10)
+{
+    gGyro.gainV = (float) (gain10 > 0 ? gain10 : 20) / 10.0f;
 }
 
 // (2026-11-21; setup_3ds.cpp: at once, the game's thread) the Circle Pad's dead zone from the settings screen, percent

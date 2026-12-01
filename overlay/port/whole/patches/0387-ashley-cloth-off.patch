@@ -1,0 +1,83 @@
+# Port patch 0387 (2026-11-28, the owner's choice after the ceiling run on recording 16: game thread -2.1 ms in the
+# heavy fight window): Ashley's cloth (hair, skirt, sweater) not simulated in play - the parts follow the bones; one
+# fRand0_1 per chain, the WindSin advance and the be_flag clear kept, so the game's logic is the same. Costume 1, event
+# frames and RE4_ASHLEY_CLOTH=1 simulate as before (docs/reviews/2026-11-28-ashley-cloth.md, option A). Same lines.
+diff -ruN a/include/player.h b/include/player.h
+--- a/include/player.h	2026-11-28 15:31:42.792811457 +0900
++++ b/include/player.h	2026-11-28 15:31:43.335757167 +0900
+@@ -344,7 +344,7 @@
+     virtual void setFace(int type);
+     virtual void moveMatCalcBefore();
+     virtual void initCloth() { PlClothSetGirl(this, &girlHair, &girlSkirt, &girlSweater, 0); }
+-    virtual void moveCloth() { PlClothMoveGirl(this, &girlHair, &girlSkirt, &girlSweater); }
++    virtual void moveCloth() { extern int re4AshleyClothSkip(cModel*, CLOTH_INFO*, CLOTH_INFO*, CLOTH_INFO*); if (re4AshleyClothSkip(this, &girlHair, &girlSkirt, &girlSweater)) return; PlClothMoveGirl(this, &girlHair, &girlSkirt, &girlSweater); }  // port (patch 0387)
+ private:
+     void moveBust();
+ };
+diff -ruN a/include/pl_mod.h b/include/pl_mod.h
+--- a/include/pl_mod.h	2026-11-28 15:31:42.791156784 +0900
++++ b/include/pl_mod.h	2026-11-28 15:31:43.332671941 +0900
+@@ -33,7 +33,7 @@
+     virtual void setHand(int no);
+     // In-class on purpose: emitted after the synthesized destructor at the end of the unit.
+     virtual void initCloth() { PlClothSetGirl(this, &girlHair, &girlSkirt, &girlSweater, 0); }
+-    virtual void moveCloth() { PlClothMoveGirl(this, &girlHair, &girlSkirt, &girlSweater); }
++    virtual void moveCloth() { extern int re4AshleyClothSkip(cModel*, CLOTH_INFO*, CLOTH_INFO*, CLOTH_INFO*); if (re4AshleyClothSkip(this, &girlHair, &girlSkirt, &girlSweater)) return; PlClothMoveGirl(this, &girlHair, &girlSkirt, &girlSweater); }  // port (patch 0387)
+ };
+ 
+ // pl06 (D:/Bio4/Prog/pl_hunk.cpp): HUNK, a cPlayer without cloth or face shapes.
+diff -ruN a/src/game/pl_cloth.cpp b/src/game/pl_cloth.cpp
+--- a/src/game/pl_cloth.cpp	2026-11-28 15:31:41.624343812 +0900
++++ b/src/game/pl_cloth.cpp	2026-11-28 15:31:43.336928267 +0900
+@@ -897,3 +897,39 @@
+     chain->setParent(pl, 0x40, &pos, 0);
+     return chain;
+ }
++#include "rnd.h"
++
++// port (patch 0387, 2026-11-28): Ashley's cloth not simulated in play (RE4_ASHLEY_CLOTH=0, the default; 1: as before) -
++// the cloth parts follow the bones (partsWorldCalc's pose); what the simulation gives the game's logic stays: one
++// fRand0_1 per chain in PlClothMoveGirl's order, the WindSin advance and the be_flag clear. Simulated as before: costume
++// 1, the frames of an event (cSubChar::moveEvent sets re4_ashley_cloth_event), RE4_ASHLEY_CLOTH=1; the first simulated
++// frame after skipped ones resets the chains (be_flag 0x00200000, as the game does itself) so the cloth does not jump.
++#include <stdlib.h>
++int re4_ashley_cloth_event;
++int re4AshleyClothSkip(cModel* pl, CLOTH_INFO* pCloth1, CLOTH_INFO* pCloth2, CLOTH_INFO* pCloth3)
++{
++    static int on = -1;
++    static cModel* skipped;  // the model whose last frame was not simulated
++    if (on < 0) {
++        const char* e = getenv("RE4_ASHLEY_CLOTH");
++        on = e && *e ? atoi(e) : 0;
++    }
++    if (on || pG->game_costume == 1 || re4_ashley_cloth_event) {
++        if (skipped == pl) {
++            pl->be_flag |= 0x00200000;  // the chains start over from the pose (PenClothMove / PenClothMove3)
++            skipped = 0;
++        }
++        return 0;
++    }
++    CLOTH_INFO* order[3] = {pCloth2, pCloth1, pCloth3};  // hair, skirt, sweater: PlClothMoveGirl's order
++    for (int i = 0; i < 3; i++) {
++        CLOTH_INFO* c = order[i];
++        if (!(c->Flag & 0x40)) {
++            c->WindSin += fRand0_1() * GlobalWindAdd;
++            c->WindSin = LIMIT_ANGLE(c->WindSin);
++        }
++    }
++    pl->be_flag &= ~0x00E00000;
++    skipped = pl;
++    return 1;
++}
+diff -ruN a/src/game/pl_npc.cpp b/src/game/pl_npc.cpp
+--- a/src/game/pl_npc.cpp	2026-11-28 15:31:43.136458366 +0900
++++ b/src/game/pl_npc.cpp	2026-11-28 15:31:43.336471818 +0900
+@@ -2112,7 +2112,7 @@
+     atari.move();
+     PartsWorldPosCalc(this);
+     seqSeCtrl();
+-    moveCloth();
++    extern int re4_ashley_cloth_event; re4_ashley_cloth_event = 1; moveCloth(); re4_ashley_cloth_event = 0;  // port (patch 0387)
+ }
+ 
+ // Routine 6: crouch and stay down (the player is dead).

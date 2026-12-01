@@ -22,6 +22,7 @@ extern "C" unsigned re4_ai_blocks(void);                     // runtime/ai.cpp
 extern "C" volatile unsigned re4_audio_speed_q16;            // runtime/ai.cpp
 extern "C" volatile int re4_audio_stretch_on;                // runtime/ai.cpp (3ds/audio_3ds.cpp sets it)
 extern "C" unsigned long long re4_os_time_us(void);          // below, through OSGetTime
+extern "C" volatile unsigned re4_dvd_stream_starts;          // runtime/dvd.cpp: streams set up so far (stage194)
 
 namespace {
 
@@ -35,6 +36,10 @@ double gMeanMs;
 double gSpeed = 1.0;
 bool gEvent;
 unsigned gBlocks0;
+// (stage194) the lead counts from the event's first stream: until one is set up the start moves with every frame
+// (r206: 3 s of loads before its sound read as the sound 1.66 s ahead). RE4_EVT_SNDANCHOR=0: from the event's start.
+bool gAnchor = true, gStreamSeen;
+unsigned gStreams0, gAnchorFrame, gEventFrames;
 // per event, for the log
 unsigned gFrames, gSlowed;
 double gSpeedSum, gSpeedMin, gLeadMax, gLead;
@@ -48,9 +53,10 @@ void setSpeed(double s)
 void eventLine(const char* what)
 {
     re4_log("snd speed: %s r%03x: %u frames, the sound %.0f ms ahead (at most %.0f); slower in %u frames, speed mean "
-            "%.3f, least %.3f",
-            what, pG ? pG->room_id : 0, gFrames, gLead, gLeadMax, gSlowed, gSlowed ? gSpeedSum / gSlowed : 1.0,
-            gSlowed ? gSpeedMin : 1.0);
+            "%.3f, least %.3f; counted from frame %u of it (%s)",
+            what, pG ? pG->room_id : 0, gEventFrames, gLead, gLeadMax, gSlowed, gSlowed ? gSpeedSum / gSlowed : 1.0,
+            gSlowed ? gSpeedMin : 1.0, gAnchorFrame,
+            !gAnchor ? "the event's start" : gStreamSeen ? "its first stream" : "no stream yet");
 }
 
 void hook(unsigned)
@@ -66,6 +72,9 @@ void hook(unsigned)
     if (event && !gEvent) {
         gBlocks0 = re4_ai_blocks();
         gFrames = gSlowed = 0;
+        gEventFrames = gAnchorFrame = 0;  // (stage194)
+        gStreams0 = re4_dvd_stream_starts;
+        gStreamSeen = false;
         gSpeedSum = 0.0;
         gSpeedMin = 1.0;
         gLeadMax = gLead = 0.0;
@@ -81,6 +90,17 @@ void hook(unsigned)
         return;
     }
     gEvent = true;
+    gEventFrames++;
+    if (gAnchor && !gStreamSeen) {  // (stage194) no stream of the event yet: the count starts here
+        if (re4_dvd_stream_starts != gStreams0) {
+            gStreamSeen = true;
+        } else {
+            gBlocks0 = re4_ai_blocks();
+            gFrames = 0;
+            gLeadMax = 0.0;
+            gAnchorFrame = gEventFrames;
+        }
+    }
     gFrames++;
     gLead = (double) (re4_ai_blocks() - gBlocks0) * kBlockMs - gFrames * kFrameMs;
     gLeadMax = gLead > gLeadMax ? gLead : gLeadMax;
@@ -93,7 +113,7 @@ void hook(unsigned)
         gSpeedSum += s;
         gSpeedMin = s < gSpeedMin ? s : gSpeedMin;
     }
-    if (gFrames % 300 == 0) {
+    if (gEventFrames % 300 == 0) {
         eventLine("so far in");
     }
 }
@@ -119,8 +139,11 @@ extern "C" void re4_cutscene_sound_install(void)
     if (const char* least = getenv("RE4_EVT_SNDMIN")) {
         gMin = atof(least) > 0.2 ? atof(least) : gMin;
     }
+    if (const char* anchor = getenv("RE4_EVT_SNDANCHOR")) {  // (stage194)
+        gAnchor = *anchor != '0';
+    }
     re4_log("snd speed: the cutscenes' sound at the game's speed where the output stretches (correction over %.0f ms, "
-            "at least %.2f)",
-            gTau, gMin);
+            "at least %.2f; from the event's first stream: %s)",
+            gTau, gMin, gAnchor ? "yes" : "no (RE4_EVT_SNDANCHOR=0)");
     re4_add_frame_hook(hook);
 }

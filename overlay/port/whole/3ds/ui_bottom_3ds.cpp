@@ -24,6 +24,7 @@ extern "C" {
 // runtime/cheats.cpp hudSample (the game's thread, each frame)
 extern volatile int re4_hud_life, re4_hud_life_max, re4_hud_ashley, re4_hud_ashley_max, re4_hud_ammo, re4_hud_reserve,
     re4_hud_peseta, re4_hud_lang;
+extern volatile int re4_hud_pl_type;  // (stage196) 1: Ashley's turn - her name on the player's row, no weapons
 int re4_3ds_minimap_draw(unsigned short* fb, int x, int y, int w, int h);
 int re4_3ds_minimap_shot_due(void);  // (the stand: RE4_3DS_MAP_SHOT)
 }
@@ -394,7 +395,8 @@ static void invBlit(u16* fb, const unsigned char* pic, int sw, int sh, int rot, 
 
 // a picture w x h (RGB565, then alpha) scaled into dw x dh at (dx, dy): each pixel the mean of its source box, the
 // colour weighted by the coverage (2026-11-27: the D-pad weapons' list)
-static void invBlitScaled(u16* fb, const unsigned char* pic, int sw, int sh, int dx, int dy, int dw, int dh)
+static void invBlitScaled(u16* fb, const unsigned char* pic, int sw, int sh, int dx, int dy, int dw, int dh,
+                          int fade = 255)  // (2026-11-30: `fade` - the D-pad cell of a weapon not in the case)
 {
     const unsigned char* al = pic + sw * sh * 2;
     for (int y = 0; y < dh; y++) {
@@ -416,7 +418,7 @@ static void invBlitScaled(u16* fb, const unsigned char* pic, int sw, int sh, int
             if (px < 0 || px >= 320 || py < 0 || py >= 240) {
                 continue;
             }
-            const int a = aa / n;
+            const int a = aa / n * fade / 255;
             u16& d = fb[px * 240 + 239 - py];
             const int r = (ar / aa * a + (d >> 11) * (255 - a)) / 255;
             const int g = (ag / aa * a + ((d >> 5) & 63) * (255 - a)) / 255;
@@ -446,7 +448,7 @@ static void invDraw(u16* fb)
     const int lg = lang();
     if (re4_hud_life >= 0) {  // the band: LEON, his bar; Ashley's under it when she is there
         const bool two = re4_hud_ashley >= 0;  // (the user: both named, both green)
-        pieceText(fb, kUiStr[lg][UI_LEON], 12, two ? 11 : 17, 0, kBone, true);
+        pieceText(fb, kUiStr[lg][re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON], 12, two ? 11 : 17, 0, kBone, true);
         invLife(fb, two ? 5 : 9, re4_hud_life, re4_hud_life_max, rgb(70, 170, 70));
         if (two) {
             pieceText(fb, kUiStr[lg][UI_ASHLEY], 12, 23, 0, kBone, true);
@@ -487,6 +489,10 @@ static void invDraw(u16* fb)
         } else {  // (no picture yet: a box)
             fill(fb, x + 2, y + 2, w - 4, h - 4, rgb(48, 40, 38));
             missing = true;
+        }
+        if (e.flags & 32) {  // (2026-11-29) a part on its weapon: a gold mark in its corner
+            fill(fb, x + 2, y + 2, 6, 6, 0);
+            fill(fb, x + 3, y + 3, 4, 4, kGold);
         }
         if (e.flags & 1) {  // the equipped weapon
             const u16 r = rgb(200, 40, 30);
@@ -733,6 +739,8 @@ extern "C" int re4_ui_inv_edit_touch(int phase, int x, int y)
                     re4_inv_trayturn = (re4_inv_trayturn + 1) & 3;  // (the tray: the pose of its drop, the game untouched)
                 } else if (i >= 0 && x < kStripL + kStripW) {
                     invAsk(RE4_INV_ROTATE, re4_inv_sel, 0, 0, 0, 0);
+                } else if (i >= 0 && x >= kStripR && (v.it[i].flags & 32)) {
+                    invAsk(RE4_INV_DETACH, re4_inv_sel, 0, 0, 0, 0);  // (2026-11-29, 6c) a part off its weapon
                 } else if (i >= 0 && x >= kStripR && (v.it[i].flags & 8)) {
                     re4_inv_ask = 1;
                 }
@@ -944,6 +952,52 @@ static void invEditDraw(u16* fb, const Re4Inv& v, int ox, int oy, int c)
     frame(fb, gx, gy, w, h, 2, col);
 }
 
+// (2026-11-29, the user) a part put on / taken off (runtime/cheats.cpp re4_inv_feedback): said in the strip for 2 s
+extern "C" volatile int re4_inv_feedback, re4_inv_feedback_gen;
+static int gToastGen = -1;
+static u64 gToastUntil;
+static int gToastKind;
+
+static int toastNow()
+{
+    const int g = re4_inv_feedback_gen;
+    if (gToastGen < 0) {
+        gToastGen = g;  // (none at the start)
+    } else if (g != gToastGen) {
+        gToastGen = g;
+        gToastKind = re4_inv_feedback;
+        gToastUntil = svcGetSystemTick() + (u64) SYSCLOCK_ARM11 * 2;
+    }
+    return svcGetSystemTick() < gToastUntil ? gToastKind : 0;
+}
+
+// the panel's thread (settings_3ds.cpp statusChanged): the message's end redraws the screen
+extern "C" int re4_ui_inv_toast_on(void)
+{
+    return toastNow() != 0;
+}
+
+// (2026-11-30) a D-pad cell's weapon picture (20 px, as the weapons' list): a copy per cell - re4_3ds_icon keeps one
+// size's file open and the case is drawn at another, so asking it every redraw would reopen the files on the SD card
+static const unsigned char* wepCellIcon(int cell, int id, int* w, int* h)
+{
+    static int kId[4] = {-1, -1, -1, -1}, kW[4], kH[4];
+    static unsigned char* kPx[4];
+    if (kId[cell] != id && re4_3ds_icons_progress() < 0) {  // (not while the pictures are being made)
+        free(kPx[cell]);
+        kPx[cell] = nullptr, kId[cell] = id;
+        int pw = 0, ph = 0;
+        if (const unsigned char* p = re4_3ds_icon(20, id, 0, &pw, &ph)) {
+            if ((kPx[cell] = (unsigned char*) malloc((size_t) pw * ph * 3))) {
+                memcpy(kPx[cell], p, (size_t) pw * ph * 3);
+                kW[cell] = pw, kH[cell] = ph;
+            }
+        }
+    }
+    *w = kW[cell], *h = kH[cell];
+    return kId[cell] == id ? kPx[cell] : nullptr;
+}
+
 // the strip in the edit mode: the hint, or ROTATE / DISCARD for the selected item, or the discard's question
 static void invEditStrip(u16* fb, int lg)
 {
@@ -956,6 +1010,10 @@ static void invEditStrip(u16* fb, int lg)
     static Re4Inv v;
     const int sel = re4_inv_copy(&v) ? invFind(v, re4_inv_sel) : -1;
     const int mid = UI_BTN_Y + (UI_BTN_H - 3) / 2;
+    if (const int toast = toastNow()) {  // (2026-11-29) ATTACHED / DETACHED for 2 s
+        pieceText(fb, kUiStr[lg][toast == 2 ? UI_I_DETACHED : UI_I_ATTACHED], (kStripL + kStripEnd) / 2, mid + 5, 1, kGold, true);
+        return;
+    }
     if (sel < 0) {
         pieceText(fb, kUiStr[lg][UI_I_HINT], (kStripL + kStripEnd) / 2, mid + 4, 1, kDim, false);
         return;
@@ -972,6 +1030,10 @@ static void invEditStrip(u16* fb, int lg)
     slab(fb, kStripL, kStripW, false);
     blit(fb, UI_SHAPE_ROTATE, kStripL + kStripW / 2, mid, kBone);  // (a tray's item: the pose of its drop)
     slab(fb, kStripR, kStripEnd - kStripR, false);
+    if (v.it[sel].flags & 32) {  // (2026-11-29, 6c) a part on its weapon: DETACH instead of the bin
+        pieceText(fb, kUiStr[lg][UI_I_DETACH], (kStripR + kStripEnd) / 2, mid + 5, 1, kBone, true);
+        return;
+    }
     blit(fb, UI_SHAPE_TRASH, (kStripR + kStripEnd) / 2, mid, (v.it[sel].flags & 8) ? kBone : off);
 }
 
@@ -1002,7 +1064,8 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
     if (life >= 0) {
         // the lives: the label, the heartbeat (after the longer label), the number
         const int ashley = re4_hud_ashley;
-        int labelEnd = UI_LABEL_X + kUiPiece[kUiStr[lg][UI_LEON]].adv;
+        const int me = re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON;  // (stage196: the player's own name)
+        int labelEnd = UI_LABEL_X + kUiPiece[kUiStr[lg][me]].adv;
         if (ashley >= 0) {
             const int e = UI_LABEL_X + kUiPiece[kUiStr[lg][UI_ASHLEY]].adv;
             labelEnd = e > labelEnd ? e : labelEnd;
@@ -1010,7 +1073,7 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
         const int px = labelEnd + 8 > UI_PULSE_X ? labelEnd + 8 : UI_PULSE_X;
         const int skip = px - UI_PULSE_X;
         char t[24];
-        pieceText(fb, kUiStr[lg][UI_LEON], UI_LABEL_X, UI_LEON_BASE, 0, kBone, true);
+        pieceText(fb, kUiStr[lg][me], UI_LABEL_X, UI_LEON_BASE, 0, kBone, true);
         heartbeat(fb, UI_PULSE_LEON, px, UI_PULSE_LEON_Y, skip, life, re4_hud_life_max);
         snprintf(t, sizeof(t), "%d", life);
         number(fb, UI_DS_SMALL, t, UI_NUM_R, UI_LEON_BASE, 2, kDim, false);
@@ -1059,7 +1122,8 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
         static const int kCellSlot[4] = {0, 2, 3, 1};
         static const int kTri[4] = {UI_SHAPE_TRI_U, UI_SHAPE_TRI_L, UI_SHAPE_TRI_R, UI_SHAPE_TRI_D};
         for (int c = 0; c < 4; c++) {
-            const int x0 = UI_WEP_X + c * (UI_WEP_W + UI_WEP_GAP), id = re4_wep_slot[kCellSlot[c]];
+            const int x0 = UI_WEP_X + c * (UI_WEP_W + UI_WEP_GAP);
+            const int id = re4_hud_pl_type == 1 ? 0 : re4_wep_slot[kCellSlot[c]];  // (stage196: Ashley has no weapons)
             bool owned = false;
             for (int i = 0; i < re4_wep_owned_n && i < 24 && !owned; i++) {
                 owned = re4_wep_owned[i] == id;
@@ -1072,7 +1136,19 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
             const u16 c1 = lit || eq ? kBoneLit : kBtnText;
             blit(fb, kTri[c], x0 + 6, UI_BTN_Y + 6, c1);
             const int name = id ? re4_ui_wep_name(id) : UI_W_EMPTY;
-            pieceText(fb, kUiStr[lg][name], x0 + UI_WEP_W / 2, UI_BTN_Y + 19, 1, id && !owned ? kDim : c1, false);
+            int pw = 0, ph = 0;  // (2026-11-30, the user) the weapon's picture right of the arrow, its name at the foot
+            const unsigned char* pic = id ? wepCellIcon(c, id, &pw, &ph) : nullptr;
+            if (pic && pw > 0 && ph > 0) {
+                const int bx = x0 + 12, bw = UI_WEP_W - 14, by = UI_BTN_Y + 2, bh = UI_BTN_H - 8;
+                int dw = bw, dh = ph * bw / pw;
+                if (dh > bh) {
+                    dh = bh, dw = pw * bh / ph;
+                }
+                invBlitScaled(fb, pic, pw, ph, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh, owned ? 255 : 110);
+                pieceText(fb, kUiStr[lg][name], x0 + UI_WEP_W / 2, UI_BTN_Y + 22, 1, owned ? c1 : kDim, true);
+            } else {
+                pieceText(fb, kUiStr[lg][name], x0 + UI_WEP_W / 2, UI_BTN_Y + 19, 1, id && !owned ? kDim : c1, false);
+            }
         }
         for (int b = 0; b < 2; b++) {
             const int x0 = b ? UI_GEAR_X : UI_CASE_X, w = b ? UI_GEAR_W : UI_CASE_W;
@@ -1161,12 +1237,34 @@ void outline(u16* fb, int x, int y, int w, int h, u16 c)
 // (2026-11-27: 13 all weapons at the merchant, 14 the attaché case XL - CHEATS of seven rows, 22 px as the button
 // mapping's page; the other tabs 24 px)
 const int kTabSlots = 7;
-const int kTabRows[3][kTabSlots] = {{0, 1, 2, 3, 13, 4, -1}, {5, 7, 10, 9, -1, -1, -1}, {8, 6, 11, 12, -1, -1, -1}};
+const int kTabRows[3][kTabSlots] = {{0, 1, 2, 3, 13, 4, -1}, {5, 17, 18, 7, 10, 9, -1}, {8, 6, 11, 12, -1, -1, -1}};
+// (2026-11-30, the user: 5 the gyro aim's box, 17 / 18 its horizontal / vertical gain)
+// (2026-11-29, the owner) CHEATS by categories, a page each: 16 - the switcher "< CATEGORY >" on top (setup_3ds.cpp
+// kCatRow), 15 - Ashley's health (patch 0390); HEALTH: Leon, Ashley; COMBAT: ammo, one-hit kills, QTEs; MERCHANT & MONEY
+const int kCheatPages = 3;
+const int kCheatRows[kCheatPages][kTabSlots] = {{16, 0, 15, -1, -1, -1, -1}, {16, 1, 2, 3, -1, -1, -1},
+                                                {16, 13, 4, -1, -1, -1, -1}};
+const int kCheatCat[kCheatPages] = {UI_S_CAT_HEALTH, UI_S_CAT_COMBAT, UI_S_CAT_SHOP};
+extern "C" {
+volatile int re4_ui_cheat_page;  // the CHEATS tab's page (setup_3ds.cpp turns it)
+}
+
+static int cheatPage()
+{
+    const int p = re4_ui_cheat_page;
+    return p < 0 || p >= kCheatPages ? 0 : p;
+}
+
+// a tab's rows (CHEATS: its open page's)
+static const int* tabRows(int tab)
+{
+    return tab == 0 ? kCheatRows[cheatPage()] : kTabRows[tab];
+}
 
 // the height of a tab's rows: 22 px when it has more than six
 static int tabRowH(int tab)
 {
-    return kTabRows[tab][6] >= 0 ? 22 : UI_S_ROW_H;
+    return tabRows(tab)[6] >= 0 ? 22 : UI_S_ROW_H;
 }
 
 // (2026-11-27, the user) the tabs' order on the screen: SCREEN, CONTROLS, CHEATS - the tab at each place
@@ -1198,12 +1296,15 @@ extern "C" int re4_ui_setup_hit(int tab, int x, int y, int* left)
         return -20;  // (2026-11-27) RESUME
     }
     tab = tab < 0 || tab > 2 ? 0 : tab;
-    for (int s = 0; s < kTabSlots && kTabRows[tab][s] >= 0; s++) {
+    for (int s = 0; s < kTabSlots && tabRows(tab)[s] >= 0; s++) {
         const int y0 = tabRowY(tab, s);
         if (y >= y0 && y < y0 + tabRowH(tab)) {
-            const int i = kTabRows[tab][s];
-            *left = (i == 5 || i == 7 || i == 8 || i == 10 || i == 12) && x >= UI_S_ARROW_L - 28 &&
+            const int i = tabRows(tab)[s];
+            *left = (i == 17 || i == 18 || i == 7 || i == 8 || i == 10 || i == 12) && x >= UI_S_ARROW_L - 28 &&
                     x < (UI_S_ARROW_L + UI_S_GAIN_X) / 2;  // (2026-11-21: 10 the dead zone)
+            if (i == 16) {
+                *left = x < 160;  // (2026-11-29) the cheats' category: the left half back
+            }
             return i;
         }
     }
@@ -1262,21 +1363,32 @@ extern "C" void re4_ui_setup(unsigned short* fb, const int* v, int lit, int tab)
         }
         pieceText(fb, kUiStr[lg][kTab[t]], (x0 + x1) / 2, UI_S_TAB_BASE, 1, t == tab ? kBoneLit : kDim, t == tab);
     }
-    static const int kLabel[15] = {UI_S_HEALTH, UI_S_AMMO, UI_S_ONEHIT, UI_S_QTE,     UI_S_MONEY,
+    static const int kLabel[19] = {UI_S_LEONHP, UI_S_AMMO, UI_S_ONEHIT, UI_S_QTE,     UI_S_MONEY,
                                    UI_S_GYRO,   UI_S_FPS,  UI_S_STICK,  UI_S_PICTURE, 0,
-                                   0,           UI_S_TOPHUD, UI_S_UILANG, UI_S_SHOPWEP, 0};  // (9, 10: their own branches)
+                                   0,           UI_S_TOPHUD, UI_S_UILANG, UI_S_SHOPWEP, 0,
+                                   UI_S_ASHLEYHP, 0, UI_S_GYRO_H, UI_S_GYRO_V};  // (9, 10, 16: their own branches; 0 - Leon's since 2026-11-29)
     static const int kLangName[8] = {UI_S_L_AUTO, UI_S_L_EN, UI_S_L_FR, UI_S_L_DE,
                                      UI_S_L_ES,   UI_S_L_IT, UI_S_L_JA, UI_S_L_CHS};  // (2026-11-27)
     static const int kStick[4] = {UI_S_G10, UI_S_G12, UI_S_G15, UI_S_G20};
     static const int kPicture[3] = {UI_S_FIT, UI_S_STRETCH, UI_S_ZOOM};
     const int rowH = tabRowH(tab);
     const int tb = rowH / 2 + 4;  // (the text's baseline in a row: 16 of 24, 15 of 22)
-    for (int s = 0; s < kTabSlots && kTabRows[tab][s] >= 0; s++) {
-        const int i = kTabRows[tab][s];
+    for (int s = 0; s < kTabSlots && tabRows(tab)[s] >= 0; s++) {
+        const int i = tabRows(tab)[s];
         const int y0 = tabRowY(tab, s);
         if (lit == i) {
             fill(fb, 8, y0 + 1, 304, rowH - 3, slab);
             fill(fb, 8, y0 + rowH - 2, 304, 1, bloodLit);
+        }
+        if (i == 16) {  // (2026-11-29) the cheats' category: "< NAME >" across the row, the pages' dots under it
+            const int pg = cheatPage();
+            blit(fb, UI_SHAPE_ARROW_L, 16, y0 + rowH / 2, kBtnText);
+            blit(fb, UI_SHAPE_ARROW_R, UI_S_ARROW_R, y0 + rowH / 2, kBtnText);
+            pieceText(fb, kUiStr[lg][kCheatCat[pg]], 160, y0 + tb, 1, kGold, true);
+            for (int d = 0; d < kCheatPages; d++) {
+                fill(fb, 160 - kCheatPages * 4 + d * 8 + 2, y0 + rowH - 4, 4, 2, d == pg ? bloodLit : rgb(78, 68, 64));
+            }
+            continue;
         }
         if (i == 9) {  // (2026-11-21) the button mapping: a link (no value of its own), an arrow to its page
             pieceText(fb, kUiStr[lg][UI_S_BUTTONS], 16, y0 + tb, 0, kBone, true);
@@ -1318,17 +1430,18 @@ extern "C" void re4_ui_setup(unsigned short* fb, const int* v, int lit, int tab)
         const bool on = v[i] != 0;
         // (the owner: a default value is no "off") dim: an unticked box and the gyro off; the stick's 1x, the picture's
         // Fit as bright as any other value
-        const bool dim = i == 5 ? v[5] == 0 : i == 7 || i == 8 || i == 12 ? false : !on;
+        const bool dim = i == 17 || i == 18 ? v[5] == 0 : i == 7 || i == 8 || i == 12 ? false : !on;
         pieceText(fb, kUiStr[lg][kLabel[i]], 16, y0 + tb, 0, lit == i ? kBoneLit : dim ? kBtnText : kBone, true);
-        if (i == 5 || i == 7 || i == 8 || i == 12) {  // the arrows and the value between them
+        if (i == 17 || i == 18 || i == 7 || i == 8 || i == 12) {  // the arrows and the value between them
             int id;
             u16 c, arrow = kBtnText;
             bool bright;
-            if (i == 5) {  // the gyro: off dim
-                const int g = v[5];
+            if (i == 17 || i == 18) {  // (2026-11-30) the gyro's gains: dim while its box is off
+                const int g = v[i];
                 id = g >= 40 ? UI_S_G40 : g >= 30 ? UI_S_G30 : g >= 25 ? UI_S_G25 : g >= 20 ? UI_S_G20 : g >= 15 ? UI_S_G15
-                   : g > 0 ? UI_S_G10 : UI_S_OFF;
-                c = g ? kBoneLit : kDim, bright = g != 0, arrow = g ? kBtnText : kDim;
+                   : UI_S_G10;
+                const bool live = v[5] != 0;
+                c = live ? kBoneLit : kDim, bright = live, arrow = live ? kBtnText : kDim;
             } else if (i == 7) {  // the circle pad's sensitivity: 1x (as it was) plain
                 const int st = v[7] < 0 || v[7] > 3 ? 0 : v[7];
                 id = kStick[st], c = st ? kBoneLit : kBone, bright = st != 0;
@@ -1578,6 +1691,56 @@ extern "C" void re4_ui_check(unsigned short* fb, int title, const int* lines, in
         }
     }
     pieceText(fb, kUiStr[lg][foot], 160, UI_S_FOOT_BASE, 1, kBone, false);
+}
+
+// ASCII `s` in the panel's 8x8 font from (x0, base) on; a longer text than the row holds loses its first characters
+static void asciiText(u16* fb, const char* s, int x0, int base, u16 c)
+{
+    int n = (int) strlen(s);
+    const int room = (312 - x0) / 8;
+    if (n > room) {
+        s += n - room;
+        n = room;
+    }
+    const int y0 = base - 7;
+    for (int i = 0; i < n; i++) {
+        const unsigned char ch = (unsigned char) s[i];
+        const unsigned char* glyph = &kHudFont[(ch >= 0x20 && ch < 0x7F ? ch : '?') * 8];
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                if (glyph[row] & (0x80 >> col)) {
+                    fill(fb, x0 + i * 8 + col, y0 + row, 1, 1, c);
+                }
+            }
+        }
+    }
+}
+
+// (2026-11-29) A game file the game cannot read (runtime/dvd.cpp noteProblem; 3ds/settings_3ds.cpp drawDisc), in the
+// look of the start's checks (English, as they): damaged or missing, the file's path on the SD card, what to do
+extern "C" void re4_ui_disc(unsigned short* fb, int missing, int disc, const char* path)
+{
+    gradient(fb);
+    re4_ui_clip(0, 0, 320, 240);
+    const int lg = UI_LANG_EN;
+    const u16 blood = rgb(90, 10, 10);
+    fill(fb, 8, UI_S_LINE1_Y, 305, 1, blood);
+    fill(fb, 8, UI_S_LINE2_Y, 305, 1, blood);
+    pieceText(fb, kUiStr[lg][UI_C_T_DISC], 12, UI_S_TITLE_BASE, 0, kRed, true);
+    versionText(fb, 308, UI_S_TITLE_BASE, kDim);
+    int y = 50;
+    pieceText(fb, kUiStr[lg][missing ? UI_C_H_MISSING : UI_C_H_DAMAGED], 14, y, 0, kBoneLit, true);
+    y += 18;
+    pieceText(fb, kUiStr[lg][UI_C_DISC1], 20, y, 0, kBtnText, false);
+    y += 18;
+    char t[200];
+    snprintf(t, sizeof(t), "data/disc%d/files/%s", disc > 1 ? 1 : 0, path);
+    asciiText(fb, t, 20, y, kGold);
+    y += 22;
+    pieceText(fb, kUiStr[lg][UI_C_DISC2], 20, y, 0, kBtnText, false);
+    y += 15;
+    pieceText(fb, kUiStr[lg][UI_C_DISC3], 20, y, 0, kBtnText, false);
+    pieceText(fb, kUiStr[lg][UI_C_F_DISC], 160, UI_S_FOOT_BASE, 1, kBone, false);
 }
 
 // (2026-11-27) The item pictures' making at the first start (3ds/icons_3ds.cpp): the title, "Preparing item pictures",

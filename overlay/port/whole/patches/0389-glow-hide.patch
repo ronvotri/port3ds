@@ -1,0 +1,150 @@
+# Port patch 0389 (2026-11-28): the glows' HideCheck points (Esp0e, Esp45, Espgen01, Esp09) asked of re4_hide_peek
+# first (runtime/gx_fifo.cpp; the 3DS answers from its occlusion depth: hidden / seen / not known), GXPeekZ as before
+# where it has no answer; all points not known - the glow's visibility kept. Same lines.
+diff -ruN a/src/game/esp09.cpp b/src/game/esp09.cpp
+--- a/src/game/esp09.cpp	2026-11-28 20:44:16.399876878 +0900
++++ b/src/game/esp09.cpp	2026-11-28 20:44:16.483654409 +0900
+@@ -38,7 +38,7 @@
+ void Esp09_PolyTrans(cEsp09* esp, u8 r, u8 g, u8 b, u8 a);
+ void Esp09_StripDrawPoly(cEsp09* esp, int no, Vec* v, u8 r, u8 g, u8 b, u8* a);
+ f32 GetVecLen(Vec* a, Vec* b);
+-void Esp09_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */
++void Esp09_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */ extern "C" int re4_hide_peek(float x, float y, float nz, const float* proj, int prev, float w, float h); static inline int re4HidePeek(f32 x, f32 y, f32 nz, int prev, u32* z, u32* unk) { const int k = re4_hide_peek(x, y, nz, &pG->Camera.ProjMat[0][0], prev, Screen.width, Screen.height); if (k == -2) { return 1; } *unk += k < 0; *z = k == 1 ? 0u : 0xFFFFFFu; return 0; } /* port (patch 0389) */
+ 
+ // EspCreateTbl[0x09] factory.
+ cEsp* Esp09_Create()
+@@ -420,7 +420,7 @@
+     f32 m22;
+     f32 m23;
+     f32 zv;
+-    u8 old = w->Hide_flg;
++    u8 old = w->Hide_flg; u32 re4Unk = 0;  // port (patch 0389)
+ 
+     PSMTXConcat(pG->Camera.v_mat, esp->parent->mat, m);
+     PSMTXMultVec(m, &esp->m_Pos, &v);
+@@ -437,8 +437,8 @@
+     if (s.x >= 0.0f && s.x <= 639.0f && s.y >= 0.0f && s.y <= 527.0f) {
+         re4_hide_sync(2);  // port (patch 0388): GXPixModeSync + GXDrawDone, left out while no depth map
+         /* is handed over (RE4_3DS_HIDEWAIT=1: waited for) */
+-        GXPeekZ((u16)s.x, (u16)s.y, &z);
+-        if (zi > (s32)(z - Zs_bias)) {
++        if (re4HidePeek(s.x, s.y, nz, 0, &z, &re4Unk)) GXPeekZ((u16)s.x, (u16)s.y, &z);
++        if (re4Unk) { w->Hide_flg = old; } else if (zi > (s32)(z - Zs_bias)) {  // port (patch 0389): unknown - kept
+             w->Hide_flg = 1;
+         } else {
+             w->Hide_flg = 0;
+diff -ruN a/src/game/esp0e.cpp b/src/game/esp0e.cpp
+--- a/src/game/esp0e.cpp	2026-11-28 20:44:16.400652036 +0900
++++ b/src/game/esp0e.cpp	2026-11-28 20:44:16.479241374 +0900
+@@ -40,7 +40,7 @@
+ 
+ static f32 GetDistAlpha(cEsp0e* esp);
+ static f32 GetDirAlpha(cEsp0e* esp, Vec* dir);
+-void Esp0e_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */
++void Esp0e_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */ extern "C" int re4_hide_peek(float x, float y, float nz, const float* proj, int prev, float w, float h); static inline int re4HidePeek(f32 x, f32 y, f32 nz, int prev, u32* z, u32* unk) { const int k = re4_hide_peek(x, y, nz, &pG->Camera.ProjMat[0][0], prev, Screen.width, Screen.height); if (k == -2) { return 1; } *unk += k < 0; *z = k == 1 ? 0u : 0xFFFFFFu; return 0; } /* port (patch 0389) */
+ 
+ // EspCreateTbl[0x0E] factory.
+ cEsp* Esp0e_Create()
+@@ -253,7 +253,7 @@
+     f32 margin;
+     f32 scale;
+     u32 hidden;
+-    u32 i;
++    u32 i; u32 re4Unk = 0, re4Tested = 0;  // port (patch 0389)
+ 
+     if (!(esp->m_Be_flg & 1)) {
+         return;
+@@ -296,7 +296,7 @@
+         if (p.x < 0.0f || p.x >= Screen.width || p.y < 0.0f + margin || p.y >= Screen.height - margin) {
+             hidden++;
+         } else {
+-            GXPeekZ((u16)p.x, (u16)p.y, &z);
++            re4Tested++; if (re4HidePeek(p.x, p.y, nz, 1, &z, &re4Unk)) GXPeekZ((u16)p.x, (u16)p.y, &z);
+             if (zi > (s32)(z - Zs_bias0e)) {
+                 hidden++;
+             }
+@@ -308,7 +308,7 @@
+             ox = oy;
+         }
+     }
+-    if (hidden == 12) {
++    if (!(re4Unk && re4Unk == re4Tested)) if (hidden == 12) {  // port (patch 0389): all unknown - kept
+         w->hide_alpha = 0.0f;
+     } else {
+         f32 a;
+diff -ruN a/src/game/esp45.cpp b/src/game/esp45.cpp
+--- a/src/game/esp45.cpp	2026-11-28 20:44:16.401186280 +0900
++++ b/src/game/esp45.cpp	2026-11-28 20:44:16.482481838 +0900
+@@ -43,7 +43,7 @@
+ cEsp* Esp45_Create();
+ void Esp45_Trans(cEsp* esp);
+ static f32 GetDistAlpha(cEsp45* esp);
+-void Esp45_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */
++void Esp45_HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */ extern "C" int re4_hide_peek(float x, float y, float nz, const float* proj, int prev, float w, float h); static inline int re4HidePeek(f32 x, f32 y, f32 nz, int prev, u32* z, u32* unk) { const int k = re4_hide_peek(x, y, nz, &pG->Camera.ProjMat[0][0], prev, Screen.width, Screen.height); if (k == -2) { return 1; } *unk += k < 0; *z = k == 1 ? 0u : 0xFFFFFFu; return 0; } /* port (patch 0389) */
+ 
+ // EspCreateTbl[0x45] factory.
+ cEsp* Esp45_Create()
+@@ -179,7 +179,7 @@
+     f32 margin;
+     f32 scale;
+     u32 hidden;
+-    u32 i;
++    u32 i; u32 re4Unk = 0, re4Tested = 0;  // port (patch 0389)
+ 
+     if (!(w->flg & 2)) {
+         return;
+@@ -215,7 +215,7 @@
+         if (p.x < 0.0f || p.x >= Screen.width || p.y < 0.0f + margin || p.y >= Screen.height - margin) {
+             hidden++;
+         } else {
+-            GXPeekZ((u16) p.x, (u16) p.y, &z);
++            re4Tested++; if (re4HidePeek(p.x, p.y, nz, 1, &z, &re4Unk)) GXPeekZ((u16) p.x, (u16) p.y, &z);
+             if (zi > (s32) (z - Zs_bias45)) {
+                 hidden++;
+             }
+@@ -228,7 +228,7 @@
+             ox = oy;
+         }
+     }
+-    if (hidden == 24) {
++    if (!(re4Unk && re4Unk == re4Tested)) if (hidden == 24) {  // port (patch 0389): all unknown - kept
+         w->hide_alpha = 0.0f;
+     } else {
+         f32 a;
+diff -ruN a/src/game/espgen01.cpp b/src/game/espgen01.cpp
+--- a/src/game/espgen01.cpp	2026-11-28 20:44:16.401489443 +0900
++++ b/src/game/espgen01.cpp	2026-11-28 20:44:16.483082290 +0900
+@@ -45,7 +45,7 @@
+ cEsp* SetEstTbl(cEspgen* w, cEspSeqHead* head, int no);
+ static f32 GetDistAlpha(cEspgen* w);
+ static f32 GetDirAlpha(cEspgen* w, Vec* dir);
+-void HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */
++void HideCheck(cEsp* esp); extern "C" void re4_hide_sync(int who); /* port (patch 0388): runtime/gx_fifo.cpp */ extern "C" int re4_hide_peek(float x, float y, float nz, const float* proj, int prev, float w, float h); static inline int re4HidePeek(f32 x, f32 y, f32 nz, int prev, u32* z, u32* unk) { const int k = re4_hide_peek(x, y, nz, &pG->Camera.ProjMat[0][0], prev, Screen.width, Screen.height); if (k == -2) { return 1; } *unk += k < 0; *z = k == 1 ? 0u : 0xFFFFFFu; return 0; } /* port (patch 0389) */
+ 
+ // Step 0 of Espgen01MoveTbl: first frame, then step 1.
+ void espgen01_Move00(cEspgen* w)
+@@ -285,7 +285,7 @@
+     u32 z;
+     int zval;
+     u32 cnt;
+-    u32 i;
++    u32 i; u32 re4Unk = 0, re4Tested = 0;  // port (patch 0389)
+     f32 border;
+     f32 a;
+     f32 tmp;
+@@ -318,13 +318,13 @@
+         if (s.x < 0.0f || s.x >= Screen.width || s.y < border + 0.0f || s.y >= Screen.height - border) {
+             cnt++;
+         } else {
+-            GXPeekZ((u16) s.x, (u16) s.y, &z);
++            re4Tested++; if (re4HidePeek(s.x, s.y, v.z, 0, &z, &re4Unk)) GXPeekZ((u16) s.x, (u16) s.y, &z);
+             if (zval > (int) (z - Zs_bias)) {
+                 cnt++;
+             }
+         }
+     }
+-    if (cnt == 12) {
++    if (!(re4Unk && re4Unk == re4Tested)) if (cnt == 12) {  // port (patch 0389): all unknown - kept
+         p->hide_alpha = 0.0f;
+     } else {
+         a = 1.0f - (f32) cnt * 0.1f;

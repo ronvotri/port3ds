@@ -56,7 +56,8 @@ extern "C" void re4_gxq_fn(void (*fn)(uint32_t, uint32_t), uint32_t a, uint32_t 
 // C3D_FrameBegin stops and only C3D_FrameEnd runs; the renderer runs it inside a frame (kick()).
 extern "C" gxCmdQueue_s __C3D_Context;
 extern "C" u32 __ctru_linear_heap, __ctru_linear_heap_size;
-extern "C" void C3Di_UpdateContext(void);  // citro3d 1.7.1: its state into commands (C3D_DrawElements calls it first)
+extern "C" void C3Di_UpdateContext(void);
+extern "C" void C3Di_DirtyUniforms(GPU_SHADER_TYPE type);  // citro3d 1.7.1 (base.c's APT hook marks them at ONRESTORE)  // citro3d 1.7.1: its state into commands (C3D_DrawElements calls it first)
 
 // (X, review 2026-11-24 finding 4) vramSpaceFree() walks the free lists of both VRAM pools, and toVram asked it at
 // every use of a texture still in linear memory (~360 a picture on bench7, nearly all to hear "no room"). The total is
@@ -261,6 +262,7 @@ gxCmdQueue_s* gQueue = &__C3D_Context;  // the current picture's: GX commands go
 volatile u32 gCur, gRun;                // the current picture's queue; the one libctru runs (the picture before's, or it)
 volatile u32 gPresentAt[2];             // a queue's entries done with which its picture is shown (0: nothing to show)
 volatile u32 gShown;                    // pictures shown by queueDone()
+u32 gShownVblank;                       // (stage193) the top screen's VBlank count at the last swap (0: none yet)
 u32* gCmdBufs[2];                       // citro3d's command buffer and a second one, kCmdBufBytes each
 u32 gCmdWords;
 u8* gStageBufs[2];
@@ -333,6 +335,13 @@ int gRowsMin = 0, gRowsMax = kRows - 1;  // XF rows written since their upload (
 u32 gLightGen[8];  // XF lights 0..7: writes of each (a slot holds the count at its upload)
 bool gProjDirty = true;
 u32 gOwnerData;
+u32 gOwnerTable = 0xFF;  // (2026-11-28) the owner tag's table (RE4_3DS_TEXLOD_WORLD)
+// (2026-11-28) RE4_3DS_TEXLOD_WORLD (tenths; 0: none): the LOD bias of the textures first bound by the tables
+// RE4_3DS_TEXLOD_WORLDMIN..MAX - by default +1 for the effects' table 17 only (smoke, flashes, blood, flames; the
+// recording 16's fight: GPU -1.0 ms in its heavy window, unseen by the user's eye); 0..11 the room and its items
+float gTexLodWorld = 1.0f;
+u32 gTexLodWorldMax = 17, gTexLodWorldN;  // the last table; textures biased so far
+u32 gTexLodWorldMin = 17;                 // the first table
 // The GX picture on the top screen (stage 5.4): the EFB (gPicW x gPicH, the last display copy's: the game 512 x 448,
 // the menus 640 x 448) at screen pixel (x, y down) = gMapO + gMapS * EFB pixel. RE4_3DS_ASPECT: 0 stretched over the
 // screen; 1 4:3 (320 x 240, black at the sides); 2 (the default) the scene's band (the game's scissor inside the
@@ -1743,6 +1752,22 @@ u32 gOccCopies, gOccBuilds, gOccNoQueue, gOccSvcFail;
 u64 gOccBuildTicks;
 std::mutex gOccLock;
 OccHiz gOccPub;
+// (patch 0389) the glows' own depth: on the pictures the sparse cull copies none, while the game asks glow points
+// (gGlowAsk, its frame), at the picture's end (pipeEnd: no kick of its own; characters in it too); built two pictures
+// on only in the tiles those points fell in (gGlowWant; others NaN)
+bool gOccBufGlow[2];
+OccHiz gGlowPub;             // (under gOccLock)
+u8 gGlowWant[50 * 30];       // (under gOccLock)
+u32 gGlowWantFrame, gGlowAsk;
+bool gGlowPending;  // (the picture's end: the glows' copy wanted, with the cull's projection at table 12)
+u32 gGlowPendTag;
+u8 gGlowWantB[2][50 * 30];  // (the GX thread) the tiles wanted at each buffer's copy
+int gGlowRows[2][2];         // the rows of tiles copied
+u32 gGlowCopyRows;
+float gGlowPendM[4][4], gGlowPendScale;
+u32 gGlowCopies, gGlowBuilds, gGlowTiles, gGlowRanges;
+u64 gGlowBuildTicks;
+void glowBuild(int b);
 extern "C" unsigned re4_gx_timer_every;  // (X, finding 8; gx_thread_3ds.cpp)
 void occCopy();
 void occBuild();
@@ -1875,6 +1900,11 @@ void pump()
 // not in the pipeline). The pipeline: the picture whose transfer to the screen is done is shown; the GX thread, if it
 // sleeps on the game, is woken to make the next queue run.
 void (*gC3dQueueDone)(gxCmdQueue_s*);
+}  // namespace
+// (stage193) pictures by the VBlanks they stayed on the top screen: 0 / 1 / 2 / 3 / 4+ (system_3ds.cpp reads them)
+extern "C" volatile u32 re4_3ds_present_hold[5];
+volatile u32 re4_3ds_present_hold[5];
+namespace {
 void queueDone(gxCmdQueue_s* q)
 {
     const u32 i = q == &gQueue1;
@@ -1886,6 +1916,16 @@ void queueDone(gxCmdQueue_s* q)
         gfxScreenSwapBuffers(GFX_TOP, false);
         gPresentAt[i] = 0;
         gShown = gShown + 1;
+        // (stage193, plan 27 A0) VBlanks between this swap and the one before: how long that picture stayed on the
+        // screen (GSP takes a swap at the next VBlank; 0: overwritten before one). citro3d counts every VBlank0.
+#ifndef RE4_3DS_RELEASE  // (the development build only: the release has no log)
+        const u32 vb = C3D_FrameCounter(0);
+        if (gShownVblank) {
+            const u32 held = vb - gShownVblank;
+            re4_3ds_present_hold[held < 4 ? held : 4]++;
+        }
+        gShownVblank = vb ? vb : 1;
+#endif
     }
     if (gPipe && gRun != gCur && re4_3ds_gx_wake_fn) {
         re4_3ds_gx_wake_fn();
@@ -2383,6 +2423,7 @@ void ownerTag(const uint32_t owner[4])
         occCopy();  // (occlusion cull) the room's models drawn: their depth
     }
     gOwnerData = owner[0];
+    gOwnerTable = owner[2];
 }
 
 // (the pipeline) What the picture before let go, freed a picture later (frameBegin())
@@ -2503,6 +2544,35 @@ void pipeEnd()
     }
     const C3D_FrameBuf& fb = gTarget->frameBuf;
     const u32 dim = GX_BUFFER_DIM((u32) fb.width, (u32) fb.height);
+    if (gGlowPending) {  // (patch 0389) the glows' own depth: the whole picture's (characters too), no kick of its own;
+        gGlowPending = false;  // only the rows of tiles (screen x / 8) the game's glow points fell in
+        const int b = gFrameNo & 1;
+        int r0 = 50, r1 = -1;
+        {
+            std::lock_guard<std::mutex> lock(gOccLock);
+            memcpy(gGlowWantB[b], gGlowWant, sizeof(gGlowWant));
+        }
+        for (int t = 0; t < 1500; t++) {
+            if (gGlowWantB[b][t]) {
+                r0 = t / 30 < r0 ? t / 30 : r0;
+                r1 = t / 30 > r1 ? t / 30 : r1;
+            }
+        }
+        if (r1 >= r0 && gOccBuf[b] && gQueue->numEntries + 3 <= gQueue->maxEntries) {
+            const u32 at = (u32) r0 * 30 * 256, bytes = (u32) (r1 - r0 + 1) * 30 * 256;
+            GX_TextureCopy((u32*) ((u8*) gTarget->frameBuf.depthBuf + at), GX_BUFFER_DIM(30 * 256 >> 4, 0),
+                           (u32*) (gOccBuf[b] + at), GX_BUFFER_DIM(30 * 256 >> 4, 0), bytes, GX_TRANSFER_RAW_COPY(1));
+            gOccBufFrame[b] = gFrameNo;
+            gOccBufGlow[b] = true;
+            gGlowRows[b][0] = r0;
+            gGlowRows[b][1] = r1;
+            gOccBufTag[b] = gGlowPendTag;
+            memcpy(gOccBufM[b], gGlowPendM, sizeof(gGlowPendM));
+            gOccBufScale[b] = gGlowPendScale;
+            gGlowCopies++;
+            gGlowCopyRows += (u32) (r1 - r0 + 1);
+        }
+    }
     gPresentAt[gCur] = gQueue->numEntries + 1u;  // (before the entry is there: queueDone() compares the entries done)
     GX_DisplayTransfer((u32*) fb.colorBuf, dim, (u32*) out, dim, kDisplayTransfer);
     pump();
@@ -3786,6 +3856,13 @@ void occCopy()
 {
     gOccCopied = true;
     if (re4_occ_sparse && (gFrameNo & 7)) {  // (little hidden for a while: a copy every 8th picture, re4_occ_frame)
+        const u32 ask = __atomic_load_n(&gGlowAsk, __ATOMIC_RELAXED);
+        if (ask && gOccPicTag - ask <= 4) {  // (patch 0389) the glows' own copy at the picture's end (pipeEnd)
+            gGlowPending = true;
+            gGlowPendTag = gOccPicTag;
+            memcpy(gGlowPendM, gOccM, sizeof(gOccM));
+            gGlowPendScale = gOccScale;
+        }
         return;
     }
     const int b = gFrameNo & 1;
@@ -3799,6 +3876,7 @@ void occCopy()
     GX_TextureCopy((u32*) gTarget->frameBuf.depthBuf, GX_BUFFER_DIM(30 * 256 >> 4, 0), (u32*) gOccBuf[b],
                    GX_BUFFER_DIM(30 * 256 >> 4, 0), 240 * 400 * 4, GX_TRANSFER_RAW_COPY(1));
     gOccBufFrame[b] = gFrameNo;
+    gOccBufGlow[b] = false;  // (patch 0389)
     gOccBufTag[b] = gOccPicTag;
     memcpy(gOccBufM[b], gOccM, sizeof(gOccM));
     gOccBufScale[b] = gOccScale;
@@ -3824,6 +3902,11 @@ void occBuild()
             b ^= 1;
         }
         if (gOccBufFrame[b] == ~0u || gFrameNo < gOccBufFrame[b] + 2) {
+            continue;
+        }
+        if (gOccBufGlow[b]) {
+            glowBuild(b);
+            gOccBufFrame[b] = ~0u;
             continue;
         }
         const u64 from = svcGetSystemTick();
@@ -3859,6 +3942,53 @@ void occBuild()
         gOccBuilds++;
         gOccBuildTicks += svcGetSystemTick() - from;
     }
+}
+
+// (patch 0389) The glows' own depth two pictures on: the rows copied invalidated in the CPU's cache at once, the
+// farthest distance of the tiles the game's glow points fell in (gGlowWantB at the copy); the rest NaN (not known)
+void glowBuild(int b)
+{
+    const u64 from = svcGetSystemTick();
+    static OccHiz h;
+    const u8* want = gGlowWantB[b];
+    const int r0 = gGlowRows[b][0], r1 = gGlowRows[b][1];
+    const float s = gOccBufScale[b] / 16777215.0f;
+    const u32* base = (const u32*) gOccBuf[b];
+    {
+        const u32* px = base + r0 * 30 * 64;
+        const u32 bytes = (u32) (r1 - r0 + 1) * 30 * 256;
+        if (R_FAILED(svcInvalidateProcessDataCache(CUR_PROCESS_HANDLE, (u32) px, bytes))) {
+            gOccSvcFail++;
+            GSPGPU_InvalidateDataCache((void*) px, bytes);
+        }
+        gGlowRanges++;
+    }
+    float* tile = &h.tile[0][0];
+    for (int t = 0; t < 1500; t++) {
+        if (!want[t] || t / 30 < r0 || t / 30 > r1) {
+            tile[t] = NAN;
+            continue;
+        }
+        const u32* px = base + t * 64;
+        u32 most = 0;  // (D24S8, as occBuild)
+        for (int i = 0; i < 64; i++) {
+            const u32 d = px[i] << 8;
+            most = d > most ? d : most;
+        }
+        most >>= 8;
+        tile[t] = most >= 0xFFFFFF ? INFINITY : (float) most * s;
+        gGlowTiles++;
+    }
+    h.tag = gOccBufTag[b];
+    memcpy(h.m, gOccBufM[b], sizeof(h.m));
+    h.scale = gOccBufScale[b];
+    {
+        std::lock_guard<std::mutex> lock(gOccLock);
+        h.seq = gGlowPub.seq + 1;
+        gGlowPub = h;
+    }
+    gGlowBuilds++;
+    gGlowBuildTicks += svcGetSystemTick() - from;
 }
 
 // (R4) A render target's copy (BP 0x52 between its tags): the draws before kicked, then the TW x TH pixels of the
@@ -5456,6 +5586,13 @@ void drawTimed(const Re4GxDraw* dp, const void* vertices, const uint16_t* indice
             tex->biased = true;
             forgetBound(tex);
         }
+        if (gTexLodWorld > 0.0f && !tex->biased && gOwnerTable <= gTexLodWorldMax && gOwnerTable >= gTexLodWorldMin && tex != &gWater && !tex->turned &&
+            tex != &gMovie) {  // (2026-11-28) the tables RE4_3DS_TEXLOD_WORLDMIN..MAX (the effects by default)
+            C3D_TexSetLodBias(&tex->tex, gTexLodWorld);
+            tex->biased = true;
+            gTexLodWorldN++;
+            forgetBound(tex);
+        }
         (tex->vram ? gTexBindVram : gTexBindLinear)++;
         if (gBound[u] != tex || gBoundWrap[u] != wrap) {
             C3D_TexSetWrap(&tex->tex, wrapOf(wrap & 3), wrapOf((wrap >> 2) & 3));
@@ -6082,6 +6219,19 @@ extern "C" int re4_3ds_gx_init(void)
     gScissorFrom = scissor ? (u32) atoi(scissor) : 1;
     const char* texLod = getenv("RE4_3DS_TEXLOD");
     gTexLodFrom = texLod ? (u32) atoi(texLod) : 0;
+    if (const char* w = getenv("RE4_3DS_TEXLOD_WORLD")) {
+        gTexLodWorld = (float) atoi(w) / 10.0f;  // (0: none)
+    }
+    if (const char* w = getenv("RE4_3DS_TEXLOD_WORLDMAX")) {
+        gTexLodWorldMax = (u32) atoi(w);
+    }
+    if (const char* w = getenv("RE4_3DS_TEXLOD_WORLDMIN")) {
+        gTexLodWorldMin = (u32) atoi(w);
+    }
+    if (gTexLodWorld > 0.0f) {
+        re4_log("3ds: textures: tables %u..%u with a LOD bias of %.1f (RE4_3DS_TEXLOD_WORLD)",
+                (unsigned) gTexLodWorldMin, (unsigned) gTexLodWorldMax, (double) gTexLodWorld);
+    }
     const char* busy = getenv("RE4_3DS_GPUBUSY");
     if (!busy || *busy != '0') {
         u32 share = 0;  // (2026-11-18) not below what the sound took (RE4_3DS_AUDIO_CORE1, 50 %)
@@ -6202,6 +6352,14 @@ extern "C" void re4_3ds_gx_home(int away)
         if (gPipe) {
             gxCmdQueueRun(gQueues[gRun]);
         }
+        // (2026-11-28, a player: "closed in the pause menu - black screen") citro3d marks its state for sending again
+        // only at ONRESTORE (back from HOME), not at ONWAKEUP, while the park above wrote the neutral registers: the
+        // flags its ONRESTORE sets (citro3d 1.7.1 base.c C3Di_AptEventHook; the context's flags at +32), its uniforms
+        // dirty. After HOME the same once more (harmless).
+        *(u32*) ((u8*) &__C3D_Context + 32) |= BIT(2) | BIT(3) | BIT(4) | BIT(5) | BIT(6) | BIT(7) | BIT(8) | BIT(9) |
+                                                BIT(10) | BIT(11) | BIT(12) | BIT(18) | (7u << 23) | (0x3Fu << 26);
+        C3Di_DirtyUniforms(GPU_VERTEX_SHADER);
+        C3Di_DirtyUniforms(GPU_GEOMETRY_SHADER);
         gUnifBound[0] = gUnifBound[1] = false;
         gAttrKey = 0xFFFFFFFF;
         gBufKnown = false;
@@ -6365,6 +6523,12 @@ extern "C" void re4_3ds_gx_frame(int log)
                 gOccSvcFail);
         gOccCopies = gOccBuilds = gOccNoQueue = gOccSvcFail = 0;
         gOccBuildTicks = 0;
+        re4_log("3ds: glows' depth (GX thread, patch 0389): per picture %.2f copies, %.2f built (%.3f ms each; %.1f "
+                "tiles, %.1f rows of 50 copied)", gGlowCopies / f, gGlowBuilds / f,
+                gGlowBuilds ? (double) gGlowBuildTicks / CPU_TICKS_PER_MSEC / gGlowBuilds : 0.0,
+                gGlowBuilds ? (double) gGlowTiles / gGlowBuilds : 0.0, gGlowCopies ? (double) gGlowCopyRows / gGlowCopies : 0.0);
+        gGlowCopies = gGlowBuilds = gGlowTiles = gGlowRanges = gGlowCopyRows = 0;
+        gGlowBuildTicks = 0;
     }
     re4_log("3ds: GX renderer: %lu pictures, per picture %.0f draws (%.0f skipped, %.0f without texture), %.0f vertices, "
             "%.1f splits, %.2f ms to end, %.1f TEV stages approximated; textures %u kept, %u made, %u failed, %u dropped, "
@@ -6872,6 +7036,205 @@ extern "C" void re4_occ_frame(unsigned f)
         gOccGameTicks = 0;
     }
 }
+
+// (patch 0389, 2026-11-28) The glows' HideCheck points (runtime/gx_fifo.cpp re4_hide_peek) against the newest depth:
+// the point (EFB x, y, eye depth nz of the camera of this frame or the one before) into the world, through that
+// picture's camera and projection onto its screen, its tile (the farthest there) nearer than the point - hidden. The
+// depths: the cull's (every tile) and the glows' own (gGlowPub: the tiles the glow points fell in a frame before, on
+// the pictures the sparse cull copies none). RE4_3DS_GLOWHIDE: 0 as before (GXPeekZ, far), 1 (default), 2 counted
+namespace {
+int gGlowOn = -1;
+struct GlowSrc {
+    const OccHiz* h;
+    u32 seq = ~0u;
+    bool ok;
+    float P[4][4];  // world -> that picture's screen clip
+};
+GlowSrc gGlowSrc[2];  // the cull's depth, the glows' own
+OccHiz gGlowH;        // the glows' own depth on this thread
+bool gGlowHave;
+u32 gGlowSeen, gGlowFrame = ~0u, gGlowCurFor = ~0u;
+bool gGlowCurOk;
+float gGlowCur[4][4];  // world -> this frame's screen clip (the cull's projection): the tiles wanted
+u8 gGlowMask[50 * 30];
+bool gGlowMasked;
+u32 gGlowN[4], gGlowLogged;  // hidden, seen, not known, no depth (-2)
+u32 gGlowWhy[6];  // not known: no depth / no camera, behind that camera, off that picture, too near, other, not built
+u32 gGlowUsed[2];  // answers from the cull's depth, from the glows' own
+}  // namespace
+
+void glowProj(GlowSrc& g, const OccHiz& h)
+{
+    g.seq = h.seq;
+    const OccView& O = gOccV[h.tag & 7];
+    g.ok = O.tag == h.tag && O.ok && h.scale != 0.0f;
+    if (g.ok) {
+        for (int r = 0; r < 4; r++) {
+            for (int c = 0; c < 4; c++) {
+                g.P[r][c] = h.m[r][0] * O.v[0][c] + h.m[r][1] * O.v[1][c] + h.m[r][2] * O.v[2][c] +
+                            (c == 3 ? h.m[r][3] : 0.0f);
+            }
+        }
+    }
+}
+
+// a world point against one depth: 1 hidden, 0 seen, -1 off / behind, -3 its tile not built
+int glowTest(const GlowSrc& g, const float p[3])
+{
+    float q[4];
+    for (int r = 0; r < 4; r++) {
+        q[r] = g.P[r][0] * p[0] + g.P[r][1] * p[1] + g.P[r][2] * p[2] + g.P[r][3];
+    }
+    if (!(q[3] > 1.0f)) {
+        return -2;
+    }
+    const float px = (q[0] / q[3] + 1.0f) * 200.0f, py = (1.0f - q[1] / q[3]) * 120.0f;
+    if (!(px >= 0.0f && px < 400.0f && py >= 0.0f && py < 240.0f)) {
+        return -1;  // off that picture
+    }
+    const float t = g.h->tile[(int) px >> 3][(239 - (int) py) >> 3];
+    if (t != t) {
+        return -3;  // (NaN) not built
+    }
+    return t < q[3];
+}
+
+int glowPeek(float x, float y, float nz, const float* proj, int prev, float w, float h)
+{
+    if (gGlowOn < 0) {
+        const char* e = getenv("RE4_3DS_GLOWHIDE");
+        gGlowOn = e && *e ? atoi(e) : 1;
+        re4_log("3ds: glows hidden by the occlusion depth (patch 0389, RE4_3DS_GLOWHIDE %d)", gGlowOn);
+        gGlowSrc[0].h = &gOccH;
+        gGlowSrc[1].h = &gGlowH;
+    }
+    if (gGlowOn == 2 && gGlowLogged != gOccTag && gOccTag % 300 == 0 && gOccTag) {
+        gGlowLogged = gOccTag;
+        re4_log("3ds: glows (frame %u, 300 frames): points hidden %u, seen %u, not known %u (no depth / camera %u, "
+                "behind %u, off %u, near %u, other %u, not built %u), no depth %u; answered by the cull's depth %u, "
+                "the glows' own %u",
+                gOccTag, gGlowN[0], gGlowN[1], gGlowN[2], gGlowWhy[0], gGlowWhy[1], gGlowWhy[2], gGlowWhy[3],
+                gGlowWhy[4], gGlowWhy[5], gGlowN[3], gGlowUsed[0], gGlowUsed[1]);
+        memset(gGlowN, 0, sizeof(gGlowN));
+        memset(gGlowWhy, 0, sizeof(gGlowWhy));
+        memset(gGlowUsed, 0, sizeof(gGlowUsed));
+    }
+    if (!gGlowOn || !re4_occ_on || !gOccHave || gOccH.scale == 0.0f) {
+        gGlowN[3]++;
+        return -2;
+    }
+    if (gGlowFrame != gOccTag) {  // (once a frame: the tiles of the frame before out, the glows' newest depth in)
+        gGlowFrame = gOccTag;
+        std::lock_guard<std::mutex> lock(gOccLock);
+        if (gGlowMasked) {
+            memcpy(gGlowWant, gGlowMask, sizeof(gGlowWant));
+            gGlowWantFrame = gOccTag;
+            memset(gGlowMask, 0, sizeof(gGlowMask));
+            gGlowMasked = false;
+        }
+        if (gGlowPub.seq != gGlowSeen) {
+            gGlowSeen = gGlowPub.seq;
+            gGlowH = gGlowPub;
+            gGlowHave = true;
+        }
+    }
+    for (int k = 0; k < 2; k++) {
+        if (gGlowSrc[k].seq != gGlowSrc[k].h->seq && (k == 0 || gGlowHave)) {
+            glowProj(gGlowSrc[k], *gGlowSrc[k].h);
+        }
+    }
+    const u32 f = gOccTag - (prev ? 1u : 0u);
+    const OccView& C = gOccV[f & 7];
+    float inv[3][4];
+    const float d = -nz;
+    if (C.tag != f || !C.ok) {
+        gGlowN[2]++;
+        gGlowWhy[0]++;
+        return -1;
+    }
+    if (!(d > 1.0f)) {
+        gGlowN[2]++;
+        gGlowWhy[3]++;
+        return -1;
+    }
+    __atomic_store_n(&gGlowAsk, gOccTag, __ATOMIC_RELAXED);  // (the GX thread: a glows' depth wanted)
+    static u32 invTag[2] = {~0u, ~0u};  // (2026-11-30) the camera's inverse once a frame (was for every point)
+    static bool invOk[2];
+    static float invM[2][3][4];
+    if (invTag[f & 1] != f) {
+        invTag[f & 1] = f;
+        invOk[f & 1] = occInv(C.v, invM[f & 1]);
+    }
+    if (invOk[f & 1]) {
+        memcpy(inv, invM[f & 1], sizeof(inv));
+    }
+    if (w <= 0.0f || h <= 0.0f || proj[0] == 0.0f || proj[5] == 0.0f || !invOk[f & 1]) {
+        gGlowN[2]++;
+        gGlowWhy[4]++;
+        return -1;
+    }
+    // the point in that camera's eye (GX's perspective: x_clip = P00 x + P02 z, w = -z), then the world
+    const float nx = x / (w * 0.5f) - 1.0f, ny = 1.0f - y / (h * 0.5f);
+    const float e[3] = {(nx + proj[2]) * d / proj[0], (ny + proj[6]) * d / proj[5], nz};
+    float p[3];
+    for (int r = 0; r < 3; r++) {
+        p[r] = inv[r][0] * e[0] + inv[r][1] * e[1] + inv[r][2] * e[2] + inv[r][3];
+    }
+    // the tiles around it on this frame's screen: the glows' next depth builds them
+    if (gGlowCurFor != gOccTag) {
+        gGlowCurFor = gOccTag;
+        const OccView& F = gOccV[gOccTag & 7];
+        gGlowCurOk = F.tag == gOccTag && F.ok;
+        if (gGlowCurOk) {
+            for (int r = 0; r < 4; r++) {
+                for (int c = 0; c < 4; c++) {
+                    gGlowCur[r][c] = gOccH.m[r][0] * F.v[0][c] + gOccH.m[r][1] * F.v[1][c] +
+                                     gOccH.m[r][2] * F.v[2][c] + (c == 3 ? gOccH.m[r][3] : 0.0f);
+                }
+            }
+        }
+    }
+    if (gGlowCurOk) {
+        float q[4];
+        for (int r = 0; r < 4; r++) {
+            q[r] = gGlowCur[r][0] * p[0] + gGlowCur[r][1] * p[1] + gGlowCur[r][2] * p[2] + gGlowCur[r][3];
+        }
+        if (q[3] > 1.0f) {
+            const int tr = (int) floorf((q[0] / q[3] + 1.0f) * 25.0f), tc = (int) floorf((1.0f + q[1] / q[3]) * 15.0f);
+            for (int r = tr - 1; r <= tr + 1; r++) {
+                for (int c = tc - 1; c <= tc + 1; c++) {
+                    if (r >= 0 && r < 50 && c >= 0 && c < 30) {
+                        gGlowMask[r * 30 + c] = 1;
+                        gGlowMasked = true;
+                    }
+                }
+            }
+        }
+    }
+    // the newer depth first, the other where that one does not know
+    const int first = gGlowHave && gGlowSrc[1].ok && gGlowH.tag > gOccH.tag ? 1 : 0;
+    int why = -1;
+    for (int n = 0; n < 2; n++) {
+        const int k = n ? 1 - first : first;
+        const GlowSrc& g = gGlowSrc[k];
+        if (!g.ok || (k == 1 && !gGlowHave) || gOccTag - g.h->tag > 16) {
+            continue;
+        }
+        const int r = glowTest(g, p);
+        if (r >= 0) {
+            gGlowN[r ? 0 : 1]++;
+            gGlowUsed[k]++;
+            return r;
+        }
+        why = why < 0 || r == -2 ? r : why;
+    }
+    gGlowN[2]++;
+    gGlowWhy[why == -2 ? 1 : why == -1 ? 2 : why == -3 ? 5 : 0]++;
+    return -1;
+}
+
+extern "C" int (*re4_hide_peek_fn)(float, float, float, const float*, int, float, float);
+static const int gGlowPeekSet = (re4_hide_peek_fn = glowPeek, 0);
 
 // (occlusion cull, models: patch 0338) A model of table 13 (enemies, Leon, Ashley: game/trans_ot.cpp
 // AddOtModelPosRadius) left out when its sphere (world centre, radius) is behind the room in the newest depth: the

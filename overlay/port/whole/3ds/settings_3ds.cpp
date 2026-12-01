@@ -800,18 +800,19 @@ extern "C" int re4_ui_inv_hit(int x, int y, int* slot, int* id);
 extern "C" int re4_ui_inv_edit_touch(int phase, int x, int y);  // (2026-11-27) the inventory's edits
 extern "C" volatile int re4_inv_edit, re4_inv_sel, re4_inv_ask, re4_inv_ghost, re4_inv_refused, re4_inv_op_done,
     re4_inv_trayturn;
+extern "C" int re4_ui_inv_toast_on(void);  // (2026-11-29) ui_bottom_3ds.cpp: a part's ATTACHED / DETACHED shown
 
 bool statusChanged()
 {
-    static int last[19] = {-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2};
+    static int last[20] = {-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2};
     const int slots = re4_wep_slot[0] | re4_wep_slot[1] << 8 | re4_wep_slot[2] << 16 | re4_wep_slot[3] << 24;
-    const int now[19] = {re4_hud_life, re4_hud_life_max, re4_hud_ashley, re4_hud_ammo, re4_hud_reserve, re4_hud_peseta,
+    const int now[20] = {re4_hud_life, re4_hud_life_max, re4_hud_ashley, re4_hud_ammo, re4_hud_reserve, re4_hud_peseta,
                          re4_wep_equipped, slots, re4_wep_owned_n,  // (2026-11-27: the D-pad weapons' cells)
                          re4_inv_view, re4_inv_view ? (int) re4_inv_gen : 0, re4_inv_pressed,  // (the inventory)
                          re4_inv_edit, re4_inv_sel, re4_inv_ask, re4_inv_ghost, re4_inv_refused, re4_inv_op_done,  // (its edits)
-                         re4_inv_trayturn};
+                         re4_inv_trayturn, re4_inv_view ? re4_ui_inv_toast_on() : 0};
     bool changed = false;
-    for (int i = 0; i < 19; i++) {
+    for (int i = 0; i < 20; i++) {
         changed = changed || now[i] != last[i];
         last[i] = now[i];
     }
@@ -866,6 +867,24 @@ void drawGame(double ms, u32 frames)
 // the game's screen since; copied to the screen each time (the start's console lines, the HOME menu: over it)
 bool gSetupShown, gSetupNew;
 
+// (2026-11-29) a game file the game cannot read (runtime/dvd.cpp noteProblem: "<disc>\t<path>\t<why>") - said on this
+// screen while the top one stands black at it (issue #4: St2/r223.das read as zeros; 2026-11-19: font/common_p.fnt gone)
+bool gDiscShown;
+extern "C" void re4_ui_disc(unsigned short* fb, int missing, int disc, const char* path);  // ui_bottom_3ds.cpp
+
+void drawDisc(const char* problem)
+{
+    char path[160] = "?";
+    const char* t1 = strchr(problem, '\t');
+    const char* t2 = t1 ? strchr(t1 + 1, '\t') : nullptr;
+    if (t1 && t2 && t2 - t1 - 1 < (int) sizeof(path)) {
+        memcpy(path, t1 + 1, t2 - t1 - 1);
+        path[t2 - t1 - 1] = 0;
+    }
+    re4_ui_disc(gBack, t2 && strstr(t2, "missing") ? 1 : 0, atoi(problem), path);
+    memcpy(bottomFb(), gBack, sizeof(gBack));
+}
+
 void drawSetup()
 {
     if (!gSetupShown || gSetupNew) {
@@ -891,7 +910,8 @@ void hudThread(void*)
 {
     // the first game frame (counted from the room's main loop on): the start's lines stay until then; (R2) the
     // settings screen at once (the title has no counted frames)
-    while (!gHudFrames && !gHudStop && !re4_3ds_setup_visible()) {
+    while (!gHudFrames && !gHudStop && !re4_3ds_setup_visible() && !*re4_core_disc_problem()) {  // (2026-11-29: a
+        // game file it cannot read before the first frame - 2026-11-19: font/common_p.fnt at the start - said too)
         svcSleepThread(100000000LL);
     }
     consoleClear();
@@ -939,9 +959,16 @@ void hudThread(void*)
         if (gPage == 0 && (statusChanged() || re4_3ds_minimap_dirty())) {  // (8.4) the health / ammo, (8.3) the map
             gHudDirty = true;
         }
+        if (!gDiscShown && *re4_core_disc_problem()) {  // (2026-11-29) a game file it cannot read: said at once
+            gDiscShown = true;
+            gHudDirty = true;
+            re4_log("3ds: the bottom screen says the disc problem: %s", re4_core_disc_problem());
+        }
         if (gHudDirty) {
             gHudDirty = false;
-            if (gPage == 0 && re4_3ds_setup_visible()) {  // (R2) the settings before the gameplay
+            if (gDiscShown) {  // (2026-11-29) over everything: the game stands at that file
+                drawDisc(re4_core_disc_problem());
+            } else if (gPage == 0 && re4_3ds_setup_visible()) {  // (R2) the settings before the gameplay
                 drawSetup();
             } else if (gPage == 0) {  // (8.2) the game's screen
                 gSetupShown = false;

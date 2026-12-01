@@ -1,0 +1,26 @@
+# Port patch 0391 (2026-11-29, docs/26 item 6c - the owner: weapon parts on and off in the bottom screen's case): a part
+# onto or off the weapon in the hands changes its id under the player's model, so it is done as the case does it while
+# open - in the D-pad's swap task of patch 0385 (the world suspended): re4WepSwapCall takes "the same weapon" when a
+# part's edit waits (re4WepPartsPending, runtime/cheats.cpp), re4WepSwapExec does it (re4WepPartsStep) before it arms
+# the weapon anew and reloads its model when it differs. Same lines.
+diff -ruN a/src/game/sscrn.cpp b/src/game/sscrn.cpp
+--- a/src/game/sscrn.cpp	2026-11-29 23:15:06.554158113 +0900
++++ b/src/game/sscrn.cpp	2026-11-29 23:15:06.611461874 +0900
+@@ -1023,7 +1023,7 @@
+     cPlayer* pl = pPL;
+     OSTime t0 = OSGetTime();
+     int no, type, lv;
+-    ItemMgr.arm(sWepTo);
++    { extern void re4WepPartsStep(); re4WepPartsStep(); } ItemMgr.arm(sWepTo);  /* port (patch 0391) */
+     no = WeaponId2WeaponNo(ItemMgr.weaponId());
+     type = WeaponId2WeaponType(ItemMgr.weaponId());
+     lv = ItemMgr.weapon() ? ItemMgr.weapon()->getBulletType() : 0;
+@@ -1069,7 +1069,7 @@
+         return;
+     }
+     cItem* to = ItemMgr.search((u16) id);
+-    if (!re4WepPickable(to) || to == ItemMgr.weapon()) {
++    extern int re4WepPartsPending(); if (!re4WepPickable(to) || (to == ItemMgr.weapon() && !re4WepPartsPending())) {  /* port (patch 0391) */
+         return;
+     }
+     sWepTo = to;

@@ -552,6 +552,152 @@ struct FrameStats {
 FrameStats gAll, gWindow;
 const u32 kWindow = 300;
 
+// (stage193, plan 27 step 0.3) Pacing by room, as stage190_pacing_stats.py measures it: one line per room stay
+}  // namespace
+extern "C" {
+extern volatile int re4_hud_room;                      // runtime/cheats.cpp: the room in the gameplay, -1 before
+extern volatile u64 re4_hud_gx_busy, re4_hud_game_wait;  // settings_3ds.cpp: the GX thread's counters (ticks)
+extern volatile u32 re4_hud_gpu_busy, re4_hud_gpu_all;   // gx_3ds.cpp busySampler
+extern volatile u32 re4_3ds_present_hold[5];             // gx_3ds.cpp queueDone
+}
+namespace {
+const double kDeadline = 33.4, kIdeal = 2002.0 / 60.0;
+struct Pace {
+    int room = -2;            // -2: nothing yet
+    u32 since;                // frames of the stay (for the first 30, the load)
+    u32 n, onTime, flips, w50, runs, runFrames, run, longest, late, byGame, byGx, byGpu, menu, stalls, load;
+    double wall, work, worst;
+    bool lastLate, prevLate;  // (prevLate: the frame before, for the GX thread's counter one frame late)
+    u32 hold[5];
+};
+Pace gPace;
+long long gPaceIdle;
+u64 gPaceGx, gPaceWait;
+u32 gPaceGpuB, gPaceGpuA;
+
+void paceLine(const char* why)
+{
+    Pace& p = gPace;
+    if (p.run >= 10) {
+        p.runs++;
+        p.runFrames += p.run;
+    }
+    u32 hold[5];
+    for (int i = 0; i < 5; i++) {
+        hold[i] = re4_3ds_present_hold[i] - p.hold[i];
+    }
+    if (p.n >= 60) {
+        const double s = p.wall / 1000.0;
+        char line[400];
+        int len = p.room >= 0 ? snprintf(line, sizeof(line), "pace r%03x", p.room)
+                              : snprintf(line, sizeof(line), "pace (no room)");
+        snprintf(line + len, sizeof(line) - len,
+                 " (%s): %lu frames %.1f s, work %.2f, on time %.1f%%, speed %.1f%%, flips %.1f/s, late runs>=10 %lu "
+                 "(%lu frames, longest %lu), work>50 %lu, worst %.1f; late %lu held by game %lu / GX %lu / GPU %lu; "
+                 "shown 0/1/2/3/4+ VBlanks %lu/%lu/%lu/%lu/%lu; apart: 60 Hz %lu, stalls %lu, load %lu",
+                 why, (unsigned long) p.n, s, p.work / p.n, 100.0 * p.onTime / p.n, 100.0 * kIdeal * p.n / p.wall,
+                 s > 0 ? p.flips / s : 0.0, (unsigned long) p.runs, (unsigned long) p.runFrames,
+                 (unsigned long) (p.longest > p.run ? p.longest : p.run), (unsigned long) p.w50, p.worst,
+                 (unsigned long) p.late, (unsigned long) p.byGame, (unsigned long) p.byGx, (unsigned long) p.byGpu,
+                 (unsigned long) hold[0], (unsigned long) hold[1], (unsigned long) hold[2], (unsigned long) hold[3],
+                 (unsigned long) hold[4], (unsigned long) p.menu, (unsigned long) p.stalls, (unsigned long) p.load);
+        re4_log("3ds: %s", line);
+    }
+    const int room = p.room;
+    const u32 since = p.since;
+    p = Pace();
+    p.room = room;
+    p.since = since;
+    for (int i = 0; i < 5; i++) {
+        p.hold[i] = re4_3ds_present_hold[i];
+    }
+}
+
+void paceFrame(double wall)
+{
+    Pace& p = gPace;
+    const long long idle = re4_idle_ns();
+    const u64 gx = re4_hud_gx_busy, wait = re4_hud_game_wait;
+    const u32 gb = re4_hud_gpu_busy, ga = re4_hud_gpu_all;
+    const double idleMs = (idle - gPaceIdle) / 1e6, gxMs = (double) (gx - gPaceGx) / CPU_TICKS_PER_MSEC,
+                 waitMs = (double) (wait - gPaceWait) / CPU_TICKS_PER_MSEC;
+    const double gpuMs = ga != gPaceGpuA ? wall * (double) (gb - gPaceGpuB) / (double) (ga - gPaceGpuA) : 0.0;
+    gPaceIdle = idle;
+    gPaceGx = gx;
+    gPaceWait = wait;
+    gPaceGpuB = gb;
+    gPaceGpuA = ga;
+    const int room = re4_hud_room;
+    if (room != p.room) {
+        if (p.room != -2) {
+            paceLine("left");
+        }
+        p.room = room;
+        p.since = 0;
+    }
+    p.since++;
+    if (p.prevLate && gxMs > kDeadline) {  // the GX thread's counter of the frame before (it lands a frame late)
+        p.byGx++;
+    }
+    p.prevLate = false;
+    if (wall < 25.0) {
+        p.menu++;
+        return;
+    }
+    if (wall > 250.0) {
+        p.stalls++;
+        return;
+    }
+    if (p.since <= 30) {
+        p.load++;
+        return;
+    }
+    const double work = wall - idleMs;
+    const bool late = work > kDeadline;
+    p.n++;
+    p.wall += wall;
+    p.work += work;
+    p.worst = work > p.worst ? work : p.worst;
+    p.w50 += work > 50.0;
+    if (p.n > 1 && late != p.lastLate) {
+        p.flips++;
+    }
+    p.lastLate = late;
+    if (late) {
+        p.late++;
+        p.run++;
+        p.byGame += work - waitMs > kDeadline;
+        p.byGpu += gpuMs > kDeadline;
+        p.prevLate = true;
+    } else {
+        p.onTime++;
+        if (p.run >= 10) {
+            p.runs++;
+            p.runFrames += p.run;
+        }
+        p.longest = p.run > p.longest ? p.run : p.longest;
+        p.run = 0;
+    }
+    if (p.n >= 3600) {
+        p.longest = p.run > p.longest ? p.run : p.longest;
+        paceLine("part");
+    }
+}
+
+// (stage193, plan 27 A0) the window's pictures by the VBlanks they stayed on the screen
+u32 gPresentWin[5];
+void presentLine(u32 frames)
+{
+    u32 h[5];
+    for (int i = 0; i < 5; i++) {
+        h[i] = re4_3ds_present_hold[i] - gPresentWin[i];
+        gPresentWin[i] = re4_3ds_present_hold[i];
+    }
+    re4_log("3ds: present to %lu: pictures by VBlanks shown 0/1/2/3/4+: %lu/%lu/%lu/%lu/%lu", (unsigned long) frames,
+            (unsigned long) h[0], (unsigned long) h[1], (unsigned long) h[2], (unsigned long) h[3],
+            (unsigned long) h[4]);
+}
+
 void add(FrameStats& s, double ms)
 {
     if (s.frames == 0 || ms < s.min) {
@@ -635,10 +781,16 @@ extern "C" void re4_3ds_frame(void)
         add(gAll, ms);
         add(gWindow, ms);
         re4_3ds_hud_frame(ms);
+#ifndef RE4_3DS_RELEASE
+        paceFrame(ms);  // (stage193; the development build only)
+#endif
         if (gWindow.frames == kWindow) {
             char what[32];
             snprintf(what, sizeof(what), "frames to %lu", (unsigned long) gAll.frames);
             report(what, gWindow);
+#ifndef RE4_3DS_RELEASE
+            presentLine(gAll.frames);  // (stage193)
+#endif
             memset(&gWindow, 0, sizeof(gWindow));
         }
     }
@@ -666,6 +818,10 @@ extern "C" void re4_3ds_finish(int code)
     re4_3ds_audio_stop();
     re4_3ds_hud_stop();
     report("all frames", gAll);
+#ifndef RE4_3DS_RELEASE
+    gPace.longest = gPace.run > gPace.longest ? gPace.run : gPace.longest;  // (stage193)
+    paceLine("end");
+#endif
     re4_log("3ds: the run ended (code %d)", code);
     re4_log_file_drain();
 #ifndef RE4_3DS_RELEASE

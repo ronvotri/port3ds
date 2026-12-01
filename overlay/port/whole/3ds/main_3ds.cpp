@@ -91,6 +91,7 @@ const char* const kDefaults[] = {
     // the log only with RE4_3DS_LOG=1 in pueblo.cfg (a tester's); then as in the other builds
     "RE4_3DS_LOG_FLUSH=0",
     "RE4_LOG_FILE_RESERVE=1048576",
+    "RE4_LOG_FILE_KEEP=100",  // (stage195) the logs of a whole play-through: logs/pueblo-NNNN.log
     "RE4_3DS_LOG=0",
     "RE4_3DS_CHECKS=2",  // (R3) the start's checks with their warnings (the other builds: the end only)
     "RE4_3DS_GPUBUSY=0",  // (2026-11-18) the GPU's busy sampler: 1000 wake-ups a second on core 1, for the log only
@@ -118,6 +119,7 @@ const char* const kDefaults[] = {
     "RE4_3DS_LOG_FLUSH=0",
     // the log file 1 MB longer with zeros when it opens, before the game (stage 6.2e, runtime/log.cpp gReserve)
     "RE4_LOG_FILE_RESERVE=1048576",
+    "RE4_LOG_FILE_KEEP=100",  // (stage195) the logs of a whole play-through: logs/pueblo-NNNN.log
     // the DSP's mixing on a thread (stage 3.6, audio_3ds.cpp re4_3ds_dsp_thread_start); RE4_3DS_DSPTHREAD=0: on the
     // game's thread, as before. Its lists behind the game (stage 3.4b, runtime/dsp.cpp RE4_DSP_BEHIND: AX does not
     // wait for them; the aux reverb goes there too), on core 1: the village -1.0..-1.9 ms a frame against the lists
@@ -200,6 +202,8 @@ void startLogWriter()
 
 const char kSettings[] = "sdmc:/3ds/pueblo/pueblo.cfg";
 bool gSettingsFile;
+char gCfgLines[2048];  // (stage193, plan 27 step 0) pueblo.cfg's lines as read, for the log (it starts later)
+size_t gCfgLen;
 
 // Before every other static constructor (priority 101; 3dsx.ld sorts .init_array.* first): the
 // runtime reads some settings in its own (state_trace.cpp Install: RE4_STOP_AFTER, RE4_TEST_PLACE,
@@ -222,6 +226,12 @@ __attribute__((constructor(101))) void readSettings()
         line[strcspn(line, "\r\n")] = 0;
         if (line[0] && line[0] != '#') {
             setting(line);
+            const size_t n = strlen(line);  // (stage193) kept for the log
+            if (gCfgLen + n + 2 < sizeof(gCfgLines)) {
+                memcpy(gCfgLines + gCfgLen, line, n);
+                gCfgLen += n;
+                gCfgLines[gCfgLen++] = '\n';
+            }
         }
     }
     fclose(f);
@@ -428,6 +438,21 @@ int main(void)
     re4_3ds_dsp_thread_start();
     if (log) {
         startLogWriter();
+        // (stage193, plan 27 step 0; audit G11) which build and which pueblo.cfg the log is of
+        re4_log("3ds: build PuebloCTR %s (%s)", RE4_3DS_VERSION, RE4_3DS_RELEASE ? "release" : "development");
+        if (!gSettingsFile) {
+            re4_log("3ds: cfg: no pueblo.cfg (the defaults)");
+        }
+        for (char *at = gCfgLines, *end = gCfgLines + gCfgLen; at < end;) {
+            char* nl = (char*) memchr(at, '\n', end - at);
+            if (!nl) {
+                break;
+            }
+            *nl = 0;
+            re4_log("3ds: cfg: %s", at);
+            *nl = '\n';
+            at = nl + 1;
+        }
     }
     startAheadReader();
     re4_set_data_dir(getenv("RE4_DATA_DIR"));

@@ -1,0 +1,49 @@
+# Port patch 0390 (2026-11-29, the owner's choice: the health cheats for Leon and Ashley apart; a player's wish): the four
+# checks of DBG_NO_DEATH that keep Ashley alive (LifeDownSet2's partner branch, her death motions in cSubAshley's damage,
+# r206's fire) ask re4AshleyNoDeath() (runtime/cheats.cpp): Ashley's cheat on, or the flag set by someone other than
+# Leon's cheat (the debug discs' menu: as before). Leon's checks stay on the flag. Same lines.
+diff -ruN a/src/game/em_sub.cpp b/src/game/em_sub.cpp
+--- a/src/game/em_sub.cpp	2026-11-29 23:04:24.998054499 +0900
++++ b/src/game/em_sub.cpp	2026-11-29 23:04:25.366828659 +0900
+@@ -1960,7 +1960,7 @@
+                 pG->ashley_life = 0;
+             }
+         }
+-        if (DbgFlagChk(pG, DBG_NO_DEATH)) {
++        extern int re4AshleyNoDeath(); if (re4AshleyNoDeath()) {  // port (patch 0390)
+             pG->ashley_life = pG->ashley_life_max;
+         }
+         if (DbgFlagChk(pG, DBG_NO_DEATH2) && (s16) pG->ashley_life <= 1) {
+diff -ruN a/src/game/pl_npc.cpp b/src/game/pl_npc.cpp
+--- a/src/game/pl_npc.cpp	2026-11-29 23:04:25.295807727 +0900
++++ b/src/game/pl_npc.cpp	2026-11-29 23:04:25.367155652 +0900
+@@ -1892,7 +1892,7 @@
+         beginDamage();
+         // raw store through the info's address: the pG load below stays after the flag store
+         atari.on();
+-        if (DbgFlagChk(pG, DBG_NO_DEATH)) {
++        extern int re4AshleyNoDeath(); if (re4AshleyNoDeath()) {  // port (patch 0390)
+             switch (m_Work0) {
+             case 7:
+                 m_Work0 = 8;
+@@ -1957,7 +1957,7 @@
+             MOT_SET(pEm, &pEm->Motion, SUB_MOT(pEm, 0x6B), 0, 3, 1, 0);
+             EstSet(pEm, -1, 0, 0, EFF_PL01, ChkWaterEffectEnable(&pos) ? 10 : 9, 0, ESP_CORE_KIND_NONE, pEm, 0);
+             r_no_1 = 10;
+-            if (DbgFlagChk(pG, DBG_NO_DEATH)) {
++            extern int re4AshleyNoDeath(); if (re4AshleyNoDeath()) {  // port (patch 0390)
+                 m_Work0 = 8;
+                 r_no_1 = 5;
+             }
+diff -ruN a/src/st2/r206.cpp b/src/st2/r206.cpp
+--- a/src/st2/r206.cpp	2026-11-29 23:04:24.252099860 +0900
++++ b/src/st2/r206.cpp	2026-11-29 23:04:25.367316690 +0900
+@@ -687,7 +687,7 @@
+             }
+             r206_work->frame++;
+         }
+-        if (DbgFlagChk(pG, DBG_NO_DEATH) == 0) {
++        extern int re4AshleyNoDeath(); if (re4AshleyNoDeath() == 0) {  // port (patch 0390)
+             if (fire_die_ck() == 1 || subHit0->ckStatus() == 1 || subHit1->ckStatus() == 1) {
+                 *(s16*) &pG->ashley_life = -1;
+                 if (RsfCheck(G_ROOM_ID, 1) && RsfCheck(G_ROOM_ID, 2)) {

@@ -38,11 +38,13 @@ int re4_ui_wep_pick_hit(int n, int x, int y);
 extern volatile int re4_option_close;  // runtime/cheats.cpp (patch 0385): the option screen closed from here
 void re4_add_frame_hook(void (*hook)(unsigned));                // runtime/pad.cpp
 void re4_cheats_set(int bits);                                  // runtime/cheats.cpp
+extern volatile int re4_ui_cheat_page;                          // (2026-11-29) ui_bottom_3ds.cpp: the CHEATS tab's page
 int re4_cheats_wanted(void);
 void re4_cheats_money_arm(void);                                // runtime/cheats.cpp (R2)
 int re4_3ds_icons_progress(void);  // (2026-11-27) icons_3ds.cpp: the item pictures being made (-1 none)
 extern volatile int re4_merchant_weapons;                       // (2026-11-27) runtime/cheats.cpp (patch 0386)
 void re4_3ds_gyro_set(int gain10);                              // input_3ds.cpp (R2)
+void re4_3ds_gyro_set_v(int gain10);                            // input_3ds.cpp (2026-11-30): the vertical gain
 void re4_3ds_stick_set(int index);                              // input_3ds.cpp (2026-11-18)
 void re4_3ds_gx_fill(int mode);                                 // gx_3ds.cpp (2026-11-19)
 void re4_3ds_hud_fps(int on);                                   // settings_3ds.cpp (R2)
@@ -66,7 +68,10 @@ void re4_3ds_gyro_poll(void);  // input_3ds.cpp (2026-11-21): the gyro's zero in
 namespace {
 
 const char kPath[] = "sdmc:/3ds/pueblo/settings.bin";
-const int kRows = 15, kGyroRow = 5, kStickRow = 7;
+const int kRows = 19, kGyroRow = 5, kStickRow = 7;
+const int kGyroHRow = 17, kGyroVRow = 18;  // (2026-11-30, the user) the gyro: a box (5), the gains apart, 1x..4x
+const int kAshleyRow = 15, kCatRow = 16;  // (2026-11-29, patch 0390) CHEATS: Ashley's health; the category switcher
+const int kCheatPages = 3;               // (ui_bottom_3ds.cpp kCheatRows)
 const int kShopRow = 13, kCaseRow = 14;  // (2026-11-27) CHEATS: all weapons at the merchant; 14 - the case XL, gone
 const int kTopHudRow = 11, kUiLangRow = 12, kUiLangSteps = 8;  // (2026-11-27) the SCREEN tab: the top HUD off; the
                                                                // bottom screen's language (0 Auto, 1..7)
@@ -78,7 +83,7 @@ const int kBtnActions = 24, kBtnReset = 24;  // the page's rows: the actions (co
 const int kBtnPages = 4;
 const int kGains[] = {0, 10, 15, 20, 25, 30, 40};
 const int kGainCount = (int) (sizeof(kGains) / sizeof(kGains[0]));
-const int kDefaults[kRows] = {0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // (R0: the cheats off, the gyro on 2x, the counter off; the stick 1x; Fit)
+const int kDefaults[kRows] = {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 20};  // (R0: the cheats off, the gyro on 2x, the counter off; the stick 1x; Fit)
 
 struct File {
     char magic[4];  // "PCS1"
@@ -94,12 +99,14 @@ struct File {
     u8 uilang;      // (version 2) the bottom screen's language: 0 Auto, 1..7 en fr de es it ja chs
     u8 wep[4];      // (2026-11-27, in version 2's spare bytes) the D-pad weapons: up, down, left, right - item ids, 0 none
     u8 more;        // (2026-11-27, in version 2's spare bytes: 0 before) the cheats 1 all weapons at the merchant, 2 the case XL
-    u8 spare[9];    // (version 2: 0)
+                    // (gone); (2026-11-29) 4 Ashley's health, 8 her row known (without it: health was Leon's and hers)
+    u8 spare[9];    // (version 2: 0; 2026-11-30: [0] the gyro's vertical gain x10 - `gyro` the horizontal one,
+                    // `more` 16 written so, 32 the gyro off)
     u32 sum;        // FNV-1a of the bytes before
 };
 static_assert(sizeof(File) == 32, "settings.bin is 32 bytes (version 2)");
 
-int gV[kRows] = {0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // the screen's values: the boxes 0/1, the gyro's gain x10, the steps
+int gV[kRows] = {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 20};  // the screen's values: the boxes 0/1, the steps, the gyro's gains x10 (17, 18)
 volatile int gLit = -1;                  // the row under the finger
 volatile int gTab = 2;                   // (2026-11-19) the open tab: 0 CHEATS, 1 CONTROLS, 2 SCREEN (2026-11-27: the
                                          // leftmost - SCREEN - at each launch)
@@ -168,7 +175,13 @@ void load()
         gV[i] = (f.cheats >> i) & 1;
     }
     gV[4] = 0;  // (2026-11-27: a button now - f.money no longer gives the pesetas at each launch)
-    gV[5] = kGains[gainIndex(f.gyro)];
+    {  // (2026-11-30) the gyro: a box and the gains apart; an older file - one gain for both, 0 the box off
+        const bool split = v2 && (f.more & 16);
+        const int h = f.gyro ? kGains[gainIndex(f.gyro)] : 20, v = split && f.spare[0] ? kGains[gainIndex(f.spare[0])] : h;
+        gV[kGyroRow] = split ? !(f.more & 32) : f.gyro != 0;
+        gV[kGyroHRow] = h ? h : 20;
+        gV[kGyroVRow] = v ? v : 20;
+    }
     gV[6] = f.fps ? 1 : 0;
     gV[kStickRow] = f.stick < kStickSteps ? f.stick : 0;
     gV[kPictureRow] = f.picture < kPictureSteps ? f.picture : 0;
@@ -182,6 +195,7 @@ void load()
         gV[kShopRow] = f.more & 1;
         gV[kCaseRow] = 0;  // (a button)
     }
+    gV[kAshleyRow] = v2 && (f.more & 8) ? (f.more >> 2) & 1 : gV[0];  // (patch 0390: before, one health for both)
 }
 
 bool save()
@@ -192,14 +206,15 @@ bool save()
     f.version = 2;
     f.cheats = (u8) ((gV[0] ? 1 : 0) | (gV[1] ? 2 : 0) | (gV[2] ? 4 : 0) | (gV[3] ? 8 : 0));
     f.money = 0;  // (2026-11-27: a button)
-    f.gyro = (u8) gV[5];
+    f.gyro = (u8) gV[kGyroHRow];  // (2026-11-30: the horizontal gain; the vertical one in spare[0], the box in more)
+    f.spare[0] = (u8) gV[kGyroVRow];
     f.fps = (u8) (gV[6] ? 1 : 0);
     f.stick = (u8) gV[kStickRow];
     f.picture = (u8) gV[kPictureRow];
     f.deadzone = (u8) gV[kDeadRow];
     f.tophud = (u8) (gV[kTopHudRow] ? 1 : 0);
     f.uilang = (u8) gV[kUiLangRow];
-    f.more = (u8) (gV[kShopRow] ? 1 : 0);  // (2: the case XL - a button now)
+    f.more = (u8) ((gV[kShopRow] ? 1 : 0) | (gV[kAshleyRow] ? 4 : 0) | 8 | 16 | (gV[kGyroRow] ? 0 : 32));  // (2: the case XL - a button now; 8: Ashley's row; 16 / 32 the gyro)
     for (int i = 0; i < 4; i++) {
         f.wep[i] = re4_wep_slot[i];
     }
@@ -219,16 +234,20 @@ bool save()
 // the game's thread: the title left for the gameplay
 void take()
 {
-    const int bits = (gV[0] ? 1 : 0) | (gV[1] ? 2 : 0) | (gV[2] ? 4 : 0) | (gV[3] ? 8 : 0);
+    const int bits = (gV[0] ? 1 : 0) | (gV[1] ? 2 : 0) | (gV[2] ? 4 : 0) | (gV[3] ? 8 : 0) | (gV[kAshleyRow] ? 32 : 0);
     re4_cheats_set((re4_cheats_wanted() & 16) | bits);  // (16: the extra games kept unlocked - not ours)
     re4_merchant_weapons = gV[kShopRow] ? 1 : 0;  // (2026-11-27; the pesetas and the case XL: buttons, at the touch)
-    re4_3ds_gyro_set(gV[5]);
+    re4_3ds_gyro_set(gV[kGyroRow] ? gV[kGyroHRow] : 0);  // (2026-11-30: the box, the gains apart)
+    re4_3ds_gyro_set_v(gV[kGyroVRow]);
     re4_3ds_hud_fps(gV[6]);
     re4_3ds_stick_set(gV[kStickRow]);
     re4_3ds_gx_fill(gV[kPictureRow]);
     re4_log("3ds: settings taken by the game: cheats %d%s%s, gyro %d.%dx, frame counter %s, stick step %d, picture %d", bits,
             gMoneyGiven ? " (the pesetas given this launch)" : "", gV[kShopRow] ? ", all weapons at the merchant" : "",
-            gV[5] / 10, gV[5] % 10, gV[6] ? "on" : "off", gV[kStickRow], gV[kPictureRow]);
+            gV[kGyroRow] ? gV[kGyroHRow] / 10 : 0, gV[kGyroRow] ? gV[kGyroHRow] % 10 : 0, gV[6] ? "on" : "off", gV[kStickRow],
+            gV[kPictureRow]);
+    re4_log("3ds: settings: gyro %s, horizontal %d.%dx, vertical %d.%dx", gV[kGyroRow] ? "on" : "off", gV[kGyroHRow] / 10,
+            gV[kGyroHRow] % 10, gV[kGyroVRow] / 10, gV[kGyroVRow] % 10);
 }
 
 // the game's thread, each frame (after hudSample: its hook came first)
@@ -328,8 +347,8 @@ extern "C" void re4_3ds_setup_start(void)
     re4_3ds_stick_deadzone(gV[kDeadRow]);  // (2026-11-21: the dead zone at once, as the picture)
     applyScreen();  // (2026-11-27: the top HUD and the bottom screen's language at once)
     re4_add_frame_hook(frame);
-    re4_log("3ds: settings screen until the gameplay: cheats %d%d%d%d, pesetas %d, merchant %d, gyro %d, "
-            "frame counter %d, stick step %d, picture %d", gV[0], gV[1], gV[2], gV[3], gV[4], gV[kShopRow],
+    re4_log("3ds: settings screen until the gameplay: cheats %d%d%d%d, Ashley %d, pesetas %d, merchant %d, gyro %d, "
+            "frame counter %d, stick step %d, picture %d", gV[0], gV[1], gV[2], gV[3], gV[kAshleyRow], gV[4], gV[kShopRow],
             gV[5], gV[6], gV[kStickRow], gV[kPictureRow]);
 }
 
@@ -371,6 +390,10 @@ extern "C" unsigned re4_3ds_weapon_room_bytes(void)
 extern "C" void re4_3ds_wep_pick(int slot)
 {
     if (!gOn || slot < 0 || slot > 3) {
+        return;
+    }
+    if (!re4_wep_owned_ok) {  // (stage199) Ashley's turn / the shooting gallery: no Leon's case - an empty list's
+        re4_log("3ds: the D-pad weapons: arrow %d - not now (not Leon's own case)", slot);  // "None" cleared the arrow
         return;
     }
     gPickN = re4_wep_owned_n < 24 ? re4_wep_owned_n : 24;
@@ -507,6 +530,13 @@ extern "C" int re4_3ds_setup_touch(int phase, int x, int y)
     if (row < 0 || row >= kRows) {
         return 1;
     }
+    if (row == kCatRow) {  // (2026-11-29) the cheats' category: the left half back, the right half on
+        const int p = re4_ui_cheat_page;
+        re4_ui_cheat_page = left ? (p + kCheatPages - 1) % kCheatPages : (p + 1) % kCheatPages;
+        gLit = row;
+        gChanged = true;
+        return 1;
+    }
     if (row == 4) {  // (2026-11-27) the giving cheat: a button (given when Leon is next free)
         if (!gInGame) {
             return 1;  // (on the title: no Leon to give it to - the button dim)
@@ -520,14 +550,14 @@ extern "C" int re4_3ds_setup_touch(int phase, int x, int y)
         gChanged = true;
         return 1;
     }
-    if (row == kGyroRow) {
-        int g = gainIndex(gV[kGyroRow]);
+    if (row == kGyroHRow || row == kGyroVRow) {  // (2026-11-30) the gyro's gains: 1x..4x (the box turns it off)
+        int g = gainIndex(gV[row]);
         if (left) {
-            g = g > 0 ? g - 1 : 0;  // the left arrow
+            g = g > 1 ? g - 1 : 1;  // the left arrow
         } else {
-            g = (g + 1) % kGainCount;
+            g = g + 1 < kGainCount ? g + 1 : 1;
         }
-        gV[kGyroRow] = kGains[g];
+        gV[row] = kGains[g];
     } else if (row == kStickRow) {  // (2026-11-18) the arrows as the gyro's: 2x -> 1x
         const int s = gV[kStickRow];
         gV[kStickRow] = left ? (s > 0 ? s - 1 : 0) : (s + 1) % kStickSteps;

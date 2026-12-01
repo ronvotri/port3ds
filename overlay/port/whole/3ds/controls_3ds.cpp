@@ -18,6 +18,7 @@
 extern "C" {
 unsigned re4_pad_rumble(void);  // runtime/pad.cpp: bit 4 the game shows a menu
 extern volatile int re4_wep_want;  // runtime/cheats.cpp (patch 0385): the D-pad weapons - the item id asked for
+extern volatile int re4_wep_dpad_free;  // runtime/cheats.cpp (2026-11-30): free play - else the arrows are the game's
 extern volatile unsigned char re4_wep_slot[4];  // each arrow's weapon (3ds settings)
 void re4_log(const char* fmt, ...);
 }
@@ -216,7 +217,7 @@ extern "C" unsigned re4_3ds_controls_pad(unsigned keys, int select)
     // through as the GameCube D-pad, as before); one with a weapon asks the game for it when its binding acts
     ctl::Map eff = gMap;
     for (int i = 0; i < 4; i++) {
-        if (!re4_wep_slot[i]) {
+        if (!re4_wep_slot[i] || !re4_wep_dpad_free) {  // (2026-11-30: the save screen's arrows the game's)
             eff.b[ctl::kWepUp + i].k[0] = eff.b[ctl::kWepUp + i].k[1] = ctl::kNone;
         }
     }

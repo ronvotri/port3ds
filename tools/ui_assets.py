@@ -37,7 +37,7 @@ SC = {SERIF: 'NotoSerifSC-SemiBold.otf', SERIF_B: 'NotoSerifSC-Black.otf', SERIF
 
 
 def face(lang, fname):
-    return SC[fname] if lang == 'chs' else fname
+    return SC.get(fname, fname) if lang == 'chs' else fname  # (an SC name stays itself: S_L_CHS below)
 
 # --- the layout (the code reads these) ----------------------------------------------------------------------------------
 L = dict(
@@ -67,7 +67,7 @@ STRINGS = [
     ('LEON', SERIF, 10, 2, ['LEON'] * 5 + ['レオン', '里昂', 'ЛЕОН']),
     ('ASHLEY', SERIF, 10, 2, ['ASHLEY'] * 5 + ['アシュリー', '阿什莉', 'ЭШЛИ']),
     ('AMMO', SERIF_R, 8, 2, ['AMMO', 'MUNITIONS', 'MUNITION', 'MUNICIÓN', 'MUNIZIONI', '弾薬', '弹药', 'ПАТРОНЫ']),
-    ('PTAS', SERIF_R, 8, 2, ['PESETAS', 'PESETAS', 'PESETEN', 'PESETAS', 'PESETAS', 'ペセタ', '比塞塔', 'ПЕСЕТЫ']),
+    ('PTAS', SERIF_R, 8, 2, ['PESETAS', 'PESETAS', 'PESETEN', 'PESETAS', 'PESETAS', 'ペセタ', 'ptas.', 'ПЕСЕТЫ']),
     ('CASE', SERIF, 13, 3, ['CASE', 'MALLETTE', 'KOFFER', 'MALETÍN', 'VALIGETTA', 'アタッシュケース', '手提箱', 'КЕЙС']),
     ('MAP', SERIF, 13, 3, ['MAP', 'CARTE', 'KARTE', 'MAPA', 'MAPPA', 'マップ', '地图', 'КАРТА']),
     ('AREA', SERIF_R, 8, 2, ['AREA', 'ZONE', 'GEBIET', 'ZONA', 'ZONA', 'エリア', '区域', 'ОБЛАСТЬ']),
@@ -75,7 +75,7 @@ STRINGS = [
     ('X2', SERIF_R, 9, 1, '×2'),
     ('X4', SERIF_R, 9, 1, '×4'),
     ('OFFMAP', SERIF_R, 10, 0, ['outside the area map', 'hors de la carte', 'außerhalb der Karte', 'fuera del mapa',
-                                'fuori dalla mappa', 'マップの範囲外', '区域地图之外', 'вне карты области']),
+                                'fuori dalla mappa', 'マップの範囲外', '区域地图外', 'вне карты области']),
     ('NOMAP', SERIF_R, 11, 1, ['no map', 'pas de carte', 'keine Karte', 'sin mapa', 'nessuna mappa', 'マップなし',
                                '无地图', 'карта недоступна']),
     ('BADGE_S', SERIF_B, 9, 0, 'S'),       # (the minimap's typewriters)
@@ -95,17 +95,30 @@ STRINGS = [
     ('S_QTE', SERIF_R, 11, 0, ['Automatic QTEs', 'QTE automatiques', 'QTEs automatisch', 'QTE automáticos',
                                'QTE automatici', 'QTE自動', '自动QTE']),
     ('S_MONEY', SERIF_R, 11, 0, ['+1,000,000 pesetas', '+1 000 000 pesetas', '+1.000.000 Peseten',
-                                 '+1.000.000 pesetas', '+1.000.000 pesetas', '+1,000,000ペセタ', '+1,000,000比塞塔']),
+                                 '+1.000.000 pesetas', '+1.000.000 pesetas', '+1,000,000ペセタ', '+1,000,000ptas.']),
     # own cheats: all weapons at the merchant (a visit only)
     ('S_SHOPWEP', SERIF_R, 11, 0, ['All weapons at the merchant', 'Toutes les armes chez le marchand',
                                    'Alle Waffen beim Händler', 'Todas las armas en el buhonero',
                                    'Tutte le armi dal mercante', '商人が全武器を販売', '商人出售全部武器']),
+    # (patch 0390) the health cheats apart - Leon, Ashley; the CHEATS tab by categories, a page each
+    ('S_LEONHP', SERIF_R, 11, 0, ['Leon: infinite health', 'Leon : santé infinie', 'Leon: unendliche Gesundheit',
+                                  'Leon: salud infinita', 'Leon: salute infinita', 'レオン体力無限', '里昂无限生命值']),
+    ('S_ASHLEYHP', SERIF_R, 11, 0, ['Ashley: infinite health', 'Ashley : santé infinie',
+                                    'Ashley: unendliche Gesundheit', 'Ashley: salud infinita', 'Ashley: salute infinita',
+                                    'アシュリー体力無限', '阿什莉无限生命值']),
+    ('S_CAT_HEALTH', SERIF_R, 10, 2, ['HEALTH', 'SANTÉ', 'GESUNDHEIT', 'SALUD', 'SALUTE', '体力', '生命值']),
+    ('S_CAT_COMBAT', SERIF_R, 10, 2, ['COMBAT', 'COMBAT', 'KAMPF', 'COMBATE', 'COMBATTIMENTO', '戦闘', '战斗']),
+    ('S_CAT_SHOP', SERIF_R, 10, 2, ['MERCHANT & MONEY', 'MARCHAND ET ARGENT', 'HÄNDLER UND GELD', 'BUHONERO Y DINERO',
+                                    'MERCANTE E DENARO', '商人とお金', '商人与金钱']),
     # the inventory: its pictures being made (the first start)
     ('I_PREP', SERIF_R, 10, 0, ['Preparing item pictures', 'Préparation des images', 'Bilder werden vorbereitet',
                                 'Preparando imágenes', 'Preparazione immagini', 'アイテム画像を準備中', '正在准备物品图片']),
     # the inventory's edits: the band's button, the strip's hint and the discard's question
     ('I_EDIT', SERIF, 10, 1, ['EDIT', 'MODIFIER', 'ÄNDERN', 'EDITAR', 'MODIFICA', '編集', '编辑']),
     ('I_DONE', SERIF, 10, 1, ['DONE', 'OK', 'FERTIG', 'LISTO', 'FATTO', '完了', '完成']),
+    ('I_ATTACHED', SERIF_R, 10, 1, ['ATTACHED', 'FIXÉ', 'ANGEBRACHT', 'ACOPLADO', 'MONTATO', '装着した', '已安装']),
+    ('I_DETACHED', SERIF_R, 10, 1, ['DETACHED', 'DÉTACHÉ', 'ABGENOMMEN', 'QUITADO', 'STACCATO', '外した', '已拆下']),
+    ('I_DETACH', SERIF_R, 10, 1, ['DETACH', 'DÉTACHER', 'ABNEHMEN', 'QUITAR', 'STACCA', '外す', '拆下']),  # (a part off its weapon)
     ('I_HINT', SERIF_R, 9, 0, ['Tap to select · drag to move or combine', 'Touchez : choisir · glissez : déplacer',
                                'Tippen: wählen · ziehen: bewegen', 'Toca: elegir · arrastra: mover',
                                'Tocca: scegli · trascina: sposta', 'タッチで選択・ドラッグで移動', '点击选择 · 拖动移动']),
@@ -118,6 +131,11 @@ STRINGS = [
     # (the aim may be on any button: no "(hold R)")
     ('S_GYRO', SERIF_R, 11, 0, ['Gyro aim', 'Visée gyroscopique', 'Zielen mit Gyroskop', 'Apuntar con giroscopio',
                                 'Mira con giroscopio', 'ジャイロ照準', '陀螺仪瞄准']),
+    ('S_GYRO_H', SERIF_R, 11, 0, ['Gyro: left / right', 'Gyro : gauche / droite', 'Gyro: links / rechts',
+                                  'Giroscopio: izq. / der.', 'Giroscopio: sinistra / destra', 'ジャイロ：左右',
+                                  '陀螺仪：左右']),
+    ('S_GYRO_V', SERIF_R, 11, 0, ['Gyro: up / down', 'Gyro : haut / bas', 'Gyro: oben / unten',
+                                  'Giroscopio: arriba / abajo', 'Giroscopio: su / giù', 'ジャイロ：上下', '陀螺仪：上下']),
     ('S_FPS', SERIF_R, 11, 0, ['Frame counter', 'Images par seconde', 'Bilder pro Sekunde', 'Contador de FPS',
                                'Contatore FPS', 'フレームレート表示', '帧率显示']),
     ('S_OFF', SERIF_R, 9, 1, ['OFF', 'NON', 'AUS', 'NO', 'NO', 'オフ', '关']),
@@ -172,7 +190,7 @@ STRINGS = [
     ('S_L_ES', SERIF, 10, 0, 'Español'),
     ('S_L_IT', SERIF, 10, 0, 'Italiano'),
     ('S_L_JA', SERIF, 10, 0, '日本語'),
-    ('S_L_CHS', SERIF, 10, 0, '中文'),
+    ('S_L_CHS', SC[SERIF], 10, 0, '简体中文'),  # (简 is not in the JP subsets: the picker's name in the SC face)
     ('S_BTN_TITLE', SERIF, 13, 3, ['BUTTONS', 'BOUTONS', 'TASTEN', 'BOTONES', 'PULSANTI', 'ボタン配置', '按键']),
     ('A_UP', SERIF_R, 11, 0, ['Forward / aim up', 'Avancer / viser en haut', 'Vorwärts / nach oben zielen',
                               'Avanzar / apuntar arriba', 'Avanti / mira in alto', '前進・上を狙う', '前进 / 向上瞄准']),
@@ -218,22 +236,22 @@ STRINGS = [
     ('W_EMPTY', SERIF_R, 9, 0, '—'),
     ('S_RESUME', SERIF, 12, 1, ['RESUME', 'REPRENDRE', 'WEITER', 'CONTINUAR', 'RIPRENDI', 'ゲームに戻る', '返回游戏']),
     ('WN_HANDGUN', SERIF_R, 9, 0, ['Handgun', 'Pistolet', 'Pistole', 'Pistola', 'Pistola', 'ハンドガン', '手枪']),
-    ('WN_RED9', SERIF_R, 9, 0, ['Red9', 'Red9', 'Red9', 'Red9', 'Red9', 'レッド9', '红9']),
+    ('WN_RED9', SERIF_R, 9, 0, ['Red9', 'Red9', 'Red9', 'Red9', 'Red9', 'レッド9', 'Red9']),
     ('WN_PUNISHER', SERIF_R, 9, 0, ['Punisher', 'Punisher', 'Punisher', 'Punisher', 'Punisher', 'パニッシャー', '惩罚者']),
     ('WN_BLACKTAIL', SERIF_R, 9, 0, ['Blacktail', 'Blacktail', 'Blacktail', 'Blacktail', 'Blacktail', 'ブラックテイル', '黑尾']),
     ('WN_MATILDA', SERIF_R, 9, 0, ['Matilda', 'Matilda', 'Matilda', 'Matilda', 'Matilda', 'マチルダ', '玛蒂尔达']),
-    ('WN_BUTTERFLY', SERIF_R, 9, 0, ['Butterfly', 'Butterfly', 'Butterfly', 'Butterfly', 'Butterfly', 'バタフライ', '断蝶']),
-    ('WN_KILLER7', SERIF_R, 9, 0, ['Killer7', 'Killer7', 'Killer7', 'Killer7', 'Killer7', 'キラー7', '杀手7']),
+    ('WN_BUTTERFLY', SERIF_R, 9, 0, ['Butterfly', 'Butterfly', 'Butterfly', 'Butterfly', 'Butterfly', 'バタフライ', '折翼蝴蝶']),
+    ('WN_KILLER7', SERIF_R, 9, 0, ['Killer7', 'Killer7', 'Killer7', 'Killer7', 'Killer7', 'キラー7', 'Killer7']),
     ('WN_SHOTGUN', SERIF_R, 9, 0, ['Shotgun', 'Fusil à pompe', 'Schrotflinte', 'Escopeta', 'Fucile a pompa', 'ショットガン', '霰弹枪']),
     ('WN_STRIKER', SERIF_R, 9, 0, ['Striker', 'Striker', 'Striker', 'Striker', 'Striker', 'ストライカー', '打击者']),
-    ('WN_RIOT', SERIF_R, 9, 0, ['Riot gun', 'Riot gun', 'Riot Gun', 'Riot gun', 'Riot gun', 'ライオットガン', '防暴枪']),
+    ('WN_RIOT', SERIF_R, 9, 0, ['Riot gun', 'Riot gun', 'Riot Gun', 'Riot gun', 'Riot gun', 'ライオットガン', '镇暴枪']),
     ('WN_RIFLE', SERIF_R, 9, 0, ['Rifle', 'Fusil', 'Gewehr', 'Rifle', 'Fucile', 'ライフル', '步枪']),
     ('WN_SEMI', SERIF_R, 9, 0, ['Semi-auto', 'Semi-auto', 'Halbautom.', 'Semiautom.', 'Semiautom.', 'セミオート', '半自动']),
     ('WN_TMP', SERIF_R, 9, 0, ['TMP', 'TMP', 'TMP', 'TMP', 'TMP', 'TMP', 'TMP']),
     ('WN_CHICAGO', SERIF_R, 9, 0, ['Chicago', 'Chicago', 'Chicago', 'Chicago', 'Chicago', 'シカゴ', '芝加哥']),
-    ('WN_ROCKET', SERIF_R, 9, 0, ['Launcher', 'Lance-roquettes', 'Raketenwerfer', 'Lanzacohetes', 'Lanciarazzi', 'ロケラン', '火箭筒']),
-    ('WN_ROCKETINF', SERIF_R, 9, 0, ['Launcher ∞', 'Lance-r. ∞', 'Raketenw. ∞', 'Lanzac. ∞', 'Lanciar. ∞', 'ロケラン∞', '火箭筒∞']),
-    ('WN_MINE', SERIF_R, 9, 0, ['Mine thrower', 'Lance-mines', 'Minenwerfer', 'Lanzaminas', 'Lanciamine', 'マインスロアー', '地雷枪']),
+    ('WN_ROCKET', SERIF_R, 9, 0, ['Launcher', 'Lance-roquettes', 'Raketenwerfer', 'Lanzacohetes', 'Lanciarazzi', 'ロケラン', '火箭发射器']),
+    ('WN_ROCKETINF', SERIF_R, 9, 0, ['Launcher ∞', 'Lance-r. ∞', 'Raketenw. ∞', 'Lanzac. ∞', 'Lanciar. ∞', 'ロケラン∞', '无限火箭发射器']),
+    ('WN_MINE', SERIF_R, 9, 0, ['Mine thrower', 'Lance-mines', 'Minenwerfer', 'Lanzaminas', 'Lanciamine', 'マインスロアー', '地雷投掷器']),
     ('WN_HANDCANNON', SERIF_R, 9, 0, ['Handcannon', 'Handcannon', 'Handcannon', 'Handcannon', 'Handcannon', 'ハンドキャノン', '手炮']),
     ('WN_GRENADE', SERIF_R, 9, 0, ['Grenade', 'Grenade', 'Granate', 'Granada', 'Granata', '手榴弾', '手榴弹']),
     ('WN_INCEND', SERIF_R, 9, 0, ['Incendiary', 'Incendiaire', 'Brandgranate', 'Incendiaria', 'Incendiaria', '焼夷手榴弾', '燃烧弹']),
@@ -302,6 +320,14 @@ STRINGS = [
     ('C_H_NOPAK', SERIF, 12, 0, 'Texture pack not found (textures.pak)'),
     ('C_H_OLDPAK', SERIF, 12, 0, 'The texture pack does not fit this version'),
     ('C_PAK1', SERIF_R, 10, 0, 'The game stutters when new textures appear.'),
+    # a game file the game cannot read, said when it happens (settings_3ds.cpp drawDisc)
+    ('C_T_DISC', SERIF, 13, 3, 'FILE ERROR'),
+    ('C_H_DAMAGED', SERIF, 12, 0, 'A game file is damaged'),
+    ('C_H_MISSING', SERIF, 12, 0, 'A game file is missing'),
+    ('C_DISC1', SERIF_R, 10, 0, 'The game cannot go on without this file:'),
+    ('C_DISC2', SERIF_R, 10, 0, 'Copy the folder 3ds/pueblo/data to the SD card'),
+    ('C_DISC3', SERIF_R, 10, 0, 'again, or prepare it again with PuebloPrep.'),
+    ('C_F_DISC', SERIF_R, 10, 0, 'HOME  close the game'),
 ]
 # templates: {0} {1} the arguments (in the style DS_SMALL); the pieces in the same face
 TEMPLATES = [
