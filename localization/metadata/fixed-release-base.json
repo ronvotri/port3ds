@@ -1,0 +1,14 @@
+{
+  "policy": "All future cumulative updates target this user-confirmed first public release; do not advance the base without explicit user instruction.",
+  "confirmed_date": "2026-12-01",
+  "filename": "RE4-WINDOWS-1-CLICK-TXT.zip",
+  "size": 26121431,
+  "sha256": "effd83e971ccdd42cd526909e8bf0d959dd8b94bbbfecb9127d45bc2221b3194",
+  "version": "Beta6-VN.5-TEST",
+  "build_commit": "1fbfee9bc99d72e298cab54ab33c868a31d29724",
+  "upstream_version": "v0.1.0-beta6",
+  "title_id": "000400000F565600",
+  "data_root": "/3ds/pueblo-vn",
+  "existing_compatible_cumulative_patch": "PuebloCTR-VN6-BETA7.1-PATCH-TU-VN5.zip",
+  "patch_sha256": "c5cf97fb31c68c834b8ddefc1aa27b9ad38b831f27c28e95d047978d880b395b"
+}

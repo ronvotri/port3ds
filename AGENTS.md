@@ -1,5 +1,7 @@
 # Quy tắc tiếp quản
 
+- Bản gốc phát hành cố định do người dùng xác nhận: RE4-WINDOWS-1-CLICK-TXT.zip, thực chất VN.5 sharp, SHA trong localization/metadata/fixed-release-base.json. Mọi patch tương lai phải cộng dồn từ VN.5 này, không nâng nền lên VN.6 hoặc bản mới hơn nếu chưa được người dùng yêu cầu. Giữ nguyên bộ Windows gốc; không cần phát hành lại bộ ROM-to-SD mỗi lần. Kiểm patch áp trên bản gốc ra đúng bản đích, giữ save/settings.
+
 - Đọc HANDOVER.md, localization/metadata/upstream-lock.json và git status trước khi sửa. Không force push, không ghi đè thay đổi người dùng.
 - Repository phát hành là ronvotri/port3ds, công khai. main = upstream nguyên bản; vn = Việt hóa. Không đẩy ROM, dump, archive game, font game gốc, video/âm thanh game, save, thông tin cá nhân hay credential. Dữ liệu riêng ở ngoài checkout.
 - Linux có phân biệt hoa/thường là bắt buộc (src/Tools và src/tools). Không dùng submodule checkout trên Windows để build game. Môi trường hiện có WSL Debian; checkout chuẩn /root/puebloctr/PuebloCTR-VN. Bản Windows dùng quản lý và Git. Không nhầm submodule dirty do xung đột hoa/thường với sửa đổi có chủ đích.
