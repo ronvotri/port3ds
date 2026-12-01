@@ -42,7 +42,7 @@ jobs:
           set -o pipefail
           mkdir -p dist
           docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c \
-            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "Beta6-VN.5-TEST"' 2>&1 | tee build-vn.log
+            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "B7.1-VN.6-TEST"' 2>&1 | tee build-vn.log
           python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
           git rev-parse HEAD > dist/COMMIT.txt
           cp localization/metadata/upstream-lock.json dist/

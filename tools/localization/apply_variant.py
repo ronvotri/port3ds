@@ -40,6 +40,7 @@ def main():
     replace_once(ui, 'kLangName[8]', 'kLangName[9]')
     replace_once(ui, 'UI_S_L_JA, UI_S_L_CHS}', 'UI_S_L_JA, UI_S_L_CHS, UI_S_L_VI}')
     replace_once(ui, 'v[12] > 7', 'v[12] > 8')
+    replace_once(ui, 'extern "C" void re4_ui_check(unsigned short* fb, int title, const int* lines, int n, int foot)\n{\n    gradient(fb);\n    re4_ui_clip(0, 0, 320, 240);\n    const int lg = UI_LANG_EN;', 'extern "C" void re4_ui_check(unsigned short* fb, int title, const int* lines, int n, int foot)\n{\n    gradient(fb);\n    re4_ui_clip(0, 0, 320, 240);\n    const int lg = UI_LANG_VI;')
     replace_once(ui, 'const int lg = UI_LANG_EN;', 'const int lg = UI_LANG_VI;')
     replace_once(ui, 'kUiStr[lg][UI_S_FOOT], 160', 'kUiStr[lg][UI_VN_CREDIT], 160')
     mes = tree / 'port/whole/runtime/formats/formats_mes.cpp'
@@ -152,8 +153,8 @@ extern "C" void re4_vn_mdt_register(void*, const unsigned char*, unsigned int, c
         } else if (a == "--ffmpeg" && i + 1 < argc) {''')
     replace_once(setup, 'kUiLangSteps = 8', 'kUiLangSteps = 9')
     # Default Vietnamese only for this separate application; existing language values keep their meaning.
-    replace_once(setup, 'const int kDefaults[kRows] = {0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0}',
-                 'const int kDefaults[kRows] = {0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 8, 0, 0}')
+    replace_once(setup, 'const int kDefaults[kRows] = {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 20}',
+                 'const int kDefaults[kRows] = {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20}')
     rsf = tree / 'port/whole/3ds/cia/PuebloCTR.rsf'
     replace_once(rsf, '0xF5043', '0xF5656')
     replace_once(rsf, '"CTR-H-PBLO"', '"CTR-H-PBVN"')

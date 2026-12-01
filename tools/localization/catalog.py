@@ -26,11 +26,13 @@ def source_rows(root=ROOT):
     for node in tree.body:
         if isinstance(node, ast.Assign):
             name = node.targets[0]
-            if isinstance(name, ast.Name) and name.id in ('SERIF', 'SERIF_B', 'SERIF_R', 'STRINGS', 'TEMPLATES'):
+            if isinstance(name, ast.Name) and name.id in ('SERIF', 'SERIF_B', 'SERIF_R', 'SC', 'STRINGS', 'TEMPLATES'):
                 # Only constants, lists, addition and repetition used by upstream's tables.
                 def read(n):
                     if isinstance(n, ast.Constant): return n.value
                     if isinstance(n, ast.Name): return values[n.id]
+                    if isinstance(n, ast.Dict): return {read(k): read(v) for k, v in zip(n.keys, n.values)}
+                    if isinstance(n, ast.Subscript): return read(n.value)[read(n.slice)]
                     if isinstance(n, (ast.List, ast.Tuple)): return [read(x) for x in n.elts]
                     if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): return read(n.left) + read(n.right)
                     if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mult): return read(n.left) * read(n.right)

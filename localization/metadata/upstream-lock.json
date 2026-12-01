@@ -1,6 +1,6 @@
 {
-  "release": "v0.1.0-beta6",
-  "commit": "c649886a4af6395e7f96264f04f4910d11be04e0",
+  "release": "v0.1.0-beta7.1",
+  "commit": "4e41ac9743ec3b3590376523a12cc57c85f0e67b",
   "submodules": {
     "external/CubeEvil4": "0fd100af076c6806c06ef17016f4dc98e211597f"
   },
@@ -10,5 +10,5 @@
   "devkitARM": "r68",
   "libctru": "2.7.0",
   "citro3d": "1.7.1",
-  "checked_date": "2026-11-29"
+  "checked_date": "2026-12-01"
 }

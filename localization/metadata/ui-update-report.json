@@ -1,5 +1,28 @@
 {
   "new": [
+    "ui.S_LEONHP",
+    "ui.S_ASHLEYHP",
+    "ui.S_CAT_HEALTH",
+    "ui.S_CAT_COMBAT",
+    "ui.S_CAT_SHOP",
+    "ui.I_ATTACHED",
+    "ui.I_DETACHED",
+    "ui.I_DETACH",
+    "ui.S_GYRO_H",
+    "ui.S_GYRO_V",
+    "ui.C_T_DISC",
+    "ui.C_H_DAMAGED",
+    "ui.C_H_MISSING",
+    "ui.C_DISC1",
+    "ui.C_DISC2",
+    "ui.C_DISC3",
+    "ui.C_F_DISC"
+  ],
+  "changed": [
+    "ui.S_L_CHS"
+  ],
+  "removed": [],
+  "retained": [
     "ui.LEON",
     "ui.ASHLEY",
     "ui.AMMO",
@@ -64,7 +87,6 @@
     "ui.S_L_ES",
     "ui.S_L_IT",
     "ui.S_L_JA",
-    "ui.S_L_CHS",
     "ui.S_BTN_TITLE",
     "ui.A_UP",
     "ui.A_DOWN",
@@ -180,8 +202,5 @@
     "ui.C_PAK1",
     "ui.FLOOR",
     "ui.MEDALS"
-  ],
-  "changed": [],
-  "removed": [],
-  "retained": []
+  ]
 }
