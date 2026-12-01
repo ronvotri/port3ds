@@ -1,0 +1,37 @@
+{
+  "version": "B7.1-VN.6-TEST",
+  "upstream_release": "v0.1.0-beta7.1",
+  "upstream_commit": "4e41ac9743ec3b3590376523a12cc57c85f0e67b",
+  "build_commit": "e29d562e6e2c595c655dcf59561581405bd63fc2",
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7546304,
+      "sha256": "986cef2585f7fbbb87c4b1c4144391870f0c5203281b08908bf128efd2d4cb58",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7516672
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13257484,
+      "sha256": "dd148a71a1cd22ec13e29025a5b21c33ec8a435c20855a5f76425b8b016e2e3f",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "build_environment": "local WSL Debian / puebloctr-build Docker",
+  "unit_tests_passed": 30,
+  "host_ui_sanitizer_screens": 16,
+  "hardware_tested": false,
+  "title_id": "000400000F565600",
+  "data_root": "/3ds/pueblo-vn",
+  "update_base": "VN.5 sharp",
+  "data_files_changed": false,
+  "save_format_changed": false,
+  "settings_preserved": true,
+  "patch_files": [
+    "3ds/pueblo-vn/PuebloCTR-VN.3dsx",
+    "cia/PuebloCTR-VN.cia"
+  ]
+}
