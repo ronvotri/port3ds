@@ -78,7 +78,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='pueblo-ui-host-') as td:
         temp = Path(td)
-        (temp / '3ds.h').write_text('#pragma once\n#include <cstdint>\nusing u8=uint8_t; using u16=uint16_t; using u32=uint32_t; using u64=uint64_t; using s8=int8_t; using s16=int16_t; using s32=int32_t;\n')
+        (temp / '3ds.h').write_text('#pragma once\n#include <cstdint>\nusing u8=uint8_t; using u16=uint16_t; using u32=uint32_t; using u64=uint64_t; using s8=int8_t; using s16=int16_t; using s32=int32_t;\nconstexpr u64 SYSCLOCK_ARM11=268123480; inline u64 svcGetSystemTick(){return 0;}\n')
         (temp / 're4_version.h').write_text('#pragma once\n#define RE4_3DS_VERSION "B7.1-VN.6-TEST"\n')
         (temp / 'driver.cpp').write_text(DRIVER)
         exe = temp / 'render'
