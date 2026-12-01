@@ -43,7 +43,8 @@ TEMPLATES = [(name, texts[:len(LANGS)-1] + [VN_TEXT[name]]) for name, texts in T
     entries = list(scope['str_idx'].items())
     problems = []
     row_labels = {'S_HEALTH', 'S_AMMO', 'S_ONEHIT', 'S_QTE', 'S_MONEY', 'S_SHOPWEP',
-                  'S_GYRO', 'S_FPS', 'S_STICK', 'S_BUTTONS', 'S_DEADZONE', 'S_TOPHUD', 'S_UILANG'}
+                  'S_GYRO', 'S_GYRO_H', 'S_GYRO_V', 'S_LEONHP', 'S_ASHLEYHP',
+                  'S_FPS', 'S_STICK', 'S_BUTTONS', 'S_DEADZONE', 'S_TOPHUD', 'S_UILANG'}
     for page in range((len(entries) + 49) // 50):
         sample = entries[page * 50:(page + 1) * 50]
         canvas = Image.new('RGB', (460, 32 + len(sample) * 24), '#171315')

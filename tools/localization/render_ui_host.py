@@ -15,9 +15,11 @@ extern "C" {
 volatile int re4_hud_lang = 1;
 int re4_3ds_icons_progress() { return -1; } // No icon preparation running in the host sample.
 extern volatile int re4_ui_lang_choice;
+extern volatile int re4_ui_cheat_page;
 void re4_ui_setup(unsigned short*, const int*, int, int);
 void re4_ui_buttons(unsigned short*, int, int, int, const unsigned char (*)[2]);
 void re4_ui_check(unsigned short*, int, const int*, int, int);
+void re4_ui_disc(unsigned short*, int, int, const char*);
 }
 void save(const std::string& path, const std::vector<unsigned short>& fb) {
   FILE* f = fopen(path.c_str(), "wb"); if (!f) std::abort();
@@ -35,7 +37,7 @@ int main(int argc, char** argv) {
   if(argc != 2) return 2;
   std::string root=argv[1];
   std::vector<unsigned short> fb(320*240);
-  int v[15] = {0,0,0,0,0,20,0,0,0,0,0,0,8,0,0};
+  int v[19] = {0,0,0,0,0,1,0,0,0,0,0,0,8,0,0,0,0,20,20};
   for(int language: {1,8}) {
     re4_ui_lang_choice=language;
     v[12]=language;
@@ -45,6 +47,15 @@ int main(int argc, char** argv) {
     }
   }
   re4_ui_lang_choice=8;
+  for(int page=0;page<3;++page) {
+    re4_ui_cheat_page=page;
+    re4_ui_setup(fb.data(),v,-1,0);
+    save(root+"/vi-cheats"+std::to_string(page)+".ppm",fb);
+  }
+  for(int missing=0;missing<2;++missing) {
+    re4_ui_disc(fb.data(),missing,0,"font/common_p.fnt");
+    save(root+"/vi-file-error"+std::to_string(missing)+".ppm",fb);
+  }
   unsigned char keys[24][2] = {};
   for(int page=0;page<4;++page) {
     re4_ui_buttons(fb.data(),page,-1,0,keys);
@@ -68,7 +79,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='pueblo-ui-host-') as td:
         temp = Path(td)
         (temp / '3ds.h').write_text('#pragma once\n#include <cstdint>\nusing u8=uint8_t; using u16=uint16_t; using u32=uint32_t; using u64=uint64_t; using s8=int8_t; using s16=int16_t; using s32=int32_t;\n')
-        (temp / 're4_version.h').write_text('#pragma once\n#define RE4_3DS_VERSION "Beta6-VN.5-TEST"\n')
+        (temp / 're4_version.h').write_text('#pragma once\n#define RE4_3DS_VERSION "B7.1-VN.6-TEST"\n')
         (temp / 'driver.cpp').write_text(DRIVER)
         exe = temp / 'render'
         subprocess.run(['g++', '-std=c++17', '-O1', '-ffunction-sections', '-fdata-sections',
@@ -83,7 +94,7 @@ def main():
     montage = Image.new('RGB', (320*3, 240))
     for i, img in enumerate(screens): montage.paste(img, (320*i, 0))
     montage.save(out / 'vi-tabs-native.png')
-    print('Rendered 11 real UI screens at 320x240; ASan/UBSan passed. Stub platform types; no gameplay, timing or hardware validation.')
+    print('Rendered 16 real UI screens at 320x240; ASan/UBSan passed. Stub platform types; no gameplay, timing or hardware validation.')
 
 
 if __name__ == '__main__': main()
