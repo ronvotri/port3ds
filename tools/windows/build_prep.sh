@@ -2,7 +2,7 @@
 # Build only the native Windows console tools; no SDL or GUI dependencies.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
-BASELINE=${1:?Give the clean case-sensitive baseline checkout}
+BASELINE=${1:?Give the clean case-sensitive beta6 baseline checkout}
 DEST=${2:?Give an output directory}
 mkdir -p "$DEST" "$REPO/build/windows-resources"
 x86_64-w64-mingw32-windres -I "$REPO/tools/windows" "$REPO/tools/windows/utf8.rc" "$REPO/build/windows-resources/utf8.o"
@@ -11,9 +11,9 @@ for VARIANT in baseline vn; do
     TREE=$BASELINE/build/prep-tree
     VERSION=v0.1.0-beta6
   else
-    TREE=$REPO/build/prep-vn-windows-tree
+    TREE=$REPO/build/prep-vn4-windows-tree
     PUEBLO_VARIANT=vi python3 "$REPO/tools/make_tree.py" "$REPO/external/CubeEvil4" "$REPO" "$TREE"
-    VERSION=B7.1-VN.6
+    VERSION=Beta6-VN.5
   fi
   BUILD=$REPO/build/windows-prep-$VARIANT
   cmake -S "$TREE/port/puebloprep" -B "$BUILD" -G Ninja \

@@ -1,6 +1,6 @@
 # Resident Evil 4 New 3DS — bộ tạo Việt hóa một nút trên Windows
 
-**Việt hóa bởi Votri Valley — B7.1-VN.6-TEST / PuebloCTR beta7.1**
+**Việt hóa bởi Votri Valley — VN.5 TEST**
 
 1. Giải nén ZIP ra ổ cứng PC. Không chạy bên trong WinRAR hoặc trực tiếp trên thẻ nhớ. Cần Windows 10 phiên bản 1903 trở lên / Windows 11 x64, còn ít nhất 12 GB trống.
 2. Bỏ **đúng hai ROM Resident Evil 4 GameCube Europe G4BP08 revision 0, Disc 1 và Disc 2** vào thư mục **ROMS**. Nhận RVZ nén Zstd/None, ISO hoặc GCM; không cần đổi tên. Không dùng bản Wii, Switch, USA hoặc Nhật. Bộ này không kèm ROM.
