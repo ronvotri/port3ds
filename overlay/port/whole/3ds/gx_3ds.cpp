@@ -373,6 +373,9 @@ int gOwnState = 0;
 u32 gOwnBp[0x100], gOwnXfMem[0x800], gOwnXfReg[0x58];
 u32 gOwnChecked, gOwnDiffBp, gOwnDiffXfMem, gOwnDiffXfReg, gOwnFirstAt = ~0u, gOwnFirstOwn, gOwnFirstTheirs;
 u32 gClearFrom = 1, gClears;  // RE4_3DS_COPYCLEAR=N: EFB copies clear their rectangle from picture N (0 never)
+// (2026-12-01) the picture's clear alpha: the GameCube clears its EFB (RGBA6) to clr_black, alpha 0; render targets
+// copy it, and a blend of type 2 (TextureBlend3: Verdugo's ice) weighs by it. RE4_3DS_CLEARALPHA (0; 255 as before)
+u32 gClearAlpha = 0;
 
 void texRenderReplace();  // (R4)
 void placePicture()
@@ -421,6 +424,9 @@ void placePicture()
 // the depth and blend registers (BP 0x40, 0x41) as last set on the GPU
 u32 gZMode = 0xFFFFFFFF, gCMode0 = 0xFFFFFFFF;
 bool gBlending;
+// (2026-12-01) GX's destination alpha (BP 0x42, GXSetDstAlpha): the scene writes alpha 0 into the EFB, not the
+// TEV's; the menu's / death screen's filters blend by it (Leon through them). RE4_3DS_DSTALPHA (1; 0 as before)
+bool gDstAlphaOn = !getenv("RE4_3DS_DSTALPHA") || atoi(getenv("RE4_3DS_DSTALPHA")) != 0;
 
 // the attribute setup of the draw before (which attributes come from the vertex)
 u32 gAttrKey = 0xFFFFFFFF;
@@ -465,6 +471,8 @@ u32 gTevApprox;  // GX stages the combiners only approximate (counted, per log w
 // Stage 6.9: a GX stage's channel put into the PICA stage before (per log window); RE4_3DS_TEVPACK=0: none (nor the units'
 // order by the alpha, nor a map's average for none)
 u32 gTevPacked, gTevSkipped, gTevAveraged;  // (and GX stages left out as minor; draws with a map as its average)
+bool gTevPairOn = true;  // (2026-12-01) RE4_3DS_TEVPAIR: two registers written in a row (TextureBlend3), pairFits
+u32 gTevPairs;
 bool gTevPack = true;
 u32 gTevDropMask;  // the maps the TEV built last has no unit for (their texture changed: built again)
 struct MapSource {  // the texels last bound to a map (game memory: valid while the frame lasts)
@@ -2683,7 +2691,7 @@ void beginFrame()
     occBuild();  // (occlusion cull)
     placePicture();
     gUnifBound[0] = gUnifBound[1] = false;  // (the program's bind below)
-    C3D_RenderTargetClear(gTarget, C3D_CLEAR_ALL, 0x000000FF, gFogMode == 2 ? 0xFFFFFF : 0);
+    C3D_RenderTargetClear(gTarget, C3D_CLEAR_ALL, gClearAlpha & 0xFF, gFogMode == 2 ? 0xFFFFFF : 0);
     C3D_FrameDrawOn(gTarget);
     if (gGpuTest == 1) {
         C3D_SetScissor(GPU_SCISSOR_NORMAL, 0, 0, 1, 1);
@@ -3131,6 +3139,55 @@ bool swapFits(const uint32_t* bp, u32 s, u32 stages, u32 r, int bufferReg)
     return true;
 }
 
+// (2026-12-01, TEV pair: Verdugo's ice, TextureBlend3) stage s writes register r1 (colour and alpha), s + 1 another
+// register r2 (colour and alpha), s + 2 PREV; after s + 1 only r1's colour and r2's alpha are read, and only by s + 2;
+// s + 1's alpha reads neither APREV nor r1's alpha. Then the buffer keeps PREV, PREVIOUS after s is r1, s + 1 works
+// out its alpha alone (its colour a pass): PREVIOUS = (r1's colour, r2's alpha). r2 (0: does not fit).
+u32 pairFits(const uint32_t* bp, u32 s, u32 stages, u32 r1, int bufferReg)
+{
+    static const bool on = !getenv("RE4_3DS_TEVPAIR") || atoi(getenv("RE4_3DS_TEVPAIR")) != 0;
+    if (!on || s == 0 || s + 2 >= stages) {
+        return 0;
+    }
+    auto cd = [&](u32 t) { return (bp[0xC0 + 2 * t] >> 22) & 3; };
+    auto ad = [&](u32 t) { return (bp[0xC1 + 2 * t] >> 22) & 3; };
+    const u32 r2 = cd(s + 1);
+    if (ad(s) != r1 || r2 == 0 || r2 == r1 || ad(s + 1) != r2 || cd(s + 2) != 0 || ad(s + 2) != 0) {
+        return 0;
+    }
+    const u32 ae1 = bp[0xC1 + 2 * (s + 1)];
+    for (int k = 0; k < 4; k++) {
+        const u32 ai = (ae1 >> (4 + 3 * k)) & 7;
+        if (ai == 0 || ai == r1) {
+            return 0;  // (s + 1's alpha reads APREV or r1's alpha)
+        }
+    }
+    for (u32 u = s + 2; u < stages; u++) {
+        const u32 ce = bp[0xC0 + 2 * u], ae = bp[0xC1 + 2 * u];
+        for (int k = 0; k < 4; k++) {
+            const u32 ci = (ce >> (4 * k)) & 15, ai = (ae >> (4 + 3 * k)) & 7;
+            if (u == s + 2) {
+                if (ci == 2 * r1 + 1 || ci == 2 * r2 || ai == r1) {
+                    return 0;  // (r1's alpha or r2's colour read)
+                }
+            } else if (ci == 2 * r1 || ci == 2 * r1 + 1 || ci == 2 * r2 || ci == 2 * r2 + 1 || ai == r1 || ai == r2) {
+                return 0;  // (read after s + 2: PREVIOUS has gone on)
+            }
+        }
+        if (u > s + 2 && (cd(u) == r1 || cd(u) == r2)) {
+            break;  // (written again)
+        }
+    }
+    if (bufferReg > 0) {
+        for (u32 u = s; u < stages; u++) {
+            if (readsReg(bp, u, bufferReg)) {
+                return 0;
+            }
+        }
+    }
+    return r2;
+}
+
 // (stage 6.8) The GX stages from 0 whose colour PREV is one value whatever the textures and the colour channel give,
 // among them a one-colour copy (Leon's projected shadow: PREV = TEXA + (1 - 0) saturates to 1, squared twice still 1),
 // writing PREV, the alpha after stage 0 passed on: as one PICA stage (that colour, stage 0's alpha). Their count
@@ -3451,6 +3508,7 @@ void buildTevMiss(const uint32_t* bp)
     gStageCount = 0;
     gTevFill = false;
     int bufferReg = -1, regInPrev = -1, alphaRegInPrev = -1;  // (alphaRegInPrev: 2026-11-19)
+    int pairDrop = -1;  // (2026-12-01, TEV pair) the GX stage whose colour is not worked out (a pass)
     bool prevOut = false;  // the last PICA stage's output is GX PREV
     const u32 fold = tevFold(bp, stages);  // (stage 6.8)
     gTevFolded += fold > 0;
@@ -3588,6 +3646,9 @@ void buildTevMiss(const uint32_t* bp)
             approx = false;
         }
         gTevApprox += approx;
+        if ((int) s == pairDrop) {
+            nr = 1;  // (2026-12-01, TEV pair: its colour a pass)
+        }
         // (stage 6.9) one channel PREV as it was ("+ 0"): the other into the PICA stage before where that one passes
         // its channel on (the PICA combines colour and alpha apart); inputs PREV, textures, the rasterised colour,
         // konstants (no register: the buffer), the GX stage before writing PREV
@@ -3658,7 +3719,7 @@ void buildTevMiss(const uint32_t* bp)
             Stage& st = gStages[gStageCount + k];
             memset(&st, 0, sizeof(st));
             bool fits = true;
-            if (k < nr && !(rgbSame && !(fold && s == 0))) {  // (stage 6.9: "+ 0" as a pass, no constant)
+            if (k < nr && !(rgbSame && !(fold && s == 0)) && (int) s != pairDrop) {  // (stage 6.9: "+ 0" as a pass, no constant)
                 fits &= place(rgb[k], false, st);
             } else {
                 passThrough(st.rgb, false);
@@ -3672,7 +3733,7 @@ void buildTevMiss(const uint32_t* bp)
                 gTevApprox++;
             }
             const u32 cs = (ce >> 20) & 3, as = (ae >> 20) & 3;
-            st.rgb.scale = k == nr - 1 && cs < 3 ? (int) cs : 0;
+            st.rgb.scale = k == nr - 1 && cs < 3 && (int) s != pairDrop ? (int) cs : 0;
             st.alpha.scale = k == na - 1 && as < 3 ? (int) as : 0;
             if (fold && s == 0) {
                 st.rgb.scale = 0;  // (stage 6.8: in the folded colour)
@@ -3684,7 +3745,18 @@ void buildTevMiss(const uint32_t* bp)
         const u32 dest = (ce >> 22) & 3;
         if (dest != 0) {
             const int before = gStageCount - n - 1;
-            if (regInPrev == (int) dest) {
+            u32 pairR2 = 0;
+            if ((int) s == pairDrop) {
+                alphaRegInPrev = (int) dest;  // (2026-12-01, TEV pair) r2's alpha in PREVIOUS's, r1's colour kept
+            } else if (prevOut && before >= 0 && before < 4 && !(skip >> (s + 1) & 1) && !(skip >> (s + 2) & 1) &&
+                       (pairR2 = pairFits(bp, s, stages, dest, bufferReg)) != 0) {
+                gStages[before].bufferOut = true;  // (2026-12-01, TEV pair) the buffer keeps PREV
+                regInPrev = (int) dest;
+                alphaRegInPrev = -1;
+                bufferReg = -1;
+                pairDrop = (int) s + 1;
+                gTevPairs++;
+            } else if (regInPrev == (int) dest) {
                 // the run goes on: r again in PREVIOUS, PREV still in the buffer
             } else if (prevOut && before >= 0 && before < 4 && swapFits(bp, s, stages, dest, bufferReg)) {
                 gStages[before].bufferOut = true;
@@ -4784,7 +4856,9 @@ GPU_BLENDFACTOR blendFactor(u32 f, bool source)
 // (C3D_DepthMap of citro3d: -z/w, and GX's near plane is at -1), GX's shrinks: the functions turn.
 void setBlendDepth(const uint32_t* bp)
 {
-    const u32 zmode = bp[0x40] & 0x1F, cmode0 = bp[0x41] & 0xFFF;
+    // (2026-12-01) bit 12: GX's destination alpha 0 with the alpha written (BP 0x42; others as before)
+    const bool dstAlpha0 = gDstAlphaOn && (bp[0x41] & 0x10) && (bp[0x42] & 0x1FF) == 0x100;
+    const u32 zmode = bp[0x40] & 0x1F, cmode0 = (bp[0x41] & 0xFFF) | (dstAlpha0 ? 0x1000 : 0);
     if (zmode == gZMode && cmode0 == gCMode0) {
         return;
     }
@@ -4799,13 +4873,14 @@ void setBlendDepth(const uint32_t* bp)
     C3D_DepthTest(true, zOn ? (gFogMode == 2 ? kDepthGx : kDepth)[(zmode >> 1) & 7] : GPU_ALWAYS, (GPU_WRITEMASK) mask);
     gBlending = (cmode0 & 1) && !(cmode0 & 2);
     if (cmode0 & 0x800) {  // subtract: destination - source
-        C3D_AlphaBlend(GPU_BLEND_REVERSE_SUBTRACT, GPU_BLEND_REVERSE_SUBTRACT, GPU_ONE, GPU_ONE, GPU_ONE, GPU_ONE);
+        C3D_AlphaBlend(GPU_BLEND_REVERSE_SUBTRACT, dstAlpha0 ? GPU_BLEND_ADD : GPU_BLEND_REVERSE_SUBTRACT, GPU_ONE,
+                       GPU_ONE, dstAlpha0 ? GPU_ZERO : GPU_ONE, dstAlpha0 ? GPU_ZERO : GPU_ONE);
         gBlending = true;
     } else if (gBlending) {
         const GPU_BLENDFACTOR src = blendFactor(cmode0 >> 8, true), dst = blendFactor(cmode0 >> 5, false);
-        C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, src, dst, src, dst);
+        C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, src, dst, dstAlpha0 ? GPU_ZERO : src, dstAlpha0 ? GPU_ZERO : dst);
     } else {
-        C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_ONE, GPU_ZERO, GPU_ONE, GPU_ZERO);
+        C3D_AlphaBlend(GPU_BLEND_ADD, GPU_BLEND_ADD, GPU_ONE, GPU_ZERO, dstAlpha0 ? GPU_ZERO : GPU_ONE, GPU_ZERO);
     }
     gZMode = zmode;
     gCMode0 = cmode0;
@@ -6215,6 +6290,9 @@ extern "C" int re4_3ds_gx_init(void)
     if (const char* clear = getenv("RE4_3DS_COPYCLEAR")) {
         gClearFrom = (u32) atoi(clear);
     }
+    if (const char* ca = getenv("RE4_3DS_CLEARALPHA")) {  // (2026-12-01)
+        gClearAlpha = (u32) atoi(ca);
+    }
     const char* scissor = getenv("RE4_3DS_SCISSOR");
     gScissorFrom = scissor ? (u32) atoi(scissor) : 1;
     const char* texLod = getenv("RE4_3DS_TEXLOD");
@@ -6543,8 +6621,10 @@ extern "C" void re4_3ds_gx_frame(int log)
     gArenaFailed = 0;
     gKeepDropped = 0;
     re4_log("3ds: TEV (stage 6.9): per picture %.1f GX stages packed into the PICA stage before, %.1f minor ones left "
-            "out, %.1f TEV setups with a map as its average; the combiners built %.1f times",
-            gTevPacked / f, gTevSkipped / f, gTevAveraged / f, gTevBuilt / f);
+            "out, %.1f TEV setups with a map as its average; the combiners built %.1f times, %.1f with two registers "
+            "in a row (RE4_3DS_TEVPAIR)",
+            gTevPacked / f, gTevSkipped / f, gTevAveraged / f, gTevBuilt / f, gTevPairs / f);
+    gTevPairs = 0;
     gTevBuilt = 0;
     gTevPacked = gTevSkipped = gTevAveraged = 0;
     re4_log("3ds: TEV cache (RE4_3DS_TEVCACHE %d): per picture %.1f of the builds found in it, %.1f built and kept",

@@ -32,6 +32,8 @@ extern volatile int re4_ui_setup_live;   // (2026-11-27) ui_bottom_3ds.cpp: the 
 extern volatile unsigned char re4_wep_slot[4];   // (2026-11-27) runtime/cheats.cpp: the D-pad weapons
 extern volatile unsigned char re4_wep_owned[24];
 extern volatile int re4_wep_owned_n, re4_wep_owned_ok;
+extern volatile int re4_wep_profile;        // (2026-12-02) runtime/cheats.cpp: the D-pad's set of this game
+extern volatile unsigned re4_wep_owned_gen;
 void re4_option_request(void);                    // runtime/cheats.cpp
 void re4_ui_wep_pick(unsigned short* fb, int slot, const unsigned char* ids, int n, int lit, int now);  // ui_bottom_3ds.cpp
 int re4_ui_wep_pick_hit(int n, int x, int y);
@@ -117,6 +119,13 @@ volatile bool gInGame;                   // the title left for the gameplay
 bool gSawTitle;
 volatile bool gChanged = true;           // a new picture due (a value, the finger, the screen switched, the language)
 volatile u64 gWriteAt;                   // the file due at this tick (0: none)
+// (2026-12-02) the D-pad's sets: 0 the campaign (settings.bin), 1 Assignment Ada, 2..6 the Mercenaries' Leon, Ada,
+// Krauser, HUNK, Wesker (dpad.bin); re4_wep_slot is the set of gProfCur
+const char kDpadPath[] = "sdmc:/3ds/pueblo/dpad.bin";
+unsigned char gProf[7][4];
+int gProfCur;
+unsigned gProfGen;
+bool gProfFresh = true;  // (no list taken since the set changed: nothing cleared off the arrows)
 bool gMoneyGiven;                        // (once a launch)
 int gLastLang = -2;
 int gLastOption;                         // (2026-11-27) re4_hud_option as frame() saw it
@@ -151,8 +160,46 @@ int gainIndex(int g)
     return 3;  // (2x)
 }
 
+void loadDpad()  // (2026-12-02) the other sets: "PDP1", 6 x 4 item ids, the sum
+{
+    u8 b[4 + 24 + 4];
+    FILE* fp = fopen(kDpadPath, "rb");
+    if (!fp) {
+        return;
+    }
+    const size_t n = fread(b, 1, sizeof(b), fp);
+    fclose(fp);
+    u32 sum;
+    memcpy(&sum, b + 28, 4);
+    if (n != sizeof(b) || memcmp(b, "PDP1", 4) || sum != fnv(b, 28)) {
+        re4_log("3ds: settings: %s not ours or damaged - the extra games' D-pad sets empty", kDpadPath);
+        return;
+    }
+    memcpy(gProf[1], b + 4, 24);
+}
+
+bool saveDpad()
+{
+    u8 b[4 + 24 + 4];
+    memcpy(b, "PDP1", 4);
+    memcpy(b + 4, gProf[1], 24);
+    const u32 sum = fnv(b, 28);
+    memcpy(b + 28, &sum, 4);
+    FILE* fp = fopen(kDpadPath, "r+b");  // (in place: the file keeps its cluster)
+    if (!fp) {
+        fp = fopen(kDpadPath, "wb");
+    }
+    if (!fp) {
+        return false;
+    }
+    const bool ok = fwrite(b, 1, sizeof(b), fp) == sizeof(b);
+    fclose(fp);
+    return ok;
+}
+
 void load()
 {
+    loadDpad();
     memcpy(gV, kDefaults, sizeof(gV));
     File f;
     memset(&f, 0, sizeof(f));
@@ -189,6 +236,7 @@ void load()
     if (v2) {
         for (int i = 0; i < 4; i++) {
             re4_wep_slot[i] = f.wep[i];
+            gProf[0][i] = f.wep[i];
         }
         gV[kTopHudRow] = f.tophud ? 1 : 0;
         gV[kUiLangRow] = f.uilang < kUiLangSteps ? f.uilang : 0;
@@ -216,7 +264,11 @@ bool save()
     f.uilang = (u8) gV[kUiLangRow];
     f.more = (u8) ((gV[kShopRow] ? 1 : 0) | (gV[kAshleyRow] ? 4 : 0) | 8 | 16 | (gV[kGyroRow] ? 0 : 32));  // (2: the case XL - a button now; 8: Ashley's row; 16 / 32 the gyro)
     for (int i = 0; i < 4; i++) {
-        f.wep[i] = re4_wep_slot[i];
+        gProf[gProfCur][i] = re4_wep_slot[i];  // (2026-12-02: the set in use into its place)
+        f.wep[i] = gProf[0][i];
+    }
+    if (!saveDpad()) {
+        re4_log("3ds: settings: %s NOT written", kDpadPath);
     }
     f.sum = fnv((const u8*) &f, offsetof(File, sum));
     FILE* fp = fopen(kPath, "r+b");  // (in place: the file keeps its cluster)
@@ -284,7 +336,26 @@ void frame(unsigned)
     if (!option) {
         re4_option_close = 0;  // (a close asked for lives while the option screen does)
     }
-    if (gInGame && re4_wep_owned_ok && re4_wep_owned_n > 0) {  // (an arrow's weapon not in Leon's case any more - a
+    if (gInGame && re4_wep_profile != gProfCur && re4_wep_profile >= 0 && re4_wep_profile < 7) {
+        // (2026-12-02) another game (the campaign, Assignment Ada, a Mercenaries' character): its own D-pad set
+        for (int i = 0; i < 4; i++) {
+            gProf[gProfCur][i] = re4_wep_slot[i];
+        }
+        const int to = re4_wep_profile;
+        for (int i = 0; i < 4; i++) {
+            re4_wep_slot[i] = gProf[to][i];
+        }
+        re4_log("3ds: the D-pad weapons: set %d -> %d (0x%x 0x%x 0x%x 0x%x)", gProfCur, to, gProf[to][0], gProf[to][1],
+                gProf[to][2], gProf[to][3]);
+        gProfCur = to;
+        gProfGen = re4_wep_owned_gen;
+        gProfFresh = true;
+        gChanged = true;
+    }
+    if (gProfFresh && re4_wep_owned_gen != gProfGen) {
+        gProfFresh = false;  // (a list taken after the change: the new game's case)
+    }
+    if (gInGame && !gProfFresh && re4_wep_owned_ok && re4_wep_owned_n > 0) {  // (an arrow's weapon not in Leon's case any more - a
         bool gone = false;                                      // load, a new game, sold: taken off the arrow)
         for (int s = 0; s < 4; s++) {
             bool have = !re4_wep_slot[s];

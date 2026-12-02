@@ -89,7 +89,7 @@ const char* const kDefaults[] = {
     "RE4_3DS_TEXMISS=0",
     "RE4_3DS_HUD=3",  // (the frame counter: the settings screen, 4)
     // the log only with RE4_3DS_LOG=1 in pueblo.cfg (a tester's); then as in the other builds
-    "RE4_3DS_LOG_FLUSH=0",
+    "RE4_3DS_LOG_FLUSH=5",  // (2026-12-02, stage208)
     "RE4_LOG_FILE_RESERVE=1048576",
     "RE4_LOG_FILE_KEEP=100",  // (stage195) the logs of a whole play-through: logs/pueblo-NNNN.log
     "RE4_3DS_LOG=0",
@@ -115,8 +115,10 @@ const char* const kDefaults[] = {
     // the debug build's own displays off, as the Android app has it (stage 5.4: the process time bars flickered at the
     // picture's left and right edges, src/game/debug.cpp processBarDisp; state_trace.cpp)
     "RE4_DEBUG_HUD=0",
-    // the log onto the SD card every 250 ms; N: every N seconds (stage 6.2e, logWriter below)
-    "RE4_3DS_LOG_FLUSH=0",
+    // the log onto the SD card every N seconds (stage 6.2e, logWriter below); 0: every 250 ms. (2026-12-02) 5: the
+    // game's reads (a stream's blocks, the pack's textures) waited behind the log's writes, 0.1-0.8 s each, 2 s
+    // stalls late in long runs (stage208)
+    "RE4_3DS_LOG_FLUSH=5",
     // the log file 1 MB longer with zeros when it opens, before the game (stage 6.2e, runtime/log.cpp gReserve)
     "RE4_LOG_FILE_RESERVE=1048576",
     "RE4_LOG_FILE_KEEP=100",  // (stage195) the logs of a whole play-through: logs/pueblo-NNNN.log

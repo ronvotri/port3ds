@@ -37,7 +37,7 @@ diff -ruN a/src/game/game.cpp b/src/game/game.cpp
 diff -ruN a/src/game/sscrn.cpp b/src/game/sscrn.cpp
 --- a/src/game/sscrn.cpp	2026-11-27 17:30:47.873564312 +0900
 +++ b/src/game/sscrn.cpp	2026-11-27 17:30:48.219066282 +0900
-@@ -916,3 +916,172 @@
+@@ -916,3 +916,173 @@
  // `.long 0, 0, 0` here would land before the folded roomInit instantiation); the .bss gap is a
  // zero-initialised static referenced only by a never-called inline (the dmg.cpp trick).
  static u8 sscrn_pad[0x1C];
@@ -107,7 +107,7 @@ diff -ruN a/src/game/sscrn.cpp b/src/game/sscrn.cpp
 +    } else if (no == 0xD && type == 2) {
 +        no = 0x1E;
 +    }
-+    if (no < 0 || no >= 46 || wep_data_leon[no].file == 0) {
++    if (pG->pl_type != 0 || no < 0 || no >= 46 || wep_data_leon[no].file == 0) {
 +        return 0;
 +    }
 +    if (wep_data_leon[no].dll != 0) {  /* as ReadWepData's SET_DRS_NAME: a weapon with its code reads the .drs */
@@ -155,6 +155,7 @@ diff -ruN a/src/game/sscrn.cpp b/src/game/sscrn.cpp
 +    if (pG->weapon_no != no || pG->weapon_type != type || pG->bullet_type != lv) {
 +        re4_dvd_fast_now = 1;
 +        SndBlkStop(2);
++        GXDrawDone();  /* (2026-12-01) this frame's picture drawn with the old weapon's lists: read before they go */
 +        pl->weaponRelease();
 +        pl->weaponLoad(no, type);
 +        pG->bullet_type = lv;
@@ -184,7 +185,7 @@ diff -ruN a/src/game/sscrn.cpp b/src/game/sscrn.cpp
 +    if (id == 0 || sWepBusy) {
 +        return;
 +    }
-+    if (pG->pl_type != 0 || (s16) pG->pl_life <= 0 || !StaFlagChk(pG, STA_SSCRN_ENABLE) ||
++    if (pG->pl_type == 1 || (s16) pG->pl_life <= 0 || !StaFlagChk(pG, STA_SSCRN_ENABLE) ||
 +        StaFlagChk(pG, STA_SSCRN_REQUEST) || StaFlagChk(pG, STA_SUB_SCRN) || StaFlagChk(pG, STA_PL_BOAT) ||
 +        pG->room_id == 0x22C || pG->room_id == 0x31D || SubScreenWk.open_flag || pPL->subScrCheck() != 1 ||
 +        (pSUB && pSUB->id == 3 && (s16) pG->ashley_life <= 0)) {

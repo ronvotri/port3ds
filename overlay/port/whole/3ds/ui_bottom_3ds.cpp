@@ -25,6 +25,13 @@ extern "C" {
 extern volatile int re4_hud_life, re4_hud_life_max, re4_hud_ashley, re4_hud_ashley_max, re4_hud_ammo, re4_hud_reserve,
     re4_hud_peseta, re4_hud_lang;
 extern volatile int re4_hud_pl_type;  // (stage196) 1: Ashley's turn - her name on the player's row, no weapons
+// (2026-12-02) the player's name: pl_type 0 Leon, 1 Ashley, 2 Ada, 3 HUNK, 4 Krauser, 5 Wesker (title.cpp)
+static int playerName()
+{
+    static const int kName[6] = {UI_LEON, UI_ASHLEY, UI_ADA, UI_HUNK, UI_KRAUSER, UI_WESKER};
+    const int t = re4_hud_pl_type;
+    return t >= 0 && t < 6 ? kName[t] : UI_LEON;
+}
 int re4_3ds_minimap_draw(unsigned short* fb, int x, int y, int w, int h);
 int re4_3ds_minimap_shot_due(void);  // (the stand: RE4_3DS_MAP_SHOT)
 }
@@ -448,7 +455,7 @@ static void invDraw(u16* fb)
     const int lg = lang();
     if (re4_hud_life >= 0) {  // the band: LEON, his bar; Ashley's under it when she is there
         const bool two = re4_hud_ashley >= 0;  // (the user: both named, both green)
-        pieceText(fb, kUiStr[lg][re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON], 12, two ? 11 : 17, 0, kBone, true);
+        pieceText(fb, kUiStr[lg][playerName()], 12, two ? 11 : 17, 0, kBone, true);
         invLife(fb, two ? 5 : 9, re4_hud_life, re4_hud_life_max, rgb(70, 170, 70));
         if (two) {
             pieceText(fb, kUiStr[lg][UI_ASHLEY], 12, 23, 0, kBone, true);
@@ -1064,7 +1071,7 @@ extern "C" int re4_ui_game(unsigned short* fb, int pressed)
     if (life >= 0) {
         // the lives: the label, the heartbeat (after the longer label), the number
         const int ashley = re4_hud_ashley;
-        const int me = re4_hud_pl_type == 1 ? UI_ASHLEY : UI_LEON;  // (stage196: the player's own name)
+        const int me = playerName();  // (stage196: the player's own name; 2026-12-02: the extra games' too)
         int labelEnd = UI_LABEL_X + kUiPiece[kUiStr[lg][me]].adv;
         if (ashley >= 0) {
             const int e = UI_LABEL_X + kUiPiece[kUiStr[lg][UI_ASHLEY]].adv;

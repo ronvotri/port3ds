@@ -987,7 +987,7 @@ index 0269d7dc0..9687f92a8 100644
 -    {"files": ["src/game/main_mem.cpp"], "text": "SysMem.Heap_end_addr = 0x817F4000;", "expr": "0x817F4000",
 +    {"files": ["src/game/main_mem.cpp"], "text": "SysMem.Heap_end_addr = RE4_GC(0x817F4000);", "expr": "0x817F4000",
 diff --git a/port/whole/runtime/ai.cpp b/port/whole/runtime/ai.cpp
-index 3c53a13f1..ec1bcc985 100644
+index 3c53a13f1..822cf3734 100644
 --- a/port/whole/runtime/ai.cpp
 +++ b/port/whole/runtime/ai.cpp
 @@ -14,6 +14,2 @@
@@ -1005,19 +1005,21 @@ index 3c53a13f1..ec1bcc985 100644
 +#else
 @@ -32,0 +32 @@
 +#endif
-@@ -50,2 +49,0 @@ const u32 kSkip = 8000;         // more than this (250 ms): skip to the target
+@@ -36,0 +37 @@
++#include <time.h>
+@@ -50,2 +50,0 @@ const u32 kSkip = 8000;         // more than this (250 ms): skip to the target
 -const float kMaxLearn = 492;    // the learned rate difference, 1/65536 steps (0.75 %)
 -const int kMaxAdjust = 655;     // the whole rate difference (1 %, 17 cents: only when far off)
-@@ -76,4 +73,0 @@ u32 gFrac;
+@@ -76,4 +74,0 @@ u32 gFrac;
 -// the fill smoothed over about 16 reads (the blocks come in bursts, a field's at once) and the
 -// learned rate difference (1/65536 steps): the reader's state, under gReadLock
 -float gFillAvg = kTarget;
 -float gLearn;
-@@ -113,0 +108,3 @@ void wavHeader(FILE* f, u32 frames)
+@@ -113,0 +109,3 @@ void wavHeader(FILE* f, u32 frames)
 +// `frames` frames (right before left) into the ring and the WAV file; `four`: the same as four channels, or null.
 +void playFrames(const int16_t* block, u32 frames, const int16_t* four);
 +
-@@ -120,0 +118,7 @@ void play(u32 addr, u32 length)
+@@ -120,0 +119,7 @@ void play(u32 addr, u32 length)
 +    static int16_t four[kBlockFrames * 4];
 +    const bool surround = frames == kBlockFrames && re4_dsp_surround(addr, four);
 +    playFrames(block, frames, surround ? four : nullptr);
@@ -1025,39 +1027,67 @@ index 3c53a13f1..ec1bcc985 100644
 +
 +void playFrames(const int16_t* block, u32 frames, const int16_t* four)
 +{
-@@ -150,2 +154 @@ void play(u32 addr, u32 length)
+@@ -150,2 +155 @@ void play(u32 addr, u32 length)
 -    static int16_t four[kBlockFrames * 4];
 -    const bool surround = frames == kBlockFrames && re4_dsp_surround(addr, four);
 +    const bool surround = four != nullptr;
-@@ -173,0 +177,2 @@ void tick()
+@@ -171,0 +176,9 @@ void play(u32 addr, u32 length)
++static long long tickUs(void)  // (2026-12-01: a long audio frame, by its parts)
++{
++    struct timespec t;
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    return (long long) t.tv_sec * 1000000 + t.tv_nsec / 1000;
++}
++unsigned gLongTicks;
++
++void tickParts(long long* at);
+@@ -173,0 +187,18 @@ void tick()
++    long long at[4];
++    at[0] = tickUs();
++    tickParts(at);
++    const long long end = tickUs();
++    if (end - at[0] > 100000 && gLongTicks < 40) {
++        gLongTicks++;
++        re4_log("audio: a block's frame took %lld ms: the DSP's sync %lld, the driver's frame %lld, the reads "
++                "after it %lld (block %u)", (end - at[0]) / 1000, (at[1] - at[0]) / 1000, (at[2] - at[1]) / 1000,
++                (end - at[2]) / 1000, gBlocks);
++    }
++}
++
++void tickParts(long long* at)
++{
++    at[1] = at[2] = at[0];
 +    // the DSP's list of the last block has run (a worker thread: runtime/dsp.cpp) and its resume callback came
 +    re4_dsp_sync();
-@@ -179 +184,3 @@ void tick()
++    at[1] = at[2] = tickUs();
+@@ -179 +210,3 @@ void tick()
 -    play(gPlayAddr, gPlayLength);
 +    if (!re4_dsp_behind()) {  // (behind: the DSP's worker hands its blocks over itself, re4_ai_play_block)
 +        play(gPlayAddr, gPlayLength);
 +    }
-@@ -186,3 +193,3 @@ void tick()
+@@ -186,3 +219,3 @@ void tick()
 -        re4_log("audio: %u blocks, %u ms waiting, %u lost, %u ran dry, %u skips, reader rate %+.2f %%; DSP %u "
 -                "lists, %.1f voices (at most %u), AX estimate at most %u of %u cycles, %u blocks over; compressor "
 -                "%u blocks, %u samples clipped",
 +        re4_log("audio: %u blocks, %u ms waiting, %u lost, %u ran dry, %u skips; DSP %u lists, %.1f voices "
 +                "(at most %u), AX estimate at most %u of %u cycles, %u blocks over; compressor %u blocks, "
 +                "%u samples clipped",
-@@ -190 +197 @@ void tick()
+@@ -190 +223 @@ void tick()
 -                gSkips.load(), gLearn * (100.0f / 65536.0f), lists, (voiceMs - lastVoiceMs) / 10000.0, peak, gPeakCycles,
 +                gSkips.load(), lists, (voiceMs - lastVoiceMs) / 10000.0, peak, gPeakCycles,
-@@ -215,0 +223,5 @@ extern "C" {
+@@ -207,0 +241 @@ void tick()
++    at[2] = tickUs();
+@@ -215,0 +250,5 @@ extern "C" {
 +// The AI's clock's speed (stage 6.1b, runtime/cutscene_sound.cpp): 65536 = real time; slower in cutscenes where
 +// the output stretches the sound in time to it (3ds/audio_3ds.cpp sets re4_audio_stretch_on).
 +volatile unsigned re4_audio_speed_q16 = 65536;
 +volatile int re4_audio_stretch_on;
 +
-@@ -223 +235,2 @@ void re4_ai_field(void)
+@@ -223 +262,2 @@ void re4_ai_field(void)
 -    gFieldAccumulator += 200 * 1001;
 +    RE4_PROF_ZONE(RE4_PROF_AUDIO);
 +    gFieldAccumulator += (u32) ((200ull * 1001 * re4_audio_speed_q16 + 32768) >> 16);  // (6.1b: x the speed)
-@@ -236,0 +250,7 @@ void re4_ai_set_block_hook(void (*hook)(void))
+@@ -236,0 +277,7 @@ void re4_ai_set_block_hook(void (*hook)(void))
 +// A block the DSP's lists behind the game mixed (RE4_DSP_BEHIND, runtime/dsp.cpp; its worker's thread): into the
 +// ring in the order of the lists.
 +void re4_ai_play_block(const short* block, const short* four)
@@ -1065,9 +1095,9 @@ index 3c53a13f1..ec1bcc985 100644
 +    playFrames(block, kBlockFrames, four);
 +}
 +
-@@ -271 +290,0 @@ static int readRing(short* out, int frames, int channels)
+@@ -271 +317,0 @@ static int readRing(short* out, int frames, int channels)
 -        gFillAvg = kTarget;
-@@ -273,6 +292,3 @@ static int readRing(short* out, int frames, int channels)
+@@ -273,6 +319,3 @@ static int readRing(short* out, int frames, int channels)
 -    // a little faster when the ring fills up, slower when it runs low, plus the learned difference
 -    // between the game's clock and the device's: the ring stays near its target (01.11.2026)
 -    gFillAvg += ((float) fill - gFillAvg) / 16.0f;
@@ -1077,7 +1107,7 @@ index 3c53a13f1..ec1bcc985 100644
 +    // a little faster when the ring fills up, slower when it runs low
 +    int adjust = ((int) fill - (int) kTarget) / 8;  // 1/65536 steps
 +    adjust = adjust > 328 ? 328 : adjust < -328 ? -328 : adjust;
-@@ -312,8 +327,0 @@ static int readRing(short* out, int frames, int channels)
+@@ -312,8 +354,0 @@ static int readRing(short* out, int frames, int channels)
 -    // learned only while the sound flows (not before the game plays, not while it stands) and not
 -    // from a ring filled far past its target: a room loading on the Retroid (31.10.2026) left it
 -    // full for seconds, the learned rate rose to +0.75 % and then emptied the ring three times
@@ -1116,7 +1146,7 @@ index 1a25459ba..32fb46984 100644
 @@ -70,0 +90 @@ bool dma(u32 type, u32 mainAddr, u32 aramAddr, u32 length)
 +        re4_dsp_drain();  // the DSP's lists behind (RE4_DSP_BEHIND) read the samples there as they were
 diff --git a/port/whole/runtime/cheats.cpp b/port/whole/runtime/cheats.cpp
-index f94b69154..5cc1cd5c9 100644
+index f94b69154..2373f56c1 100644
 --- a/port/whole/runtime/cheats.cpp
 +++ b/port/whole/runtime/cheats.cpp
 @@ -14,0 +15,3 @@
@@ -1559,7 +1589,7 @@ index f94b69154..5cc1cd5c9 100644
 @@ -425 +378 @@ bool lacksRocket(int type)
 -    return type == 2 || type == 4 || type == 5;
 +    return re4CheatPerform(what);
-@@ -428,3 +381,24 @@ bool lacksRocket(int type)
+@@ -428,3 +381,26 @@ bool lacksRocket(int type)
 -// Leon's archive for that costume to kLeonArcAddr, as ReadPlayerData reads his (on the game thread,
 -// in a room's start: the read waits frame by frame)
 -void loadLeon(int costume)
@@ -1576,6 +1606,8 @@ index f94b69154..5cc1cd5c9 100644
 +volatile unsigned char re4_wep_slot[4];  // the D-pad's weapons (up, down, left, right): item ids, 0 none (3ds settings)
 +volatile unsigned char re4_wep_owned[24];  // Leon's weapons in the case (hudSample, every 8th frame), in its slots' order
 +volatile int re4_wep_owned_n;
++volatile int re4_wep_profile;    // (2026-12-02) the D-pad's set: 0 the campaign, 1 Assignment Ada, 2..6 the Mercenaries'
++volatile unsigned re4_wep_owned_gen;  // (2026-12-02) +1 at each list (the profile's with it)
 +volatile int re4_wep_equipped;  // the equipped one's item id (0: none)
 +volatile int re4_wep_owned_ok;  // the list is Leon's own case (not Ashley's turn, not the shooting gallery's)
 +volatile int re4_hud_pl_type;   // (stage196) the player: 0 Leon, 1 Ashley ... (3ds/ui_bottom_3ds.cpp)
@@ -1587,7 +1619,7 @@ index f94b69154..5cc1cd5c9 100644
 +// (2026-11-27, patch 0384) the 3DS settings' gear: the game's option screen asked for, as by START - taken by the
 +// game's START test (game.cpp gameMainLoop) in this frame or the next; later (the case open, an event): dropped
 +void re4_option_request(void)
-@@ -432,23 +406 @@ void loadLeon(int costume)
+@@ -432,23 +408 @@ void loadLeon(int costume)
 -    static const char* const names[4] = {"em/pl00.drs", "em/pl08.drs", "em/pl09.drs", "em/pl10.drs"};
 -    if (gLeonCostume == costume) {
 -        return;
@@ -1612,12 +1644,12 @@ index f94b69154..5cc1cd5c9 100644
 -    re4_log("cheat: Leon's archive %s (%u bytes) read to 0x%08x for the events and the Ganados' rocket", names[costume],
 -            (unsigned) size, (unsigned) kLeonArcAddr);
 +    gOptionAskedAt = gHudFrameNo + 1;
-@@ -457,3 +409 @@ void loadLeon(int costume)
+@@ -457,3 +411 @@ void loadLeon(int costume)
 -// The type re4_story_char_room gives the story's player in the next room (the current one when
 -// nothing changes)
 -int nextType()
 +int re4_option_request_take(void)
-@@ -461,9 +411,3 @@ int nextType()
+@@ -461,9 +413,3 @@ int nextType()
 -    int want = wantedChar();
 -    int type = pG->pl_type;
 -    if (type == 0 && want) {
@@ -1630,7 +1662,7 @@ index f94b69154..5cc1cd5c9 100644
 +    const unsigned at = gOptionAskedAt;
 +    gOptionAskedAt = 0;
 +    return at && gHudFrameNo + 1 - at <= 1;
-@@ -472,6 +416,18 @@ int nextType()
+@@ -472,6 +418,18 @@ int nextType()
 -// Another character or costume chosen while the story runs: at once (wish of the project owner, 03.11.2026),
 -// as soon as the player is free (the room's game loop, no event, sub screen or movie). The room
 -// starts again where the player stands, as through a door into itself (SceAtExecRoomJump): its start
@@ -1655,7 +1687,7 @@ index f94b69154..5cc1cd5c9 100644
 +volatile unsigned re4_mm_tre_left, re4_mm_coin_left;
 +
 +static void mmSample(unsigned)
-@@ -479,2 +435,10 @@ void switchNow()
+@@ -479,2 +437,10 @@ void switchNow()
 -    static int tried = -1;
 -    if (!pG || !pPL || !storyGame()) {
 +    static unsigned n;
@@ -1668,19 +1700,19 @@ index f94b69154..5cc1cd5c9 100644
 +            __sync_synchronize();
 +            re4_mm_seq++;
 +        }
-@@ -483,3 +447 @@ void switchNow()
+@@ -483,3 +449 @@ void switchNow()
 -    int want = wantedBits() & (kChar | kCostume);
 -    if (nextType() == pG->pl_type && !costumeChange()) {
 -        tried = -1;
 +    if (StaFlagChk(pG, STA_SUB_SCRN)) {  // (the room's memory swapped out)
-@@ -488,2 +450,4 @@ void switchNow()
+@@ -488,2 +452,4 @@ void switchNow()
 -    if (tried == want || pG->Rno0 != 3 || StaFlagChk(pG, STA_EVENT) || StaFlagChk(pG, STA_SUB_SCRN) ||
 -        StaFlagChk(pG, STA_MOVIE_ON)) {
 +    const bool full = n++ % 10 == 0;
 +    const float pos[3] = {pPL->mat[0][3], pPL->mat[1][3], pPL->mat[2][3]};
 +    const float moved = fabsf(pos[0] - last[0]) + fabsf(pos[1] - last[1]) + fabsf(pos[2] - last[2]);
 +    if (!full && moved < 100.0f) {  // (10 cm: the map's redraw costs the panel's thread milliseconds)
-@@ -492,14 +456,2 @@ void switchNow()
+@@ -492,14 +458,2 @@ void switchNow()
 -    tried = want;
 -    Vec pos = pPL->pos;
 -    Vec ang = pPL->ang;
@@ -1697,7 +1729,7 @@ index f94b69154..5cc1cd5c9 100644
 -{
 +    re4_mm_seq++;
 +    __sync_synchronize();
-@@ -507,2 +459,15 @@ void loadAdaGrips()
+@@ -507,2 +461,15 @@ void loadAdaGrips()
 -        if (gAdaGrips & (1 << k)) {
 -            continue;
 +        last[k] = pos[k];
@@ -1715,7 +1747,7 @@ index f94b69154..5cc1cd5c9 100644
 +            re4_mm_rooms[i] = rooms[i].room;
 +            re4_mm_subs[i] = rooms[i].sub;
 +            re4_mm_color[i] = (unsigned char) mm::color(rooms[i].room, room);
-@@ -510,10 +475,8 @@ void loadAdaGrips()
+@@ -510,10 +477,8 @@ void loadAdaGrips()
 -        DVD_READINFO info;
 -        int ret;
 -        int req = DvdReadN(kAdaGripFile[k], (void*) (unsigned long) kAdaGripAddr[k], 0, 0, 0, 0x8001, __FILE__,
@@ -1734,7 +1766,7 @@ index f94b69154..5cc1cd5c9 100644
 +        const int marks = re4_disc_retail() ? 8 : 7;  // (8.3f, patch 0129: the retail discs' eighth mark)
 +        for (int k = 0; k < 8; k++) {
 +            re4_mm_merch[k] = merchants && k < marks ? mm::merchantPart(area, k, 8) : -1;
-@@ -521,5 +484,14 @@ void loadAdaGrips()
+@@ -521,5 +486,14 @@ void loadAdaGrips()
 -        u32 size = info.read_size[0][0] + info.read_size[0][1];
 -        if (size > kAdaGripMax || (u32) (unsigned long) info.start_addr[0][0] != kAdaGripAddr[k]) {
 -            re4_log("cheat: %s is %u bytes at %p, not in its place", kAdaGripFile[k], (unsigned) size,
@@ -1754,7 +1786,7 @@ index f94b69154..5cc1cd5c9 100644
 +        const int stage = sscrnStageNo();
 +        for (int k = 0; re4_mm_coin_shown && stage == 1 && k < 15; k++) {
 +            left |= checkSubMissionTarget(stage, k) ? 1u << k : 0u;
-@@ -527,3 +499,12 @@ void loadAdaGrips()
+@@ -527,3 +501,12 @@ void loadAdaGrips()
 -        gAdaGrips |= 1 << k;
 -        re4_log("cheat: Ada's grip hand from %s (%u bytes) read to 0x%08x", kAdaGripFile[k], (unsigned) size,
 -                (unsigned) kAdaGripAddr[k]);
@@ -1770,10 +1802,10 @@ index f94b69154..5cc1cd5c9 100644
 +        re4_mm_doors = nDoors;
 +        re4_mm_file = mm::areaFile(area);
 +        re4_mm_area = count ? area : -1;
-@@ -530,0 +512,2 @@ void loadAdaGrips()
+@@ -530,0 +514,2 @@ void loadAdaGrips()
 +    __sync_synchronize();
 +    re4_mm_seq++;
-@@ -533,11 +516,3 @@ void loadAdaGrips()
+@@ -533,11 +518,3 @@ void loadAdaGrips()
 -u32 be32At(const u8* p)
 -{
 -    return (u32) p[0] << 24 | (u32) p[1] << 16 | (u32) p[2] << 8 | p[3];
@@ -1788,9 +1820,9 @@ index f94b69154..5cc1cd5c9 100644
 +extern "C++" {
 +int re4WepPickable(cItem* p);                    // game/sscrn.cpp (patch 0385)
 +const char* re4WepFileName(int no, int type);
-@@ -544,0 +520 @@ void putBe32At(u8* p, u32 v)
+@@ -544,0 +522 @@ void putBe32At(u8* p, u32 v)
 +extern "C" void re4_dvd_weapon_want(const char* const* names, int n);  // runtime/dvd.cpp
-@@ -546,7 +522,3 @@ void putBe32At(u8* p, u32 v)
+@@ -546,7 +524,3 @@ void putBe32At(u8* p, u32 v)
 -// The stand-in's entries of the Ganado archives (see kSetAddr), once per character: the file's first part (the
 -// archive: its file header names where), its table, then the data of each listed entry (up to the next entry's
 -// offset or the REL), each piece once (entries that share an offset share it). They go to kSetAddr as an archive
@@ -1801,11 +1833,11 @@ index f94b69154..5cc1cd5c9 100644
 +// (2026-11-27) the D-pad weapons: Leon's weapons for the bottom screen, the files of the arrows' and the equipped
 +// one for the read-ahead (the game's thread; outside the sub screens)
 +static void wepSample()
-@@ -554 +526,2 @@ void loadStandInSet(int type)
+@@ -554 +528,2 @@ void loadStandInSet(int type)
 -    if (type < 2 || type > 5 || gSetType == type || gSetType == -type) {
 +    static unsigned n;
 +    if (n++ % 8 != 0) {
-@@ -557,17 +530,8 @@ void loadStandInSet(int type)
+@@ -557,17 +532,8 @@ void loadStandInSet(int type)
 -    memset(gSetEntry, 0, sizeof(gSetEntry));
 -    gSetType = -type;
 -    const StandInSet& set = kStandInSet[type - 2];
@@ -1825,20 +1857,20 @@ index f94b69154..5cc1cd5c9 100644
 -                break;
 +    cItemMgr* im = &ItemMgr;
 +    int k = 0;
-+    if (pG->pl_type == 0) {
++    if (pG->pl_type != 1) {  // (2026-12-02: every player with weapons - Ada, the Mercenaries)
 +        for (int i = 0; i < im->m_array_num && k < 24; i++) {
 +            cItem* p = im->at(i);
 +            bool dup = false;  // (one tile a weapon: grenades of one kind in two cells of the case are one)
 +            for (int j = 0; j < k && !dup && p; j++) {
 +                dup = re4_wep_owned[j] == p->id;
-@@ -575,4 +539,2 @@ void loadStandInSet(int type)
+@@ -575,4 +541,2 @@ void loadStandInSet(int type)
 -            if (kind == TRANS_MRAM) {
 -                partSize = be32At(scratch + at + 4);
 -                partOfs = be32At(scratch + at + 0xC);
 -                break;
 +            if (!dup && re4WepPickable(p) && p->id < 0x100) {
 +                re4_wep_owned[k++] = (unsigned char) p->id;
-@@ -582,22 +544,8 @@ void loadStandInSet(int type)
+@@ -582,16 +546,9 @@ void loadStandInSet(int type)
 -    if (partSize >= 0x10 && DVDReadPrio(&fi, scratch, 0x20, (s32) partOfs, 2) == 0x20) {
 -        count = be32At(scratch);
 -        rel = be32At(scratch + 4);
@@ -1855,21 +1887,33 @@ index f94b69154..5cc1cd5c9 100644
 -        u32 o = be32At(scratch + no * 4);
 -        if (o >= rel) {
 -            continue;  // none in this file
--        }
++    re4_wep_owned_n = k;
++    {  // (2026-12-02) the D-pad's set of this game (the Mercenaries: by the title's character order)
++        static const signed char kMerc[6] = {0, -1, 1, 3, 2, 4};  // (pl_type -> Leon, Ada, Krauser, HUNK, Wesker)
++        int prof = 0;
++        if (SysFlagChk(pG, SYS_OMAKE_ADA_GAME)) {
++            prof = 1;
++        } else if (SysFlagChk(pG, SYS_OMAKE_ETC_GAME)) {
++            const int t = pG->pl_type;
++            prof = t >= 0 && t < 6 && kMerc[t] >= 0 ? 2 + kMerc[t] : 2;
+@@ -599,5 +556,11 @@ void loadStandInSet(int type)
 -        bool have = false;
 -        for (unsigned j = 0; j < n; j++) {
 -            have = have || pOfs[j] == o;
 -        }
 -        if (have) {
-+    re4_wep_owned_n = k;
-+    re4_wep_owned_ok = pG->pl_type == 0 && pG->room_id != 0x22C && pG->room_id != 0x31D ? 1 : 0;
-+    re4_wep_equipped = pG->pl_type == 0 && im->weapon() ? im->weapon()->id : 0;
++        re4_wep_profile = prof;
++        __sync_synchronize();
++        re4_wep_owned_gen = re4_wep_owned_gen + 1;
++    }
++    re4_wep_owned_ok = pG->pl_type != 1 && pG->room_id != 0x22C && pG->room_id != 0x31D ? 1 : 0;
++    re4_wep_equipped = pG->pl_type != 1 && im->weapon() ? im->weapon()->id : 0;
 +    const char* names[5];  // (the wish every 8th frame: an arrow's weapon just chosen is read at once)
 +    int w = 0;
-+    for (int s = 0; s < 5 && pG->pl_type == 0; s++) {
++    for (int s = 0; s < 5 && pG->pl_type != 1; s++) {  // (re4WepFileName: Leon's files only, else none)
 +        cItem* p = s < 4 ? (re4_wep_slot[s] ? im->search(re4_wep_slot[s]) : 0) : im->weapon();
 +        if (!p || !re4WepPickable(p)) {
-@@ -606,45 +554,5 @@ void loadStandInSet(int type)
+@@ -606,58 +569,5 @@ void loadStandInSet(int type)
 -        u32 end = rel;
 -        unsigned owner = no;
 -        for (u32 i = 4; i < count + 4; i++) {
@@ -1915,12 +1959,7 @@ index f94b69154..5cc1cd5c9 100644
 -        for (unsigned j = 0; ok && j < n; j++) {
 -            u32 len = (pEnd[j] - pOfs[j] + 0x1F) & ~0x1Fu;
 -            ok = DVDReadPrio(&fi, base + pAt[j], (s32) len, (s32) (partOfs + pOfs[j]), 2) == (s32) len;
-+        const u16 id = im->weaponId(p);
-+        const char* f = re4WepFileName(WeaponId2WeaponNo(id), WeaponId2WeaponType(id));
-+        bool dup = !f;
-+        for (int j = 0; j < w && !dup; j++) {
-+            dup = strcmp(names[j], f) == 0;
-@@ -652,134 +560,2 @@ void loadStandInSet(int type)
+-        }
 -        // the table last: the reads above used the scratch place's table, which lies after the set
 -        memset(base, 0, head);
 -        memcpy(base, tbl, 0x10 + n * 8);
@@ -1933,7 +1972,12 @@ index f94b69154..5cc1cd5c9 100644
 -                    gSetEntry[set.idx[k] - kSetLo] = kSetAddr + pAt[j];
 -                }
 -            }
--        }
++        const u16 id = im->weaponId(p);
++        const char* f = re4WepFileName(WeaponId2WeaponNo(id), WeaponId2WeaponType(id));
++        bool dup = !f;
++        for (int j = 0; j < w && !dup; j++) {
++            dup = strcmp(names[j], f) == 0;
+@@ -665,121 +575,2 @@ void loadStandInSet(int type)
 -        DvdHeader h;
 -        memset(&h, 0, sizeof(h));
 -        h.type = TRANS_MRAM;
@@ -2057,13 +2101,24 @@ index f94b69154..5cc1cd5c9 100644
 -            return true;
 +        if (!dup) {
 +            names[w++] = f;
-@@ -788,19 +564 @@ template <size_t N> bool inList(const u8 (&list)[N], unsigned id)
+@@ -788 +579 @@ template <size_t N> bool inList(const u8 (&list)[N], unsigned id)
 -    return false;
--}
--
++    re4_dvd_weapon_want(names, w);
+@@ -791,2 +582,11 @@ template <size_t N> bool inList(const u8 (&list)[N], unsigned id)
 -// The pool's group of item `id`, -1 when it is not in the pool.
 -int itemGroup(unsigned id)
--{
++// (2026-11-27) the bottom screen's inventory (3ds/inventory_share.h): Leon's case every 4th frame - each item's
++// rectangle as the case lays it (pzlPiece: the centre turned with the orientation, the top-left cell = the position
++// minus it, the signed size of the orientation), its flags and its number; and a touch's request (re4_inv_tap)
++volatile int re4_inv_tap;
++volatile unsigned re4_inv_gen;
++static Re4Inv gInv[2];
++static std::atomic<int> gInvPub(-1);
++static bool gInvForce;  // (2026-11-27) the next invSample at once (an edit done)
++
++// (stage197) the item set the touch and the edits work on: Ashley's in her turn (as pzlPlayer::init lays it), else Leon's
++static int invSet()
+@@ -794,13 +594 @@ int itemGroup(unsigned id)
 -    if (inList(kAmmoIds, id)) {
 -        return kGroupAmmo;
 -    }
@@ -2077,30 +2132,20 @@ index f94b69154..5cc1cd5c9 100644
 -        return kGroupGrenade;
 -    }
 -    return id < 0x100 && treasureId(id) ? kGroupTreasure : -1;
-+    re4_dvd_weapon_want(names, w);
-@@ -809 +567,11 @@ int itemGroup(unsigned id)
++    return pG && pG->pl_type == 1 ? 1 : 0;
+@@ -809 +597 @@ int itemGroup(unsigned id)
 -bool roomModel(unsigned id)
-+// (2026-11-27) the bottom screen's inventory (3ds/inventory_share.h): Leon's case every 4th frame - each item's
-+// rectangle as the case lays it (pzlPiece: the centre turned with the orientation, the top-left cell = the position
-+// minus it, the signed size of the orientation), its flags and its number; and a touch's request (re4_inv_tap)
-+volatile int re4_inv_tap;
-+volatile unsigned re4_inv_gen;
-+static Re4Inv gInv[2];
-+static std::atomic<int> gInvPub(-1);
-+static bool gInvForce;  // (2026-11-27) the next invSample at once (an edit done)
-+
-+// (stage197) the item set the touch and the edits work on: Ashley's in her turn (as pzlPlayer::init lays it), else Leon's
-+static int invSet()
-@@ -811,3 +579 @@ bool roomModel(unsigned id)
++static bool invOwn()  // (2026-12-02) any player: the extra games' (Ada, the Mercenaries) read Leon's set (roomInit)
+@@ -811,3 +599 @@ bool roomModel(unsigned id)
 -    void* bin;
 -    void* tpl;
 -    return ItemGetBinTplAddr((u8) id, &bin, &tpl) != 0;
-+    return pG && pG->pl_type == 1 ? 1 : 0;
-@@ -816,2 +582 @@ bool roomModel(unsigned id)
++    return pG != 0;
+@@ -816,2 +602 @@ bool roomModel(unsigned id)
 -// The items of group `g` whose model the room has, in a fixed order; their number.
 -int groupCandidates(int g, u8* out)
-+static bool invOwn()  // Leon or Ashley (other players - the extra games - untouched)
-@@ -819,26 +584 @@ int groupCandidates(int g, u8* out)
++static void invSample()
+@@ -819,43 +604,3 @@ int groupCandidates(int g, u8* out)
 -    int n = 0;
 -    auto take = [&](unsigned id) {
 -        if (roomModel(id)) {
@@ -2127,13 +2172,12 @@ index f94b69154..5cc1cd5c9 100644
 -        break;
 -    }
 -    return n;
-+    return pG && (pG->pl_type == 0 || pG->pl_type == 1);
-@@ -847,3 +587 @@ int groupCandidates(int g, u8* out)
+-}
+-
 -// A count that suits item `id` (0: its default count, as most records of the discs have it): the ammunition as
 -// the rooms hold it, pesetas 300 to 1000 whatever bag it is (0x78 counts tens, 0x79 hundreds, 0x71 thousands).
 -u16 itemCount(unsigned id, u32 h)
-+static void invSample()
-@@ -851,11 +589,3 @@ u16 itemCount(unsigned id, u32 h)
+-{
 -    static const u16 kHandgun[] = {10, 15, 20}, kShotgun[] = {5, 10}, kTmp[] = {25, 50}, kMagnum[] = {3, 5},
 -                     kSmallBag[] = {0, 50, 100}, kBag[] = {5, 10};
 -    switch (id) {
@@ -2148,7 +2192,7 @@ index f94b69154..5cc1cd5c9 100644
 +    static unsigned n;
 +    if (n++ % 4 != 0 && !gInvForce) {  // (2026-11-27: at once after an edit)
 +        return;
-@@ -863,26 +593,14 @@ u16 itemCount(unsigned id, u32 h)
+@@ -863,26 +608,14 @@ u16 itemCount(unsigned id, u32 h)
 -    return 0;
 -}
 -
@@ -2184,12 +2228,12 @@ index f94b69154..5cc1cd5c9 100644
 +    cItemMgr* im = &ItemMgr;
 +    // (stage196) Leon's or Ashley's items: the set ItemMgr reads now (roomInit: m_char 1 in Ashley's turn); her menu is
 +    // the same case (ss_main.cpp pzzlInit), of the same board_size
-+    const bool own = pG->pl_type == 0 || pG->pl_type == 1;
++    const bool own = true;  // (2026-12-02: the extra games' players too - Leon's set, cItemMgr::roomInit)
 +    const int set = pG->pl_type == 1 ? 1 : 0;  // (as cItemMgr::roomInit picks m_char, private there)
 +    for (int i = 0; own && i < im->m_array_num && i < 256 && v.n < 64; i++) {
 +        cItem* p = im->at(i);
 +        if (!p || !p->isAlive(set)) {  // (2026-11-27: the spare board's too - the tray)
-@@ -891,4 +609,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -891,4 +624,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        r->pad2[0] = kMark;
 -        SCE_AT_DATA_ITEM& it = r->item;
 -        if (!on || r->id != SCEAT_ID_ITEM || r->waiting_type != 0 || it.ctrl_flag != 0) {
@@ -2197,12 +2241,12 @@ index f94b69154..5cc1cd5c9 100644
 +        const ITEM_PIECE_INFO* q = piece_info;
 +        while (q->id != 0xFFFF && q->id != p->id) {
 +            q++;
-@@ -896,3 +613 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -896,3 +628 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        const unsigned old = it.item_id;
 -        const int own = itemGroup(old);
 -        if (own < 0) {
 +        if (q->id == 0xFFFF) {
-@@ -901,7 +616,4 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -901,7 +631,4 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        pool++;
 -        u32 h = mix(seed * 0x9E3779B1u ^ mix((u32) pG->room_id << 16 | (u32) i << 8 | old));
 -        // the group by its share, then the first group from there with a model in the room
@@ -2214,7 +2258,7 @@ index f94b69154..5cc1cd5c9 100644
 +        float cx = q->data.center_x, cy = q->data.center_y;
 +        if (o > 3) {
 +            cx = -cx;
-@@ -909,7 +621,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -909,7 +636,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        u8 cand[256];
 -        int n = 0;
 -        for (int k = 0; k < kGroups && n == 0; k++) {
@@ -2225,7 +2269,7 @@ index f94b69154..5cc1cd5c9 100644
 +        for (int k = 0; k < (o & 3); k++) {
 +            const float t = cx;
 +            cx = -cy, cy = t;
-@@ -917,2 +625,8 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -917,2 +640,8 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        if (n == 0) {
 -            continue;
 +        const int vx = (int) floorf(p->x * 0.5f - cx + 0.5f), vy = (int) floorf(p->y * 0.5f - cy + 0.5f);
@@ -2236,7 +2280,7 @@ index f94b69154..5cc1cd5c9 100644
 +        const int x0 = sx > 0 ? vx : vx + sx + 1, y0 = sy > 0 ? vy : vy + sy + 1;
 +        if (p->board && (x0 < 0 || y0 < 0 || x0 + abs(sx) > v.cols || y0 + abs(sy) > v.rows)) {
 +            continue;  // (not inside the case: never seen so far)
-@@ -920,4 +634,11 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -920,4 +649,11 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        h = mix(h);
 -        const unsigned id = cand[h % (u32) n];
 -        if (id == old) {
@@ -2252,7 +2296,7 @@ index f94b69154..5cc1cd5c9 100644
 +        const bool onWeapon = type == 9 && p->lv != 0;  // (2026-11-29) a part on its weapon: detach, never discard
 +        if (p != im->weapon() && type != 0xE && !onWeapon) {
 +            e.flags |= 8;
-@@ -925,6 +646,2 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -925,6 +661,2 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        const u16 count = itemCount(id, mix(h));
 -        changed++;
 -        if (len < (int) sizeof(list) - 40) {
@@ -2261,7 +2305,7 @@ index f94b69154..5cc1cd5c9 100644
 -                            (unsigned) count, kGroupName[g]);
 +        if (onWeapon) {
 +            e.flags |= 32;
-@@ -932,11 +649,2 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -932,11 +664,2 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -        it.item_id = (u16) id;
 -        it.item_num = count;
 -        // the new model put down onto the surface below, as the game puts down the items enemies drop (sceAtSetItem:
@@ -2275,14 +2319,14 @@ index f94b69154..5cc1cd5c9 100644
 -            it.item_pos.y = floor;
 +        if (!p->board) {  // (the tray)
 +            e.flags |= 16, e.x0 = 0, e.y0 = 0;
-@@ -943,0 +652,6 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -943,0 +667,6 @@ void dealRoom(SCE_AT_DATA* work, int num)
 +        v.n++;
 +    }
 +    unsigned h = 2166136261u;
 +    const unsigned char* b = (const unsigned char*) &v.n;
 +    for (size_t k = 0; k < sizeof(int) * 3; k++) {
 +        h = (h ^ b[k]) * 16777619u;
-@@ -945,4 +659,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -945,4 +674,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -    if (on) {
 -        re4_log("cheat: random items in r%03x (seed %u): %d of %d items of the pool changed (%d put down onto the "
 -                "surface below), %d records%s",
@@ -2290,11 +2334,11 @@ index f94b69154..5cc1cd5c9 100644
 +    b = (const unsigned char*) v.it;
 +    for (size_t k = 0; k < sizeof(Re4InvItem) * v.n; k++) {
 +        h = (h ^ b[k]) * 16777619u;
-@@ -949,0 +663,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -949,0 +678,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
 +    v.gen = h;
 +    gInvPub.store(w, std::memory_order_release);
 +    re4_inv_gen = h;
-@@ -952,6 +668,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
+@@ -952,6 +683,3 @@ void dealRoom(SCE_AT_DATA* work, int num)
 -}  // namespace
 -
 -extern "C" {
@@ -2304,7 +2348,7 @@ index f94b69154..5cc1cd5c9 100644
 +// a touch of an item: a weapon - asked of the D-pad's way (patch 0385: refused where the case could not open); a
 +// healing item - used now when Leon is free (as the case's "Use": for Leon), else dropped
 +static void invTapStep()
-@@ -959,6 +672,2 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
+@@ -959,6 +687,2 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
 -    struct Head {
 -        char magic[4];
 -        u16 version;
@@ -2313,7 +2357,7 @@ index f94b69154..5cc1cd5c9 100644
 -    if (!w || !head || !work || memcmp(head, "ITA", 4) != 0 || w->pad2[0] == kMark) {
 +    const int t = re4_inv_tap;
 +    if (!t) {
-@@ -967,4 +676,5 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
+@@ -967,4 +691,5 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
 -    const int num = ((const Head*) head)->num;
 -    const uintptr_t a = (uintptr_t) w, b = (uintptr_t) work, size = sizeof(SCE_AT_DATA);
 -    // an item area of the room's ITA (the areas made at run time, dropped items, live elsewhere)
@@ -2323,7 +2367,7 @@ index f94b69154..5cc1cd5c9 100644
 +    const int slot = (t >> 16) - 1, id = t & 0xFFFF;
 +    cItem* p = slot >= 0 && slot < im->m_array_num ? im->at(slot) : 0;
 +    if (!p || p->id != id || !invOwn() || !p->isAlive(invSet())) {  // (stage197: Ashley's items too)
-@@ -973,15 +683,3 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
+@@ -973,15 +698,3 @@ void re4_item_random(SCE_AT_ITEM* w, void* head, SCE_AT_DATA* work)
 -    dealRoom(work, num);
 -}
 -
@@ -2339,14 +2383,14 @@ index f94b69154..5cc1cd5c9 100644
 -        if (extrasUnlocked()) {
 -            re4_log("cheat: %s already unlocked (extra flags 0x%08x)", actionName(what), (unsigned) pSys->Extra_flg);
 -            return 2;
-+    if (pG->pl_type == 0 && re4WepPickable(p)) {  // (weapons: Leon's only)
++    if (pG->pl_type != 1 && re4WepPickable(p)) {  // (weapons: anyone's but Ashley's; 2026-12-02)
 +        if (p != im->weapon()) {
 +            re4_wep_want = p->id;
-@@ -989,2 +687 @@ int re4CheatPerform(int what)
+@@ -989,2 +702 @@ int re4CheatPerform(int what)
 -        unlockExtras("the cheat button");
 -        return 1;
 +        return;
-@@ -992,7 +689,3 @@ int re4CheatPerform(int what)
+@@ -992,7 +704,3 @@ int re4CheatPerform(int what)
 -    // only Leon has the case and his own money (Ashley, Ada, HUNK ...: other inventories, PlSelect
 -    // swaps the pesetas; a stand-in of the story plays with Leon's), only in the room's game loop and
 -    // outside the sub screens
@@ -2357,7 +2401,7 @@ index f94b69154..5cc1cd5c9 100644
 +    const int type = itemType(p->id);
 +    if (type != 6 || p->id == 0x19 || p->id == 0x1C || p->id == 0xA8) {
 +        return;
-@@ -1000,42 +693,5 @@ int re4CheatPerform(int what)
+@@ -1000,42 +708,5 @@ int re4CheatPerform(int what)
 -    int result = 1;
 -    switch (what) {
 -    case 1:
@@ -2405,7 +2449,7 @@ index f94b69154..5cc1cd5c9 100644
 +    if (!free) {
 +        re4_log("inventory: item 0x%02x not now", id);
 +        return;
-@@ -1043,21 +699,5 @@ int re4CheatPerform(int what)
+@@ -1043,21 +714,5 @@ int re4CheatPerform(int what)
 -    case 2:
 -        if (ItemMgr.search(0x7E) || ItemMgr.search(0x7F)) {
 -            re4_log("cheat: %s: the case is L or XL already", actionName(what));
@@ -2432,16 +2476,16 @@ index f94b69154..5cc1cd5c9 100644
 +    const int used = im->use(p);
 +    if (used) {
 +        PlMotionReset();
-@@ -1065 +705 @@ int re4CheatPerform(int what)
+@@ -1065 +720 @@ int re4CheatPerform(int what)
 -    return result;
 +    re4_log("inventory: item 0x%02x %s (life %d -> %d)", id, used ? "used" : "refused by the game", life, (int) pG->pl_life);
-@@ -1068,4 +708 @@ int re4CheatPerform(int what)
+@@ -1068,4 +723 @@ int re4CheatPerform(int what)
 -extern "C" {
 -
 -// Patch 0204 (em.cpp, em10.cpp): the cheat "Invisibility" (any thread; the game frames read it).
 -int re4_invisible(void)
 +extern "C" int re4_inv_copy(Re4Inv* out)
-@@ -1073,2 +710,6 @@ int re4_invisible(void)
+@@ -1073,2 +725,6 @@ int re4_invisible(void)
 -    const int wanted = gWanted.load(std::memory_order_relaxed);
 -    return wanted > 0 && (wanted & kInvisible) ? 1 : 0;
 +    const int k = gInvPub.load(std::memory_order_acquire);
@@ -2450,7 +2494,7 @@ index f94b69154..5cc1cd5c9 100644
 +    }
 +    *out = gInv[k];
 +    return 1;
-@@ -1077,4 +718,6 @@ int re4_invisible(void)
+@@ -1077,4 +733,6 @@ int re4_invisible(void)
 -void re4_cheats_set(int bits)
 -{
 -    gWanted.store(bits & kAll, std::memory_order_release);
@@ -2461,48 +2505,48 @@ index f94b69154..5cc1cd5c9 100644
 +Re4InvOp re4_inv_op_req;
 +volatile int re4_inv_op_seq, re4_inv_op_done, re4_inv_op_ok;
 +volatile int re4_inv_ghost, re4_inv_drag, re4_inv_target, re4_inv_refused;  // (the touch too: 3ds/ui_bottom_3ds.cpp)
-@@ -1082 +725 @@ void re4_cheats_set(int bits)
+@@ -1082 +740 @@ void re4_cheats_set(int bits)
 -int re4_cheats_wanted(void)
 +extern "C" int re4_inv_table_combine(int a, int b)
-@@ -1084,2 +727,2 @@ int re4_cheats_wanted(void)
+@@ -1084,2 +742,2 @@ int re4_cheats_wanted(void)
 -    int w = gWanted.load(std::memory_order_acquire);
 -    return w < 0 ? 0 : w;
 +    u16 c;
 +    return itemCombine((ITEM_ID) a, (ITEM_ID) b, &c);
-@@ -1088,2 +731 @@ int re4_cheats_wanted(void)
+@@ -1088,2 +746 @@ int re4_cheats_wanted(void)
 -// A button while the game runs: done by the next game frame (returns 3 = queued).
 -int re4_cheat_queue(int what)
 +static cItem* invItem(int key)
-@@ -1091,2 +733,4 @@ int re4_cheat_queue(int what)
+@@ -1091,2 +748,4 @@ int re4_cheat_queue(int what)
 -    gQueued.store(what, std::memory_order_release);
 -    return 3;
 +    cItemMgr* im = &ItemMgr;
 +    const int slot = (key >> 16) - 1, id = key & 0xFFFF;
 +    cItem* p = slot >= 0 && slot < im->m_array_num ? im->at(slot) : 0;
 +    return p && p->id == id && p->isAlive(invSet()) ? p : 0;  // (in the case or on the spare board - the tray; stage197: hers in her turn)
-@@ -1095,2 +739 @@ int re4_cheat_queue(int what)
+@@ -1095,2 +754 @@ int re4_cheat_queue(int what)
 -// While the app's menu holds the game thread (core_api.cpp pausePoint): done right there.
 -int re4_cheat_perform(int what)
 +static int invTry(pzlPiece* p, pzlBoard* b, int orient, int x, int y)
-@@ -1098 +741,5 @@ int re4_cheat_perform(int what)
+@@ -1098 +756,5 @@ int re4_cheat_perform(int what)
 -    return re4CheatPerform(what);
 +    p->orientation(orient);
 +    const int sx = p->size_x(), sy = p->size_y();
 +    p->set_ver0_x((f32) (sx > 0 ? x : x - sx - 1));
 +    p->set_ver0_y((f32) (sy > 0 ? y : y - sy - 1));
 +    return b->putPiece(p);
-@@ -1101,3 +748 @@ int re4_cheat_perform(int what)
+@@ -1101,3 +763 @@ int re4_cheat_perform(int what)
 -// runtime/state_trace.cpp configure (static init and the core's start): the frame hook (the
 -// switches in every frame, queued buttons)
 -void re4_cheats_install(void)
 +static int invNextOrient(int o)
-@@ -1105,4 +750 @@ void re4_cheats_install(void)
+@@ -1105,4 +765 @@ void re4_cheats_install(void)
 -    if (!gHooked) {
 -        gHooked = 1;
 -        re4_add_frame_hook(hook);
 -    }
 +    return o <= 3 ? (o + 1) & 3 : 4 + ((o - 3) & 3);  // (a quarter clockwise, as pzlPiece::rotate(0))
-@@ -1111,6 +753,4 @@ void re4_cheats_install(void)
+@@ -1111,6 +768,4 @@ void re4_cheats_install(void)
 -// Patch 0195 (game.cpp gameRoomInit, before ReadPlayerData): the story's player as the cheat wants it.
 -// Leon (0) becomes the chosen character, a character the cheat gave goes back to Leon when the cheat
 -// is off; Ashley's part (1) stays hers. A new type reads its player data (pl_flag), drops the weapon
@@ -2513,7 +2557,7 @@ index f94b69154..5cc1cd5c9 100644
 +// fits around its rectangle now - or (toSpace) anywhere free on the spare board (the tray; turned once if it must); from
 +// the case or the spare board; 1 laid and kept
 +static int invPlace(cItem* it, int orient, int x0, int y0, int spread, bool toSpace)
-@@ -1118,23 +758,11 @@ void re4_story_char_room(void)
+@@ -1118,23 +773,11 @@ void re4_story_char_room(void)
 -    if (!storyGame()) {
 -        gSwitched = 0;
 -        re4_story_ganado = 0;
@@ -2548,7 +2592,7 @@ index f94b69154..5cc1cd5c9 100644
 +    if (!pl->init(bs)) {
 +        delete pl;
 +        return 0;
-@@ -1142,8 +770,6 @@ void re4_story_char_room(void)
+@@ -1142,8 +785,6 @@ void re4_story_char_room(void)
 -    if (type != pG->pl_type) {
 -        re4_log("cheat: the story's player is %s from r%03x on (was %s)", kCharName[type], (unsigned) pG->room_id,
 -                kCharName[pG->pl_type]);
@@ -2563,7 +2607,7 @@ index f94b69154..5cc1cd5c9 100644
 +            im->at(i)->board = was[i];
 +            lost = true;
 +        }
-@@ -1151,5 +777,44 @@ void re4_story_char_room(void)
+@@ -1151,5 +792,44 @@ void re4_story_char_room(void)
 -    if (standIn()) {
 -        loadLeon(leonCostume());
 -        loadStandInSet(pG->pl_type);
@@ -2613,12 +2657,12 @@ index f94b69154..5cc1cd5c9 100644
 +                    im->at(i)->board = was[i];
 +                }
 +            }
-@@ -1158 +823,3 @@ void re4_story_char_room(void)
+@@ -1158 +838,3 @@ void re4_story_char_room(void)
 -    re4_story_ganado = standIn() && gSetType == pG->pl_type;
 +    pl->quit();
 +    delete pl;
 +    return ok;
-@@ -1161,13 +828,6 @@ void re4_story_char_room(void)
+@@ -1161,13 +843,6 @@ void re4_story_char_room(void)
 -// Patch 0222 (game.cpp GameContinue, right after GameSave.load): the continue point of a stand-in holds Leon
 -// (re4_story_char_save), but the stand-in's player is still in memory: its type again, so that PlSetCostume and
 -// ContinueWepData take its tables and its weapon buffer. Leon's weapon place (WEP_DATA_ADDR) lies inside Krauser's
@@ -2638,27 +2682,27 @@ index f94b69154..5cc1cd5c9 100644
 +// re4WepPartsStep before it arms the weapon anew (and reloads its model when it differs)
 +static Re4InvOp gPartOp;
 +static int gPartSeq = -1, gPartAge, gPartResult = -1;
-@@ -1175,5 +835 @@ void re4_story_char_continue(void)
+@@ -1175,5 +850 @@ void re4_story_char_continue(void)
 -// 1 while Ada, HUNK, Krauser or Wesker plays the story for Leon (the instant save allows them, 04.11.2026)
 -int re4_story_char_stand_in(void)
 -{
 -    return standIn();
 -}
 +static cItem* invItem(int key);
-@@ -1181,2 +837,3 @@ int re4_story_char_stand_in(void)
+@@ -1181,2 +852,3 @@ int re4_story_char_stand_in(void)
 -// Leon's player archive while a stand-in plays the story (0 otherwise, or when it could not be read)
 -void* re4_story_char_leon(void)
 +// a part off (as ss_pzzl.cpp PieceCommand::move, command 3: lv 0; the bullet as there) or onto a weapon (the case's
 +// combine - partsCombine); the weapon in the hands armed anew by the caller
 +static int partEdit(const Re4InvOp& q, cItem* a, cItem* b)
-@@ -1184 +841,5 @@ void* re4_story_char_leon(void)
+@@ -1184 +856,5 @@ void* re4_story_char_leon(void)
 -    return standIn() && gLeonCostume >= 0 ? (void*) (unsigned long) kLeonArcAddr : 0;
 +    if (q.kind == RE4_INV_DETACH) {
 +        a->lv = 0;
 +        return 1;
 +    }
 +    return ItemMgr.combine(b, a, 0);
-@@ -1187,5 +848,2 @@ void* re4_story_char_leon(void)
+@@ -1187,5 +863,2 @@ void* re4_story_char_leon(void)
 -// Patch 0211 (em10.cpp em10_R1_ShotRocket): the model (tpl 0) or texture (tpl 1) of the rocket a Ganado fires,
 -// which the original takes from the player's archive (index 0x70 / 0x71). Ada, Krauser and Wesker have none there
 -// (lacksRocket): Leon's archive at kLeonArcAddr (read for the stand-ins' story and, for this, for The Mercenaries
@@ -2666,7 +2710,7 @@ index f94b69154..5cc1cd5c9 100644
 -void* re4_ganado_rocket(int tpl)
 +// the part's edit touches the weapon in the hands: it goes onto it, or comes off it
 +static bool partHeld(const Re4InvOp& q, cItem* a, cItem* b)
-@@ -1193,5 +851,4 @@ void* re4_ganado_rocket(int tpl)
+@@ -1193,5 +866,4 @@ void* re4_ganado_rocket(int tpl)
 -    const unsigned no = tpl ? 0x71 : 0x70;
 -    const PlArc* own = pG->pPlayer;
 -    void* entry = (void*) (size_t) (own->ofs[no] + (u32) (size_t) own);
@@ -2676,7 +2720,7 @@ index f94b69154..5cc1cd5c9 100644
 +    cItem* w = im->weapon();
 +    if (!w || itemType(w->id) != 1) {
 +        return false;
-@@ -1199,6 +856,4 @@ void* re4_ganado_rocket(int tpl)
+@@ -1199,6 +871,4 @@ void* re4_ganado_rocket(int tpl)
 -    const PlArc* leon = (const PlArc*) (unsigned long) kLeonArcAddr;
 -    static int logged;
 -    if (!logged) {
@@ -2687,24 +2731,24 @@ index f94b69154..5cc1cd5c9 100644
 +    cItem* gun = part == a ? b : a;
 +    if (!part) {
 +        return false;
-@@ -1206 +861,2 @@ void* re4_ganado_rocket(int tpl)
+@@ -1206 +876,2 @@ void* re4_ganado_rocket(int tpl)
 -    return (void*) (size_t) (leon->ofs[no] + kLeonArcAddr);
 +    const bool on = part->lv != 0 && part->bullet < im->m_array_num && im->at(part->bullet) == w;
 +    return on || (q.kind == RE4_INV_COMBINE && gun == w);
-@@ -1209,3 +865 @@ void* re4_ganado_rocket(int tpl)
+@@ -1209,3 +880 @@ void* re4_ganado_rocket(int tpl)
 -// 1 while the stand-in takes Leon's costume rule (HUNK, Krauser, Wesker: their archives have one
 -// costume; Ada's pl_costume picks her own, pl0b or pl0c)
 -int re4_story_char_leon_costume(void)
 +extern "C++" int re4WepPartsPending()  // (C++ names: patch 0391 declares them so; a C name left a stub)
-@@ -1213 +867 @@ int re4_story_char_leon_costume(void)
+@@ -1213 +882 @@ int re4_story_char_leon_costume(void)
 -    return standIn() && pG->pl_type != 2;
 +    return gPartSeq >= 0 && gPartResult < 0;
-@@ -1216,2 +870,2 @@ int re4_story_char_leon_costume(void)
+@@ -1216,2 +885,2 @@ int re4_story_char_leon_costume(void)
 -// Leon's costume by his rule while a stand-in plays the story (the vest of PlIsArmor), else -1
 -int re4_story_char_costume(void)
 +// patch 0391: in re4WepSwapExec, the world suspended, before ItemMgr.arm(the same weapon)
 +extern "C++" void re4WepPartsStep()
-@@ -1219 +873,8 @@ int re4_story_char_costume(void)
+@@ -1219 +888,8 @@ int re4_story_char_costume(void)
 -    return standIn() ? leonCostume() : -1;
 +    if (!re4WepPartsPending()) {
 +        return;
@@ -2714,7 +2758,7 @@ index f94b69154..5cc1cd5c9 100644
 +    gPartResult = a && (gPartOp.kind != RE4_INV_COMBINE || b) ? partEdit(gPartOp, a, b) : 0;
 +    re4_log("inventory: part edit %d of 0x%02x on the weapon in the hands (swap task): %s", gPartOp.kind,
 +            gPartOp.a & 0xFFFF, gPartResult ? "done" : "refused");
-@@ -1222,6 +883 @@ int re4_story_char_costume(void)
+@@ -1222,6 +898 @@ int re4_story_char_costume(void)
 -// 1 when weapon number `no` is none of the stand-in's own: Leon's file is read (read.cpp ReadWepData),
 -// the sub screen shows the character without a weapon (ss_model.cpp)
 -int re4_story_char_leon_weapon(int no)
@@ -2722,13 +2766,13 @@ index f94b69154..5cc1cd5c9 100644
 -    return standIn() && !ownWeapon(pG->pl_type, no, no == pG->weapon_no ? pG->weapon_type : 0);
 -}
 +volatile int re4_inv_feedback, re4_inv_feedback_gen;  // (the user: a part on / off said for a while - ui_bottom_3ds.cpp)
-@@ -1229,4 +885 @@ int re4_story_char_leon_weapon(int no)
+@@ -1229,4 +900 @@ int re4_story_char_leon_weapon(int no)
 -// Patch 0196 (pl02.cpp cPlAda::setRightHand): Ada's own grip hand for the weapon she holds when it is one
 -// of Leon's (his grip hand is made for his skeleton: on hers it stood beside the weapon), 0 otherwise or
 -// when its file could not be read
 -void* re4_story_char_grip(void)
 +static void invOpFinish(int seq, const Re4InvOp& q, int ok, const char* why)
-@@ -1234,2 +887,7 @@ void* re4_story_char_grip(void)
+@@ -1234,2 +902,7 @@ void* re4_story_char_grip(void)
 -    if (!standIn() || pG->pl_type != 2 || !re4_story_char_leon_weapon(pG->weapon_no)) {
 -        return 0;
 +    if (ok && (q.kind == RE4_INV_DETACH || q.kind == RE4_INV_COMBINE)) {
@@ -2738,7 +2782,7 @@ index f94b69154..5cc1cd5c9 100644
 +            re4_inv_feedback = q.kind == RE4_INV_DETACH ? 2 : 1;
 +            re4_inv_feedback_gen = re4_inv_feedback_gen + 1;
 +        }
-@@ -1237,3 +895,6 @@ void* re4_story_char_grip(void)
+@@ -1237,3 +910,6 @@ void* re4_story_char_grip(void)
 -    int k = adaGripOf(pG->weapon_no);
 -    if (!(gAdaGrips & (1 << k))) {
 -        return 0;
@@ -2748,17 +2792,17 @@ index f94b69154..5cc1cd5c9 100644
 +    if (ok) {
 +        gInvForce = true;
 +        invSample();
-@@ -1241,2 +902,2 @@ void* re4_story_char_grip(void)
+@@ -1241,2 +917,2 @@ void* re4_story_char_grip(void)
 -    const PlArc* arc = (const PlArc*) (unsigned long) kAdaGripAddr[k];
 -    return (void*) (size_t) (arc->ofs[kAdaGripNo[k]] + kAdaGripAddr[k]);
 +    re4_inv_op_ok = ok;
 +    re4_inv_op_done = seq;
-@@ -1245,3 +906 @@ void* re4_story_char_grip(void)
+@@ -1245,3 +921 @@ void* re4_story_char_grip(void)
 -// Patch 0196 (pl02.cpp cPlAda::setLeftHand): Ada's own left hand for Leon's weapon that brings a support hand
 -// of its own (his handguns: a model made for his skeleton): 4 the handgun's, 1 the TMP's, 2 the rifle's
 -int re4_story_char_left_grip(void)
 +static void invOpStep()
-@@ -1249,14 +908,8 @@ int re4_story_char_left_grip(void)
+@@ -1249,14 +923,8 @@ int re4_story_char_left_grip(void)
 -    static const int kLeft[3] = {4, 1, 2};
 -    return kLeft[adaGripOf(pG->weapon_no)];
 -}
@@ -2781,7 +2825,7 @@ index f94b69154..5cc1cd5c9 100644
 +        gPartSeq = -1, gPartResult = -1;
 +        invOpFinish(done, gPartOp, ok, ok ? " (the weapon in the hands armed anew)" : " (the swap did not come: not now)");
 +        return;
-@@ -1264,32 +917,34 @@ int re4_story_char_eyes(Vec* out)
+@@ -1264,32 +932,34 @@ int re4_story_char_eyes(Vec* out)
 -    PSMTXMultVec(pPL->getPartsPtr(4)->mat, &kEyes, out);
 -    return 1;
 -}
@@ -2848,7 +2892,7 @@ index f94b69154..5cc1cd5c9 100644
 +        } else {
 +            const int flag = (ta == 1 && tb == 2) || (ta == 2 && tb == 1) ? 1 : 0;  // (the user: ammo onto its weapon loads it)
 +            ok = im->combine(b, a, flag);
-@@ -1297,10 +952,7 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
+@@ -1297,10 +967,7 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
 -        u32 at = gSetEntry[k - kSetLo];
 -        if (at) {
 -            static u8 logged[(kSetHi - kSetLo + 8) / 8];
@@ -2866,7 +2910,7 @@ index f94b69154..5cc1cd5c9 100644
 +            why = " (the weapon in the hands / a file / a part on its weapon)";
 +        } else {
 +            ok = im->dumpAll(a);
-@@ -1308,2 +960,13 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
+@@ -1308,2 +975,13 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
 -        if (no >= kMeleeFirst || no - 4 >= ofs[0]) {
 -            return fallback;
 +    } else if (a && q.kind == RE4_INV_DETACH) {  // (2026-11-29, 6c)
@@ -2882,7 +2926,7 @@ index f94b69154..5cc1cd5c9 100644
 +            return;
 +        } else {
 +            ok = partEdit(q, a, 0);
-@@ -1312,19 +975 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
+@@ -1312,19 +990 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
 -    if (no < 0x1B || no >= 0x100 || !pG || arc != (const void*) pG->pPlayer || !re4_story_char_leon()) {
 -        return fallback;
 -    }
@@ -2903,7 +2947,7 @@ index f94b69154..5cc1cd5c9 100644
 -    }
 -    return (void*) (size_t) (leon->ofs[no] + kLeonArcAddr);
 +    invOpFinish(seq, q, ok, why);
-@@ -1333,6 +978 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
+@@ -1333,6 +993 @@ void* re4_arc_stand_in(const void* arc, unsigned int no, unsigned int v)
 -// Patch 0197 (player.h cPlayer::checkXbutton, pl_klauser.cpp): the X button of a stand-in while Ashley
 -// follows, as cPlLeon::checkXbutton (pl_leon.cpp) has it: "wait" / "follow" by turns, every 8 frames at
 -// most; the command flag on (the button's hint). Leon's call (SE 0x36 / 0x37 of the player's sound block) is
@@ -2911,13 +2955,13 @@ index f94b69154..5cc1cd5c9 100644
 -// arm attack keeps the button then), else 1 when a command was given.
 -int re4_story_char_xbutton(cPlayer* pl)
 +static void hudSample(unsigned)
-@@ -1340,2 +980,23 @@ int re4_story_char_xbutton(cPlayer* pl)
+@@ -1340,2 +995,23 @@ int re4_story_char_xbutton(cPlayer* pl)
 -    if (!pG || !standIn() || pSUB == 0 || pSUB->id != 3) {
 -        return -1;
 +    invOpStep();  // (2026-11-27: the inventory's edits; refused outside the gameplay)
 +    // (2026-11-30, the user: the arrows did nothing in the save screen) the D-pad weapons only in free play where the
 +    // game would open the case; the memory card screens run over the main loop (Rno0 3, no sub screen flag)
-+    re4_wep_dpad_free = pG && pG->Rno0 == 3 && pG->pl_type == 0 && (s16) pG->pl_life > 0 &&
++    re4_wep_dpad_free = pG && pG->Rno0 == 3 && pG->pl_type != 1 && (s16) pG->pl_life > 0 &&
 +                        StaFlagChk(pG, STA_SSCRN_ENABLE) && !StaFlagChk(pG, STA_SSCRN_REQUEST) &&
 +                        !StaFlagChk(pG, STA_SUB_SCRN) && !StaFlagChk(pG, STA_EVENT) && !StaFlagChk(pG, STA_MOVIE_ON) &&
 +                        !StaFlagChk(pG, STA_CARD_ACCESS) && !SysFlagChk(pG, SYS_TYPEWRITER) &&
@@ -2937,13 +2981,13 @@ index f94b69154..5cc1cd5c9 100644
 +        re4_hud_life = -1;
 +        re4_hud_room = pG && !StaFlagChk(pG, STA_TITLE) ? (int) pG->room_id : -1;  // (R1)
 +        return;
-@@ -1343,2 +1004,3 @@ int re4_story_char_xbutton(cPlayer* pl)
+@@ -1343,2 +1019,3 @@ int re4_story_char_xbutton(cPlayer* pl)
 -    if (pl->m_CmdTimer) {
 -        pl->m_CmdTimer--;
 +    re4_hud_room = (int) pG->room_id;  // (R1)
 +    if (StaFlagChk(pG, STA_SUB_SCRN)) {  // (the room's memory swapped out: the numbers as they were)
 +        return;
-@@ -1346,3 +1008,26 @@ int re4_story_char_xbutton(cPlayer* pl)
+@@ -1346,3 +1023,26 @@ int re4_story_char_xbutton(cPlayer* pl)
 -    StaFlagOn(pG, STA_SUBCHAR_CTRL);
 -    if (pl->m_CmdTimer != 0 || SubCharCheckCtrl() == 0 || !(Key.trg & 0x200)) {
 -        return 0;
@@ -2973,21 +3017,21 @@ index f94b69154..5cc1cd5c9 100644
 +    } else {
 +        re4_hud_ammo = -1;
 +        re4_hud_reserve = -1;
-@@ -1350,6 +1034,0 @@ int re4_story_char_xbutton(cPlayer* pl)
+@@ -1350,6 +1049,0 @@ int re4_story_char_xbutton(cPlayer* pl)
 -    bool wait = !(SubCharGetStatus() & 0x40000000);
 -    SubCharCtrl(wait ? 0 : 1, 0);
 -    re4_log("cheat: %s commands Ashley: %s", kCharName[pG->pl_type & 7], wait ? "wait" : "follow");
 -    pl->m_CmdTimer = 8;
 -    StaFlagOn(pG, STA_PL_FIRE);
 -    return 1;
-@@ -1358,3 +1037,3 @@ int re4_story_char_xbutton(cPlayer* pl)
+@@ -1358,3 +1052,3 @@ int re4_story_char_xbutton(cPlayer* pl)
 -// Patch 0195 (game.cpp cGameSave::save): the save holds Leon. `image` is the copy of the save block
 -// that starts at `start` (pG->save_data_start_addr).
 -void re4_story_char_save(u8* image, const u8* start)
 +// runtime/state_trace.cpp configure (static init and the core's start): the frame hook (the
 +// switches in every frame, queued buttons)
 +void re4_cheats_install(void)
-@@ -1362,2 +1041,5 @@ void re4_story_char_save(u8* image, const u8* start)
+@@ -1362,2 +1056,5 @@ void re4_story_char_save(u8* image, const u8* start)
 -    if (!standIn()) {
 -        return;
 +    if (!gHooked) {
@@ -2995,7 +3039,7 @@ index f94b69154..5cc1cd5c9 100644
 +        re4_add_frame_hook(hook);
 +        re4_add_frame_hook(hudSample);  // (8.4) the bottom screen's numbers
 +        re4_add_frame_hook(mmSample);   // (8.3) the minimap's
-@@ -1365,3 +1046,0 @@ void re4_story_char_save(u8* image, const u8* start)
+@@ -1365,3 +1061,0 @@ void re4_story_char_save(u8* image, const u8* start)
 -    image[(const u8*) &pG->pl_type - start] = 0;
 -    image[(const u8*) &pG->pl_costume - start] = (u8) leonCostume();
 -    re4_log("cheat: saved with Leon as the player (%s plays)", kCharName[pG->pl_type]);
@@ -4397,23 +4441,24 @@ index 192c5e628..f48b4a70f 100644
 +    re4_dsp_drain();
 +    waitWorker();  // the last list's resume does not come any more
 diff --git a/port/whole/runtime/dvd.cpp b/port/whole/runtime/dvd.cpp
-index 8312783d3..ef9fbfb02 100644
+index 8312783d3..d05c4e7dc 100644
 --- a/port/whole/runtime/dvd.cpp
 +++ b/port/whole/runtime/dvd.cpp
 @@ -32,0 +33 @@
 +#include <unistd.h>
-@@ -34,0 +36,2 @@
+@@ -34,0 +36,3 @@
 +#include <mutex>
 +#include <string>
-@@ -213,2 +216,2 @@ bool parseFst(Disc& d)
++#include <time.h>
+@@ -213,2 +217,2 @@ bool parseFst(Disc& d)
 -// with the table elsewhere (0x231A00) the US release (port/docs/retail-us-plan.md), G4BJ08 the Japanese
 -// release and the Korean translation built on it (port/docs/retail-jp-plan.md). A header without the table's place
 +// with the table elsewhere the US release (never tested), G4BJ08 the Japanese release and the
 +// Korean translation built on it (port/docs/retail-jp-plan.md). A header without the table's place
-@@ -236 +239 @@ const char* releaseName(int release)
+@@ -236 +240 @@ const char* releaseName(int release)
 -                                        "US release G4BE08", "unknown game",
 +                                        "US release G4BE08 (untested)", "unknown game",
-@@ -459,0 +463,101 @@ s32 entryForStart(const Disc& d, u32 startAddr, u32 length)
+@@ -459,0 +464,101 @@ s32 entryForStart(const Disc& d, u32 startAddr, u32 length)
 +// The files read last stay open (stage 6.2e: on the 3DS an fopen by the whole path took about 37 ms, as long as the
 +// read itself, and the village's loading reads 320 times), by path (another disc gives other paths), with their
 +// size; any thread (gOpenLock).
@@ -4515,7 +4560,7 @@ index 8312783d3..ef9fbfb02 100644
 +
 +namespace {
 +
-@@ -461,0 +566,59 @@ s32 entryForStart(const Disc& d, u32 startAddr, u32 length)
+@@ -461,0 +567,59 @@ s32 entryForStart(const Disc& d, u32 startAddr, u32 length)
 +// (stage 7.1) A long read in pieces of this size, the retraces due delivered between them (re4_interrupt_point): the
 +// background task reading a room is suspended there as on the GameCube, the frame and the sound go on.
 +// RE4_LOAD_FRAMES=0: in one piece, as before
@@ -4575,9 +4620,9 @@ index 8312783d3..ef9fbfb02 100644
 +    return false;
 +}
 +
-@@ -463,0 +627 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -463,0 +628 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 +    RE4_PROF_ZONE(RE4_PROF_DVD);
-@@ -469,15 +632,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -469,15 +633,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 -    if (entry < 0) {
 -        // A file opened before the disc swap (a stream still fading out while a save from the other disc
 -        // loads: the title's music, a tester's report 01.11.2026) keeps reading its own file on the disc it
@@ -4593,7 +4638,7 @@ index 8312783d3..ef9fbfb02 100644
 -            d = &other;
 -        }
 -    }
-@@ -494,5 +643,2 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -494,5 +644,2 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 -    FILE* f = fopen(path, "rb");
 -    if (!f) {
 -        re4_log("DVD: cannot open %s", path);
@@ -4601,11 +4646,11 @@ index 8312783d3..ef9fbfb02 100644
 -        return -1;
 +    if (wepTake(path, dst, length, offset)) {  // (2026-11-27, the D-pad weapons: from the room)
 +        return length;
-@@ -501,3 +646,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -501,3 +647,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 -    if (fseek(f, offset, SEEK_SET) == 0) {
 -        got = fread(dst, 1, (size_t) length, f);
 -    }
-@@ -505,2 +648,31 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -505,2 +649,31 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 -    if (fseek(f, 0, SEEK_END) == 0) {
 -        fileSize = ftell(f);
 +    const size_t piece = loadPiece();  // (stage 7.1)
@@ -4639,9 +4684,9 @@ index 8312783d3..ef9fbfb02 100644
 +            break;
 +        }
 +        re4_interrupt_point();  // (stage 7.1: outside the lock - a stream read inside the interrupt takes it)
-@@ -508 +679,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -508 +680,0 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 -    fclose(f);
-@@ -542,0 +714,132 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
+@@ -542,0 +715,152 @@ s32 readFile(DVDFileInfo* fi, void* dst, s32 length, s32 offset)
 +// (stream read-ahead, 2026-11-20) The sound driver refills a stream from inside the audio frame's interrupt
 +// (snd_str2.cpp Snd_str_dvd_read_sub: one block of 16 or 32 KB, the one after the last), which is readFile on the
 +// game's thread: on the 3DS's SD card 8-11 ms about every 0.8 s, a frame of 45-49 ms among frames of 35 (bench8,
@@ -4670,6 +4715,15 @@ index 8312783d3..ef9fbfb02 100644
 +u32 gAheadClock, gAheadTaken, gAheadWaited, gAheadOwn;
 +u32 gAheadPushed;  // (2026-11-26) blocks wanted or read, then pushed out by others before they were taken
 +u32 gAheadUnbegun;  // (2026-11-26) blocks wanted, not begun by the thread when the game came for them
++// (2026-12-01, Krauser's fight: the game stood 2 s at a time in the audio frame) long waits and reads, logged
++static long long aheadMs(void)
++{
++    struct timespec t;
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    return (long long) t.tv_sec * 1000 + t.tv_nsec / 1000000;
++}
++long long gAheadReadFrom;  // (the reader's block begun at, ms)
++u32 gStallLines;
 +
 +// The block from the read-ahead into dst (true), or it is not there
 +bool aheadTake(DVDFileInfo* fi, void* dst, s32 length, s32 offset, s32* result)
@@ -4691,11 +4745,22 @@ index 8312783d3..ef9fbfb02 100644
 +            break;
 +        }
 +        bool waited = false;
++        const long long waitFrom = aheadMs();
 +        while (a.state == kAheadReading) {  // (only the reader ends this state; the block stays this one meanwhile)
 +            lock.unlock();
 +            usleep(200);
 +            lock.lock();
 +            waited = true;
++        }
++        if (waited && gStallLines < 40) {
++            const long long now = aheadMs();
++            if (now - waitFrom > 30) {
++                gStallLines++;
++                re4_log("DVD: stream read-ahead: the game waited %lld ms for a block (file 0x%x, at 0x%x, %d "
++                        "bytes; the reader on it %lld ms; %s)", now - waitFrom, (unsigned) fi->startAddr,
++                        (unsigned) offset, (int) length, now - gAheadReadFrom,
++                        a.state == kAheadReady ? "read" : "failed");
++            }
 +        }
 +        if (a.state == kAheadReady) {
 +            memcpy(dst, a.data, (size_t) length);
@@ -4774,7 +4839,7 @@ index 8312783d3..ef9fbfb02 100644
 +    return got;
 +}
 +
-@@ -546,0 +850,340 @@ extern "C" {
+@@ -546,0 +871,352 @@ extern "C" {
 +// (RE4_DVD_STRHINT, 2026-11-26; patch 0370: game/snd.cpp, the game's thread, once a new stream is set up and
 +// placed - Snd_str_init, then Snd_str_init_pos for a start inside it) a stream's next block is at `pos` of its data
 +// at `start` of the file, in blocks of `length`, `size` bytes of it left: its first blocks are read ahead now. Before,
@@ -5022,9 +5087,15 @@ index 8312783d3..ef9fbfb02 100644
 +        if (!gWepRoom || !filling) {
 +            return false;  // (the room given back meanwhile)
 +        }
++        const long long from = aheadMs();
 +        OpenFile* o = openFile(filling->path);
 +        if (o && fseek(o->f, (long) done, SEEK_SET) == 0) {
 +            n = fread(gWepRoom + filling->off + done, 1, want, o->f);
++        }
++        if (aheadMs() - from > 100 && gStallLines < 40) {  // (2026-12-01)
++            gStallLines++;
++            re4_log("DVD: weapon file read ahead: a piece of %s read in %lld ms (%u bytes at %u)", filling->path,
++                    aheadMs() - from, (unsigned) want, (unsigned) done);
 +        }
 +    }
 +    std::lock_guard<std::mutex> lock(gWepLock);
@@ -5085,6 +5156,7 @@ index 8312783d3..ef9fbfb02 100644
 +                continue;
 +            }
 +            a->state = kAheadReading;
++            gAheadReadFrom = aheadMs();
 +            memset(&fi, 0, sizeof(fi));
 +            fi.startAddr = a->startAddr;
 +            fi.length = a->fileLength;
@@ -5097,6 +5169,11 @@ index 8312783d3..ef9fbfb02 100644
 +        tStreamReader = 2;  // (RE4_DVD_STRPIN: a stream's block)
 +        const s32 result = no >= 0 && &gDiscs[no] == a->disc ? readFile(&fi, a->data, length, offset) : -1;
 +        tStreamReader = 0;
++        if (aheadMs() - gAheadReadFrom > 100 && gStallLines < 40) {
++            gStallLines++;
++            re4_log("DVD: stream read-ahead: a block read in %lld ms (file 0x%x, at 0x%x, %d bytes)",
++                    aheadMs() - gAheadReadFrom, (unsigned) fi.startAddr, (unsigned) offset, (int) length);
++        }
 +        std::lock_guard<std::mutex> lock(gAheadLock);
 +        a->result = result;
 +        a->state = result == length ? kAheadReady : kAheadFree;
@@ -5115,16 +5192,16 @@ index 8312783d3..ef9fbfb02 100644
 +    }
 +}
 +
-@@ -741,0 +1385,4 @@ static int gBootFast = -1;  // -1: not asked yet, 1: the start, 0: done or off
+@@ -741,0 +1418,4 @@ static int gBootFast = -1;  // -1: not asked yet, 1: the start, 0: done or off
 +// (2026-11-27, patch 0385: the 3DS D-pad weapons) while set (the game's thread, around a weapon's load) the queue's
 +// steps follow at once as at the start: the weapon's read in one frame instead of 4-9
 +extern "C" volatile int re4_dvd_fast_now;
 +volatile int re4_dvd_fast_now;
-@@ -745,0 +1393,3 @@ int re4_dvd_boot_fast(void)
+@@ -745,0 +1426,3 @@ int re4_dvd_boot_fast(void)
 +    if (re4_dvd_fast_now) {
 +        return 1;
 +    }
-@@ -777,0 +1428,33 @@ void re4_dvd_read_done(const char* name)
+@@ -777,0 +1461,33 @@ void re4_dvd_read_done(const char* name)
 +// debug/roomInfo.dat (the debug build's start menu; on the European discs only when put there for a start in another
 +// room, docs 03-environment.md "Бенчмарк"): with the start room r100 or none the game would start straight in r100
 +// instead of the new game's r120 -> r100 (the recorded routes, bench3); left out then, as on the retail discs.
@@ -5158,24 +5235,24 @@ index 8312783d3..ef9fbfb02 100644
 +    return true;
 +}
 +
-@@ -781 +1464 @@ s32 DVDConvertPathToEntrynum(const char* path)
+@@ -781 +1497 @@ s32 DVDConvertPathToEntrynum(const char* path)
 -    return d ? lookup(*d, path) : -1;
 +    return d && !roomInfoHidden(*d, path) ? lookup(*d, path) : -1;
-@@ -783,0 +1467,6 @@ s32 DVDConvertPathToEntrynum(const char* path)
+@@ -783,0 +1500,6 @@ s32 DVDConvertPathToEntrynum(const char* path)
 +// (2026-11-24) the 3DS reads the file's textures ahead (gx_3ds.cpp, RE4_3DS_TEXPRELOAD): its path below files/
 +extern "C" void (*re4_dvd_open_fn)(const char* path);
 +#if !defined(__3DS__)
 +void (*re4_dvd_open_fn)(const char* path);
 +#endif
 +
-@@ -789,0 +1479,6 @@ int DVDFastOpen(s32 entrynum, DVDFileInfo* fi)
+@@ -789,0 +1512,6 @@ int DVDFastOpen(s32 entrynum, DVDFileInfo* fi)
 +    if (re4_dvd_open_fn) {
 +        char path[512];
 +        entryPath(*d, (u32) entrynum, path, sizeof(path));
 +        const char* below = strstr(path, "/files/");
 +        re4_dvd_open_fn(below ? below + 7 : path);
 +    }
-@@ -833 +1528,18 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
+@@ -833 +1561,18 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
 -    s32 result = readFile(fi, addr, length, offset);
 +    // (stage 7.1b) the retraces due between the pieces of the read (readFile) may suspend the background task
 +    // (iTaskSuspend); it gives up the CPU only after the callback, at the top of the queue's next step (patch 0329,
@@ -5195,11 +5272,11 @@ index 8312783d3..ef9fbfb02 100644
 +    if (stream && result == length) {
 +        aheadWant(fi, length, offset + length);
 +    }
-@@ -838,0 +1551,3 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
+@@ -838,0 +1584,3 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
 +    if (hold) {
 +        re4_os_hold_switch(-1);
 +    }
-@@ -841,0 +1557,7 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
+@@ -841,0 +1590,7 @@ int DVDReadAsyncPrio(DVDFileInfo* fi, void* addr, s32 length, s32 offset, DVDCal
 +// (stage 7.1b, patch 0329) the top of a turn of the game's read loop (cDvd::readProcMain), the step over: a
 +// suspension held during its read happens here
 +void re4_dvd_task_point(void)
@@ -9523,12 +9600,12 @@ index e7f1a1f82..18ea69fed 100644
 -}
 -
 diff --git a/port/whole/runtime/log.cpp b/port/whole/runtime/log.cpp
-index ddf906de6..afdc0ed5d 100644
+index ddf906de6..cf5e44678 100644
 --- a/port/whole/runtime/log.cpp
 +++ b/port/whole/runtime/log.cpp
 @@ -17,0 +18 @@
 +#include <dirent.h>  // (stage195) the kept logs' folder
-@@ -61,0 +63,157 @@ std::string gFilePath;
+@@ -61,0 +63,160 @@ std::string gFilePath;
 +// Deferred writing (re4_log_file_defer; the 3DS, stage 3.4: a write to the SD card takes about 12 ms, the 25 lines
 +// of a frame report stopped the game for 300 ms, audible with the sound): the lines collect here (gFileLock) and
 +// re4_log_file_drain writes them at once, from a thread of the app (gDrainLock: the file and its size are the
@@ -9548,6 +9625,7 @@ index ddf906de6..afdc0ed5d 100644
 +// again. 0: appended, as before.
 +off_t gReserve;
 +off_t gFileRoom;  // gReserve: the file's length on the device, the text and the zeros after it
++off_t gStep;  // (2026-12-02, RE4_LOG_FILE_STEP) the room made in the game: a step of zeros (0: gReserve)
 +char gZeros[64 << 10];
 +
 +int openFlags()
@@ -9679,14 +9757,16 @@ index ddf906de6..afdc0ed5d 100644
 +        return;
 +    }
 +    if (gFileSize + n > gFileRoom) {
-+        makeRoom(gFileSize + n + gReserve);  // more than gReserve in one run: found in the game, as before
++        // more than gReserve in one run: found in the game, a step at a time (2026-12-02: 1 MB of zeros held the SD
++        // card's service for the game's reads)
++        makeRoom(gFileSize + n + (gStep > 0 ? gStep : gReserve));
 +    }
 +    if (writeAt(text, (size_t) n, gFileSize)) {
 +        gFileSize += n;
 +    }
 +}
 +
-@@ -79,7 +237,5 @@ void writeLine(const char* text, int length)
+@@ -79,7 +240,5 @@ void writeLine(const char* text, int length)
 -    if (gFileSize + n > gFileLimit) {
 -        close(gFile);
 -        rename(gFilePath.c_str(), (gFilePath + ".1").c_str());
@@ -9699,25 +9779,29 @@ index ddf906de6..afdc0ed5d 100644
 +            gPending.append(line, (size_t) n);
 +        } else {
 +            gPendingDropped++;
-@@ -86,0 +243 @@ void writeLine(const char* text, int length)
+@@ -86,0 +246 @@ void writeLine(const char* text, int length)
 +        return;
-@@ -88,3 +245 @@ void writeLine(const char* text, int length)
+@@ -88,3 +248 @@ void writeLine(const char* text, int length)
 -    if (write(gFile, line, (size_t) n) == n) {
 -        gFileSize += n;
 -    }
 +    put(line, n);
-@@ -121,0 +277 @@ extern "C" void re4_log_file(const char* path)
+@@ -121,0 +280 @@ extern "C" void re4_log_file(const char* path)
 +        trim();
-@@ -129 +285,5 @@ extern "C" void re4_log_file(const char* path)
+@@ -129 +288,9 @@ extern "C" void re4_log_file(const char* path)
 -    gFile = open(gFilePath.c_str(), O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
 +    gReserve = 0;
 +    if (const char* reserve = getenv("RE4_LOG_FILE_RESERVE")) {
 +        gReserve = atol(reserve) > 0 ? (off_t) atol(reserve) : 0;
 +    }
++    gStep = 128 << 10;
++    if (const char* step = getenv("RE4_LOG_FILE_STEP")) {
++        gStep = atol(step) > 0 ? (off_t) atol(step) : 0;
++    }
 +    gFile = open(gFilePath.c_str(), openFlags(), 0644);
-@@ -134,0 +295 @@ extern "C" void re4_log_file(const char* path)
+@@ -134,0 +302 @@ extern "C" void re4_log_file(const char* path)
 +    gFileRoom = gFileSize;
-@@ -140,0 +302,10 @@ extern "C" void re4_log_file(const char* path)
+@@ -140,0 +309,10 @@ extern "C" void re4_log_file(const char* path)
 +    if (gReserve) {
 +        gFileSize = textEnd();
 +        if (gFileSize > 0) {
@@ -9728,7 +9812,7 @@ index ddf906de6..afdc0ed5d 100644
 +        }
 +        makeRoom(gReserve);
 +    }
-@@ -154,0 +326,52 @@ extern "C" void re4_log_file(const char* path)
+@@ -154,0 +333,68 @@ extern "C" void re4_log_file(const char* path)
 +// The lines collected so far into the file (deferred writing); any thread, not under gFileLock.
 +extern "C" void re4_log_file_drain(void)
 +{
@@ -9750,7 +9834,23 @@ index ddf906de6..afdc0ed5d 100644
 +        out.append(note, (size_t) n);
 +    }
 +    if (!out.empty()) {
++        // (2026-12-01, stage207) a slow write of the log: the SD card's service is one request at a time, the
++        // game's reads wait behind it
++        struct timespec t0, t1;
++        clock_gettime(CLOCK_MONOTONIC, &t0);
++        const off_t room = gFileRoom;
 +        put(out.data(), (int) out.size());
++        clock_gettime(CLOCK_MONOTONIC, &t1);
++        const long ms = (long) ((t1.tv_sec - t0.tv_sec) * 1000 + (t1.tv_nsec - t0.tv_nsec) / 1000000);
++        static unsigned slow;
++        if (ms > 100 && slow < 40) {
++            slow++;
++            char note[160];
++            const int n = snprintf(note, sizeof(note), "--- the log's write of %u bytes took %ld ms (the file's "
++                                   "room %ld -> %ld KB)\n", (unsigned) out.size(), ms, (long) (room >> 10),
++                                   (long) (gFileRoom >> 10));
++            put(note, n);
++        }
 +    }
 +}
 +
@@ -9781,10 +9881,10 @@ index ddf906de6..afdc0ed5d 100644
 +    gDefer = on != 0;
 +}
 +
-@@ -168 +391 @@ extern "C" void re4_log(const char* fmt, ...)
+@@ -168 +414 @@ extern "C" void re4_log(const char* fmt, ...)
 -#else
 +#elif !defined(__3DS__)  // (R1) the 3DS: stderr goes nowhere (consoleDebugInit(debugDevice_NULL)), not formatted
-@@ -306,10 +529,2 @@ extern "C" void re4_heap_failed(int heap, unsigned size, int flag, const char* w
+@@ -306,10 +552,2 @@ extern "C" void re4_heap_failed(int heap, unsigned size, int flag, const char* w
 -        if (flag == 0) {
 -            // a try with a way out (DataCtrl, cDataSwap): the game takes it, as on the GameCube. Worded so
 -            // that testers do not take it for an error (user report 30.10.2026: the line in r101 read as
@@ -9797,7 +9897,7 @@ index ddf906de6..afdc0ed5d 100644
 -        }
 +        re4_log("heap: no room for 0x%x bytes in heap %d (%s, flag %d; %u failures so far)", size, heap,
 +                where ? where : "?", flag, n);
-@@ -370 +585 @@ extern "C" void re4_arc_past_table(unsigned base, unsigned no, unsigned count, u
+@@ -370 +608 @@ extern "C" void re4_arc_past_table(unsigned base, unsigned no, unsigned count, u
 -            ptr - 0x80000000u <= 0x02FFFFFFu ? "" : " (outside the game memory, VALID_PTR2 drops it)");
 +            ptr - RE4_MEM1_BASE <= 0x02FFFFFFu ? "" : " (outside the game memory, VALID_PTR2 drops it)");
 diff --git a/port/whole/runtime/mem1.cpp b/port/whole/runtime/mem1.cpp

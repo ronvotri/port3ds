@@ -106,6 +106,7 @@ u64 gDrawnAt;
 float gLeon[2], gDir[2] = {0.0f, -1.0f};
 float gLeonY;  // (8.3d) his height on the map (the floor)
 bool gLeonKnown;
+int gLeonRoom = -1;  // (2026-12-01) the room of the arrow placed last
 // (8.3e) the zoom: 0 the area, 1 the room, 2 x2, 3 x4 (its buttons: re4_3ds_minimap_touch on the game's thread)
 volatile int gZoomReq = -1;
 int gZoomDrawn = -1;
@@ -441,13 +442,29 @@ void load(const Snap& s)
             continue;
         }
         const float zero[3] = {0.0f, 0.0f, 0.0f};
-        if (!readSat(d, sub + be32(&d[sub + 4 * (models + 5)]), zero, 1.0f, floorV, r.floorIdx) ||
-            floorV.size() != r.mapV.size()) {
-            re4_log("3ds: the minimap: r%03x's room collision unreadable or unlike the map's", (unsigned) r.room);
-            r.floorIdx.clear();
+        std::vector<u16> roomIdx;
+        if (!readSat(d, sub + be32(&d[sub + 4 * (models + 5)]), zero, 1.0f, floorV, roomIdx)) {
+            re4_log("3ds: the minimap: r%03x's room collision unreadable", (unsigned) r.room);
         } else {
-            for (u16 k : r.floorIdx) {
-                r.floor.insert(r.floor.end(), {floorV[k * 3], floorV[k * 3 + 1], floorV[k * 3 + 2]});
+            // (2026-12-01) as mapPositionCheck: hitB's triangle's vertex indices straight into hitA's vertices, the
+            // counts may differ (r21d 203 / 204, r227); a triangle past hitA's vertices left out (the game: garbage)
+            const size_t nA = r.mapV.size() / 3;
+            u32 past = 0;
+            for (size_t t = 0; t + 2 < roomIdx.size(); t += 3) {
+                if (roomIdx[t] >= nA || roomIdx[t + 1] >= nA || roomIdx[t + 2] >= nA) {
+                    past++;
+                    continue;
+                }
+                for (int c = 0; c < 3; c++) {
+                    const u16 k = roomIdx[t + c];
+                    r.floorIdx.push_back(k);
+                    r.floor.insert(r.floor.end(), {floorV[k * 3], floorV[k * 3 + 1], floorV[k * 3 + 2]});
+                }
+            }
+            if (floorV.size() != r.mapV.size()) {
+                re4_log("3ds: the minimap: r%03x's room collision %u vertices, the map's %u (as the game: by the "
+                        "indices; %u triangles past the map's left out)",
+                        (unsigned) r.room, (unsigned) (floorV.size() / 3), (unsigned) nA, (unsigned) past);
             }
         }
         // the shape: the room's map models, else hitA's floors
@@ -558,6 +575,17 @@ void placeLeon(const Snap& s)
         best = near, bestS = nearS, bestT = nearT;
     }
     if (best < 0) {
+        // (2026-12-01) off the room's floor triangles (the game: "deviate from hit area"): the last arrow kept while in
+        // the same room (a ledge, stairs), none from another room; once a room visit in the log
+        static int offRoom = -1;
+        if (offRoom != (int) s.room) {
+            offRoom = (int) s.room;
+            re4_log("3ds: the minimap: Leon off r%03x's floor on the map at (%.0f %.0f %.0f)%s", (unsigned) s.room,
+                    s.pos[0], s.pos[1], s.pos[2], gLeonRoom == (int) s.room ? ", the last arrow kept" : "");
+        }
+        if (gLeonRoom != (int) s.room) {
+            gLeonKnown = false;
+        }
         return;
     }
     const float* f = &r->floor[best * 9];
@@ -585,6 +613,7 @@ void placeLeon(const Snap& s)
         gDir[1] = uz / len;
     }
     gLeonKnown = true;
+    gLeonRoom = (int) s.room;  // (2026-12-01)
 }
 
 // --- drawing ---------------------------------------------------------------------------------------------------------
@@ -826,14 +855,25 @@ extern "C" int re4_3ds_minimap_draw(unsigned short* fb, int x, int y, int w, int
     }
     const int curFloor = floorAt >= 0 ? cur->floors[floorAt] : kNoFloor;
     // the zoom (8.3e): the area whole; the current room whole (else the area); x2, x4 of that, following Leon
-    const float areaW = std::max(gAreaMax[0] - gAreaMin[0], 1.0f), areaH = std::max(gAreaMax[1] - gAreaMin[1], 1.0f);
+    // (2026-12-01) the boxes take Leon's point in too: a room drawn in part by this area (r306 in area 6) has its floor
+    // whole on the map - Leon off the drawn shape (the game's map shows him there too), his arrow cut off before
+    const bool leonIn = gLeonKnown && cur;
+    float aMin[2] = {gAreaMin[0], gAreaMin[1]}, aMax[2] = {gAreaMax[0], gAreaMax[1]};
+    for (int k = 0; leonIn && k < 2; k++) {
+        aMin[k] = std::min(aMin[k], gLeon[k]), aMax[k] = std::max(aMax[k], gLeon[k]);
+    }
+    const float areaW = std::max(aMax[0] - aMin[0], 1.0f), areaH = std::max(aMax[1] - aMin[1], 1.0f);
     const float sArea = std::min(w / (areaW * 1.05f), h / (areaH * 1.05f));
-    float sc = sArea, cx = (gAreaMin[0] + gAreaMax[0]) * 0.5f, cz = (gAreaMin[1] + gAreaMax[1]) * 0.5f;
+    float sc = sArea, cx = (aMin[0] + aMax[0]) * 0.5f, cz = (aMin[1] + aMax[1]) * 0.5f;
     if (cur && zoom >= 1) {
-        const float rw = std::max(cur->max[0] - cur->min[0], 1.0f), rh = std::max(cur->max[1] - cur->min[1], 1.0f);
+        float rMin[2] = {cur->min[0], cur->min[1]}, rMax[2] = {cur->max[0], cur->max[1]};
+        for (int k = 0; leonIn && k < 2; k++) {
+            rMin[k] = std::min(rMin[k], gLeon[k]), rMax[k] = std::max(rMax[k], gLeon[k]);
+        }
+        const float rw = std::max(rMax[0] - rMin[0], 1.0f), rh = std::max(rMax[1] - rMin[1], 1.0f);
         sc = std::max(sArea, std::min(w / (rw * 1.25f), h / (rh * 1.25f)));
-        cx = (cur->min[0] + cur->max[0]) * 0.5f;
-        cz = (cur->min[1] + cur->max[1]) * 0.5f;
+        cx = (rMin[0] + rMax[0]) * 0.5f;
+        cz = (rMin[1] + rMax[1]) * 0.5f;
     }
     if (zoom >= 2) {
         sc *= zoom == 2 ? 2.0f : 4.0f;

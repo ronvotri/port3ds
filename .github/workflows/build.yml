@@ -109,5 +109,7 @@ jobs:
           cd dist
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+          # a pre-release only for a tag with a dash (v0.1.0-beta7, v0.2.0-rc1); v0.1.0, v0.1.1 ... are releases
+          PRE=; case "$GITHUB_REF_NAME" in *-*) PRE=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft $PRE \
             --title "PuebloCTR $GITHUB_REF_NAME" --notes "Unofficial New 3DS port. You need your own GameCube discs: see README."

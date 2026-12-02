@@ -66,6 +66,11 @@ LANGS = ['en', 'fr', 'de', 'es', 'it', 'ja', 'chs']  # (chs: simplified Chinese,
 STRINGS = [
     ('LEON', SERIF, 10, 2, ['LEON'] * 5 + ['レオン', '里昂', 'ЛЕОН']),
     ('ASHLEY', SERIF, 10, 2, ['ASHLEY'] * 5 + ['アシュリー', '阿什莉', 'ЭШЛИ']),
+    # the other players' names (pl_type 2 Ada, 3 HUNK, 4 Krauser, 5 Wesker: Assignment Ada, the Mercenaries)
+    ('ADA', SERIF, 10, 2, ['ADA'] * 5 + ['エイダ', '艾达', 'АДА']),
+    ('HUNK', SERIF, 10, 2, ['HUNK'] * 5 + ['ハンク', '汉克', 'ХАНК']),
+    ('KRAUSER', SERIF, 10, 2, ['KRAUSER'] * 5 + ['クラウザー', '克劳萨', 'КРАУЗЕР']),
+    ('WESKER', SERIF, 10, 2, ['WESKER'] * 5 + ['ウェスカー', '威斯克', 'ВЕСКЕР']),
     ('AMMO', SERIF_R, 8, 2, ['AMMO', 'MUNITIONS', 'MUNITION', 'MUNICIÓN', 'MUNIZIONI', '弾薬', '弹药', 'ПАТРОНЫ']),
     ('PTAS', SERIF_R, 8, 2, ['PESETAS', 'PESETAS', 'PESETEN', 'PESETAS', 'PESETAS', 'ペセタ', 'ptas.', 'ПЕСЕТЫ']),
     ('CASE', SERIF, 13, 3, ['CASE', 'MALLETTE', 'KOFFER', 'MALETÍN', 'VALIGETTA', 'アタッシュケース', '手提箱', 'КЕЙС']),
@@ -101,8 +106,9 @@ STRINGS = [
                                    'Alle Waffen beim Händler', 'Todas las armas en el buhonero',
                                    'Tutte le armi dal mercante', '商人が全武器を販売', '商人出售全部武器']),
     # (patch 0390) the health cheats apart - Leon, Ashley; the CHEATS tab by categories, a page each
-    ('S_LEONHP', SERIF_R, 11, 0, ['Leon: infinite health', 'Leon : santé infinie', 'Leon: unendliche Gesundheit',
-                                  'Leon: salud infinita', 'Leon: salute infinita', 'レオン体力無限', '里昂无限生命值']),
+    # (the player's own: Leon, Ada, the Mercenaries' - all but Ashley, who has hers)
+    ('S_LEONHP', SERIF_R, 11, 0, ['Player: infinite health', 'Joueur : santé infinie', 'Spieler: unendliche Gesundheit',
+                                  'Jugador: salud infinita', 'Giocatore: salute infinita', 'プレイヤー体力無限', '玩家无限生命值']),
     ('S_ASHLEYHP', SERIF_R, 11, 0, ['Ashley: infinite health', 'Ashley : santé infinie',
                                     'Ashley: unendliche Gesundheit', 'Ashley: salud infinita', 'Ashley: salute infinita',
                                     'アシュリー体力無限', '阿什莉无限生命值']),
