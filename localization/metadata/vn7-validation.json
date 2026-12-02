@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0-VN.7",
+  "upstream_release": "v0.1.0",
+  "upstream_commit": "0e61adb3bab735c5ed9d681fd988d513d57b839a",
+  "build_commit": "c2885ff47fd7ee2448a92299e314a3636777e1d9",
+  "base_release": "Beta6-VN.5-TEST",
+  "base_zip_sha256": "effd83e971ccdd42cd526909e8bf0d959dd8b94bbbfecb9127d45bc2221b3194",
+  "cumulative_from": "VN.5 sharp",
+  "also_compatible_with": "VN.6",
+  "artifacts": [
+    {
+      "file": "PuebloCTR-VN.cia",
+      "size": 7555008,
+      "sha256": "600ae555f5982f7d6c564b5b8dcbb0c19e2989fc95c9b0d5bae79bf15132a84f",
+      "format": "CIA/NCCH",
+      "title_id": "000400000F565600",
+      "content_size": 7525376
+    },
+    {
+      "file": "PuebloCTR-VN.3dsx",
+      "size": 13280840,
+      "sha256": "2ca13a64b93f5bb1d6e3b534ca2c1247b2a0829b3ed4c9383a602c6f2af3caa6",
+      "format": "3DSX",
+      "header_size": 44
+    }
+  ],
+  "data_files_changed": false,
+  "verified_unchanged_data_files": 2635,
+  "save_format_changed": false,
+  "title_id": "000400000F565600",
+  "data_root": "/3ds/pueblo-vn",
+  "settings_preserved": true,
+  "runtime_adds_optional_dpad_bin": true,
+  "tests_passed": 30,
+  "host_ui_sanitizer_screens": 16,
+  "hardware_tested": false,
+  "upstream_release_notes": "https://github.com/lonelyversemaker/PuebloCTR/releases/tag/v0.1.0",
+  "patch": {
+    "file": "PuebloCTR-VN7-0.1.0-PATCH-TU-BAN-GOC-VN5.zip",
+    "size": 12417379,
+    "sha256": "778cf6720338f3f442df113e1e78330746a0cdb6a6fa7eb89ffe4c3ed6c64fa3"
+  }
+}

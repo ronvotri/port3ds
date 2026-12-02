@@ -1,5 +1,7 @@
 # Lỗi và giới hạn đã biết
 
+VN.7 ngày 2026-12-02 ghép upstream 0.1.0 chính thức. Tác giả báo đã chơi hết game; VN.7 mới kiểm build, unit tests và host UI, chưa có gameplay/máy thật. Bản 0.1.0 sửa treo đổi súng nhanh, màu Verdugo đóng băng và mũi tên minimap. Việc sửa màu Verdugo không đồng nghĩa xác nhận đã sửa báo cáo màn đen ở khu sau Verdugo (#4) bên dưới. https://github.com/lonelyversemaker/PuebloCTR/releases/tag/v0.1.0
+
 Kiểm tra ngày 2026-12-01; https://github.com/lonelyversemaker/PuebloCTR/issues .
 
 - Upstream #4 (open): báo cáo bản USA G4BE08 màn hình đen sau trận Verdugo, ở khu vực sau thương nhân. Tác giả thử save trên New 3DS cùng bản nhưng chưa tái hiện; đang xin log. Không kết luận Europe miễn lỗi hay VN đã sửa. https://github.com/lonelyversemaker/PuebloCTR/issues/4

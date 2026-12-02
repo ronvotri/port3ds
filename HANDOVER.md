@@ -1,4 +1,8 @@
-# Bàn giao VN.6 — 2026-12-01
+# Bàn giao VN.7 / upstream 0.1.0 — 2026-12-02
+
+VN.7 đã ghép tag v0.1.0 chính thức (0e61adb3bab735c5ed9d681fd988d513d57b839a). Binary build c2885ff, label 0.1.0-VN.7. Đọc docs/VN7.vi.md và localization/metadata/vn7-validation.json. Giữ nền cố định VN.5 sharp; patch cộng dồn thay CIA/3DSX, dùng được cả VN.6. Không đổi Title ID/root/save; upstream thêm dpad.bin cho bộ D-pad ở chế độ phụ, không ghi đè file này khi cài. 30 tests và 16 màn CPU UI 320x240 qua sanitizer; build local WSL/Docker exit0, chưa kiểm máy thật. Gói patch và log TXT ở DELIVERY, private script work/vn7/package_patch.py. Bộ Windows gốc giữ nguyên.
+
+## Bàn giao VN.6 — 2026-12-01
 
 Người dùng đã xác nhận bản phát hành đầu tiên bằng file Downloads/RE4-WINDOWS-1-CLICK-TXT.zip: SHA effd83e971ccdd42cd526909e8bf0d959dd8b94bbbfecb9127d45bc2221b3194, thực chất VN.5 sharp. Đây là nền cố định cho mọi patch cộng dồn về sau; không lấy VN.6 làm nền mới. Gói PATCH-TU-VN5 hiện tại đúng nền này. Đã dừng nâng bộ Windows; các thử nghiệm thay kit được revert. Xem localization/metadata/fixed-release-base.json.
 

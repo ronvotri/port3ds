@@ -1,5 +1,7 @@
 # VN.5 — menu rõ và phim Việt, 2026-11-30
 
+Latest VN.7 validation (2026-12-02): see [VN7.vi.md](VN7.vi.md) and `localization/metadata/vn7-validation.json`. Port 0.1.0, binary source c2885ff, local WSL/Docker build exit0, 30 tests and 16 CPU UI screens at 320x240 passed ASan/UBSan. Fixed VN.5 base ZIP and all kit manifest hashes verified; 2,635 non-binary data files in retained VN.6 SD match VN.5 manifest. Patch only replaces CIA/3DSX and works cumulatively on VN.5 or VN.6. CIA Title ID unchanged. No VN.7 hardware/gameplay verification. Patch ZIP SHA256 778cf6720338f3f442df113e1e78330746a0cdb6a6fa7eb89ffe4c3ed6c64fa3.
+
 - CI [46293004067](https://github.com/ronvotri/port3ds/actions/runs/46293004067) success; tag `vn-beta6-menu-movie-fix-5-sharp`, source `1fbfee9bc99d72e298cab54ab33c868a31d29724`. 30 tests, gồm native ASan/UBSan cho hình học menu, trục giữa, màu/viền và lựa chọn.
 - Phông Sans Bold chung baseline, stroke, kích thước 1,5×; hàng 30 đơn vị, chữ cao 21 đơn vị. Runtime French=4, block MDT=2. Point sampling chỉ cho các nhãn menu chính/độ khó khi STA_TITLE, không sửa sampler nguồn.
 - Phim opening có “6 năm sau…”, giữ 512×256, 30.000/1.001 fps, 2.278 frame. Đã giải mã lại MVD Windows và xem mẫu 400×240; các record đúng biên.
