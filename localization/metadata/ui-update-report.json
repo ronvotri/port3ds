@@ -1,25 +1,12 @@
 {
   "new": [
-    "ui.S_LEONHP",
-    "ui.S_ASHLEYHP",
-    "ui.S_CAT_HEALTH",
-    "ui.S_CAT_COMBAT",
-    "ui.S_CAT_SHOP",
-    "ui.I_ATTACHED",
-    "ui.I_DETACHED",
-    "ui.I_DETACH",
-    "ui.S_GYRO_H",
-    "ui.S_GYRO_V",
-    "ui.C_T_DISC",
-    "ui.C_H_DAMAGED",
-    "ui.C_H_MISSING",
-    "ui.C_DISC1",
-    "ui.C_DISC2",
-    "ui.C_DISC3",
-    "ui.C_F_DISC"
+    "ui.ADA",
+    "ui.HUNK",
+    "ui.KRAUSER",
+    "ui.WESKER"
   ],
   "changed": [
-    "ui.S_L_CHS"
+    "ui.S_LEONHP"
   ],
   "removed": [],
   "retained": [
@@ -47,9 +34,16 @@
     "ui.S_QTE",
     "ui.S_MONEY",
     "ui.S_SHOPWEP",
+    "ui.S_ASHLEYHP",
+    "ui.S_CAT_HEALTH",
+    "ui.S_CAT_COMBAT",
+    "ui.S_CAT_SHOP",
     "ui.I_PREP",
     "ui.I_EDIT",
     "ui.I_DONE",
+    "ui.I_ATTACHED",
+    "ui.I_DETACHED",
+    "ui.I_DETACH",
     "ui.I_HINT",
     "ui.I_DISCARD",
     "ui.I_YES",
@@ -57,6 +51,8 @@
     "ui.S_GET",
     "ui.S_DONE",
     "ui.S_GYRO",
+    "ui.S_GYRO_H",
+    "ui.S_GYRO_V",
     "ui.S_FPS",
     "ui.S_OFF",
     "ui.S_FOOT",
@@ -87,6 +83,7 @@
     "ui.S_L_ES",
     "ui.S_L_IT",
     "ui.S_L_JA",
+    "ui.S_L_CHS",
     "ui.S_BTN_TITLE",
     "ui.A_UP",
     "ui.A_DOWN",
@@ -200,6 +197,13 @@
     "ui.C_H_NOPAK",
     "ui.C_H_OLDPAK",
     "ui.C_PAK1",
+    "ui.C_T_DISC",
+    "ui.C_H_DAMAGED",
+    "ui.C_H_MISSING",
+    "ui.C_DISC1",
+    "ui.C_DISC2",
+    "ui.C_DISC3",
+    "ui.C_F_DISC",
     "ui.FLOOR",
     "ui.MEDALS"
   ]

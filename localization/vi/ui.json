@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "upstream_commit": "4e41ac9743ec3b3590376523a12cc57c85f0e67b",
+  "upstream_commit": "0e61adb3bab735c5ed9d681fd988d513d57b839a",
   "strings": [
     {
       "id": "ui.LEON",
@@ -33,6 +33,70 @@
       "font_size": 10,
       "spacing": 2,
       "review_notes": "Draft; needs visual QA at native resolution and New 3DS testing."
+    },
+    {
+      "id": "ui.ADA",
+      "resource": "tools/ui_assets.py",
+      "key": "ADA",
+      "kind": "string",
+      "source_language": "en",
+      "source": "ADA",
+      "source_sha256": "8a15fea9a8880c224de3366daec293cd232310bebc780884c51ef593544bd7b4",
+      "translation": "ADA",
+      "status": "translated",
+      "context": "bottom screen; ADA",
+      "font": "NotoSerifJP-SemiBold.otf",
+      "font_size": 10,
+      "spacing": 2,
+      "review_notes": "0.1.0 UI update; character names retained; health applies to the current player. Native UI QA pending."
+    },
+    {
+      "id": "ui.HUNK",
+      "resource": "tools/ui_assets.py",
+      "key": "HUNK",
+      "kind": "string",
+      "source_language": "en",
+      "source": "HUNK",
+      "source_sha256": "c131a2d2518ca5db2df3cc03a8eb36514e714c2e5eb32ac9cf45660e2ff3b9b7",
+      "translation": "HUNK",
+      "status": "translated",
+      "context": "bottom screen; HUNK",
+      "font": "NotoSerifJP-SemiBold.otf",
+      "font_size": 10,
+      "spacing": 2,
+      "review_notes": "0.1.0 UI update; character names retained; health applies to the current player. Native UI QA pending."
+    },
+    {
+      "id": "ui.KRAUSER",
+      "resource": "tools/ui_assets.py",
+      "key": "KRAUSER",
+      "kind": "string",
+      "source_language": "en",
+      "source": "KRAUSER",
+      "source_sha256": "84b73be9d2be5f01fde4daf81aeaa23280f1eebea3ccb79195c6ceb74b98d330",
+      "translation": "KRAUSER",
+      "status": "translated",
+      "context": "bottom screen; KRAUSER",
+      "font": "NotoSerifJP-SemiBold.otf",
+      "font_size": 10,
+      "spacing": 2,
+      "review_notes": "0.1.0 UI update; character names retained; health applies to the current player. Native UI QA pending."
+    },
+    {
+      "id": "ui.WESKER",
+      "resource": "tools/ui_assets.py",
+      "key": "WESKER",
+      "kind": "string",
+      "source_language": "en",
+      "source": "WESKER",
+      "source_sha256": "e5f006e9bc4e9b9b4549b38e313b4cc8c59fec9d9bb15b3316f429dedcb7cdc8",
+      "translation": "WESKER",
+      "status": "translated",
+      "context": "bottom screen; WESKER",
+      "font": "NotoSerifJP-SemiBold.otf",
+      "font_size": 10,
+      "spacing": 2,
+      "review_notes": "0.1.0 UI update; character names retained; health applies to the current player. Native UI QA pending."
     },
     {
       "id": "ui.AMMO",
@@ -392,15 +456,33 @@
       "key": "S_LEONHP",
       "kind": "string",
       "source_language": "en",
-      "source": "Leon: infinite health",
-      "source_sha256": "264aa73a9ef0a762b2155557e589734bfc16b7fdb5adc214226fac801c609686",
-      "translation": "Leon: máu vô hạn",
+      "source": "Player: infinite health",
+      "source_sha256": "bdebf4201e9358232b714cc20f34ba1df980ba9e76705fac207d6db8162de71b",
+      "translation": "Người chơi: máu vô hạn",
       "status": "translated",
       "context": "bottom screen; S_LEONHP",
       "font": "NotoSerifJP-Regular.otf",
       "font_size": 11,
       "spacing": 0,
-      "review_notes": "New beta7.1 UI; native bitmap bounds checked; hardware QA pending."
+      "review_notes": "0.1.0 UI update; character names retained; health applies to the current player. Native UI QA pending.",
+      "history": [
+        {
+          "id": "ui.S_LEONHP",
+          "resource": "tools/ui_assets.py",
+          "key": "S_LEONHP",
+          "kind": "string",
+          "source_language": "en",
+          "source": "Leon: infinite health",
+          "source_sha256": "264aa73a9ef0a762b2155557e589734bfc16b7fdb5adc214226fac801c609686",
+          "translation": "Leon: máu vô hạn",
+          "status": "translated",
+          "context": "bottom screen; S_LEONHP",
+          "font": "NotoSerifJP-Regular.otf",
+          "font_size": 11,
+          "spacing": 0,
+          "review_notes": "New beta7.1 UI; native bitmap bounds checked; hardware QA pending."
+        }
+      ]
     },
     {
       "id": "ui.S_ASHLEYHP",
