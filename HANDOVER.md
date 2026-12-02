@@ -1,5 +1,7 @@
 # Bàn giao VN.7 / upstream 0.1.0 — 2026-12-02
 
+Dọn tiếp theo yêu cầu người dùng: xóa ZIP full VN.6, patch VN.6 và log/checksum cũ, giải phóng thêm ~2,55 GB. Giữ bộ gốc cố định, ZIP patch VN.7, metadata và thư mục SD-VN6-BETA7.1-FULL làm nguồn dữ liệu cho kiểm patch. Các link ZIP VN.6 lịch sử không còn; manifest xóa tại private work/metadata/cleanup-2026-12-02.json.
+
 VN.7 đã ghép tag v0.1.0 chính thức (0e61adb3bab735c5ed9d681fd988d513d57b839a). Binary build c2885ff, label 0.1.0-VN.7. Đọc docs/VN7.vi.md và localization/metadata/vn7-validation.json. Giữ nền cố định VN.5 sharp; patch cộng dồn thay CIA/3DSX, dùng được cả VN.6. Không đổi Title ID/root/save; upstream thêm dpad.bin cho bộ D-pad ở chế độ phụ, không ghi đè file này khi cài. 30 tests và 16 màn CPU UI 320x240 qua sanitizer; build local WSL/Docker exit0, chưa kiểm máy thật. Gói patch và log TXT ở DELIVERY, private script work/vn7/package_patch.py. Bộ Windows gốc giữ nguyên.
 
 ## Bàn giao VN.6 — 2026-12-01
