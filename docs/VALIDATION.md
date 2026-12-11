@@ -1,3 +1,7 @@
+# VN.8 validation — 2026-12-11
+
+See [VN8.vi.md](VN8.vi.md) and localization/metadata/vn8-validation.json. Build 41af42f merges upstream v0.2.1. 30 tests and 16 actual CPU UI screens passed; version/status removed from player UI, internal build diagnostics retained. Fixed VN.5 base remains unchanged. No VN.8 gameplay/hardware validation.
+
 # VN.5 — menu rõ và phim Việt, 2026-11-30
 
 Latest VN.7 validation (2026-12-02): see [VN7.vi.md](VN7.vi.md) and `localization/metadata/vn7-validation.json`. Port 0.1.0, binary source c2885ff, local WSL/Docker build exit0, 30 tests and 16 CPU UI screens at 320x240 passed ASan/UBSan. Fixed VN.5 base ZIP and all kit manifest hashes verified; 2,635 non-binary data files in retained VN.6 SD match VN.5 manifest. Patch only replaces CIA/3DSX and works cumulatively on VN.5 or VN.6. CIA Title ID unchanged. No VN.7 hardware/gameplay verification. Patch ZIP SHA256 778cf6720338f3f442df113e1e78330746a0cdb6a6fa7eb89ffe4c3ed6c64fa3.

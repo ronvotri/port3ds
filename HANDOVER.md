@@ -1,3 +1,9 @@
+# Bàn giao VN.8 / upstream 0.2.1 — 2026-12-11
+
+Đọc docs/VN8.vi.md và localization/metadata/vn8-validation.json. Binary source 41af42f, label nội bộ 0.2.1-VN.8; không vẽ phiên bản/trạng thái trên UI, bỏ “test” khỏi SMDH. Ghép tag v0.2.1 gồm v0.2.0; giữ dịch/font/menu/phim, Title ID/root/save. 30 tests, 16 CPU UI screens ASan/UBSan và build Docker/WSL qua; chưa gameplay/máy thật.
+
+Giữ bản gốc VN.5 sharp cố định và bộ Windows gốc. Gói mới: FULL VN.8 và patch cộng dồn VN.5→VN.8, áp được cả VN.6/VN.7. Không kèm save/settings/dpad.bin. Private package script work/vn8/package.py kiểm mọi dữ liệu với manifest VN.5 và patch result == full payload. ZIP VN.7 cũ được dọn sau khi gói mới kiểm CRC. Dữ liệu nguồn cũ SD-VN6-BETA7.1-FULL hiện giữ nguyên để đối chiếu; SD-VN8-0.2.1-FULL là bản chơi mới. Chỉ public source/catalog/metadata, tuyệt đối không full/data.
+
 # Bàn giao VN.7 / upstream 0.1.0 — 2026-12-02
 
 Dọn tiếp theo yêu cầu người dùng: xóa ZIP full VN.6, patch VN.6 và log/checksum cũ, giải phóng thêm ~2,55 GB. Giữ bộ gốc cố định, ZIP patch VN.7, metadata và thư mục SD-VN6-BETA7.1-FULL làm nguồn dữ liệu cho kiểm patch. Các link ZIP VN.6 lịch sử không còn; manifest xóa tại private work/metadata/cleanup-2026-12-02.json.
