@@ -1,3 +1,7 @@
+# Dọn gói ngày 2026-12-11
+
+Theo yêu cầu chỉ giữ bộ gốc cố định và full/patch mới nhất: DELIVERY hiện chỉ có 3 ZIP cùng checksum/hướng dẫn/log. Đã kiểm SHA cả trước/sau dọn. Xóa SD-VN6-BETA7.1-FULL, SD-VN8-0.2.1-FULL và các staging, kit giải nén/prototype/tool/ảnh UI cũ. ZIP full VN.8 giữ toàn bộ dữ liệu; manifest payload lưu ở work/metadata/current-vn8-full-data-manifest.json. Muốn dựng full lần sau, giải nén ZIP VN.8 sang staging mới, không dùng đường dẫn SD cũ đã xóa. Bộ gốc VN.5 bất biến; vẫn so patch từ manifest gốc VN.5. Baseline artifacts chuyển từ DELIVERY/baseline sang work/baseline-artifacts; giữ work/SD-BASELINE và WSL baseline. ROM/source/save không thay đổi. Chi tiết private work/metadata/cleanup-2026-12-11.json.
+
 # Bàn giao VN.8 / upstream 0.2.1 — 2026-12-11
 
 Đọc docs/VN8.vi.md và localization/metadata/vn8-validation.json. Binary source 41af42f, label nội bộ 0.2.1-VN.8; không vẽ phiên bản/trạng thái trên UI, bỏ “test” khỏi SMDH. Ghép tag v0.2.1 gồm v0.2.0; giữ dịch/font/menu/phim, Title ID/root/save. 30 tests, 16 CPU UI screens ASan/UBSan và build Docker/WSL qua; chưa gameplay/máy thật.
