@@ -1,17 +1,14 @@
 {
-  "new": [
-    "ui.ADA",
-    "ui.HUNK",
-    "ui.KRAUSER",
-    "ui.WESKER"
-  ],
-  "changed": [
-    "ui.S_LEONHP"
-  ],
+  "new": [],
+  "changed": [],
   "removed": [],
   "retained": [
     "ui.LEON",
     "ui.ASHLEY",
+    "ui.ADA",
+    "ui.HUNK",
+    "ui.KRAUSER",
+    "ui.WESKER",
     "ui.AMMO",
     "ui.PTAS",
     "ui.CASE",
@@ -34,6 +31,7 @@
     "ui.S_QTE",
     "ui.S_MONEY",
     "ui.S_SHOPWEP",
+    "ui.S_LEONHP",
     "ui.S_ASHLEYHP",
     "ui.S_CAT_HEALTH",
     "ui.S_CAT_COMBAT",

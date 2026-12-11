@@ -36,6 +36,15 @@ def main():
             p.write_text(text.replace('3ds/pueblo', '3ds/pueblo-vn'), encoding='utf-8')
             changed.append(str(p.relative_to(tree)))
     ui = tree / 'port/whole/3ds/ui_bottom_3ds.cpp'
+    # Hide the build/status row in every bottom-screen view; diagnostics retain build identity.
+    ui_source = ui.read_text(encoding='utf-8')
+    start = ui_source.index('void versionText(u16* fb, int right, int base, u16 c)\n{')
+    end = ui_source.index('\n}\n', start) + 3
+    original_version = ui_source[start:end]
+    if 'RE4_3DS_VERSION' not in original_version:
+        raise SystemExit('Version renderer changed upstream; inspect before hiding it')
+    replace_once(ui, original_version,
+                 'void versionText(u16*, int, int, u16)\n{\n    // No game status/version label in player-facing UI.\n}\n')
     replace_once(ui, '"it", "ja", "chs"}', '"it", "ja", "chs", "vi"}')
     replace_once(ui, 'kLangName[8]', 'kLangName[9]')
     replace_once(ui, 'UI_S_L_JA, UI_S_L_CHS}', 'UI_S_L_JA, UI_S_L_CHS, UI_S_L_VI}')

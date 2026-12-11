@@ -42,7 +42,7 @@ jobs:
           set -o pipefail
           mkdir -p dist
           docker run --rm -v "$PWD":/work/repo -w /work/repo puebloctr-build bash -c \
-            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "0.1.0-VN.7"' 2>&1 | tee build-vn.log
+            'git config --global --add safe.directory "*"; bash tools/localization/build.sh "0.2.1-VN.8"' 2>&1 | tee build-vn.log
           python3 tools/localization/verify_artifacts.py dist/*.cia dist/*.3dsx --out dist/artifact-report.json
           git rev-parse HEAD > dist/COMMIT.txt
           cp localization/metadata/upstream-lock.json dist/
@@ -69,6 +69,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" artifact/dist/* --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+          gh release create "$GITHUB_REF_NAME" artifact/dist/* --repo "$GITHUB_REPOSITORY" --draft \
             --title "$GITHUB_REF_NAME" \
-            --notes 'Votri Valley Vietnamese menu, items, files and story text TEST. Includes sparse menu texture/font deltas; original discs required. See full extracted-record coverage and remaining hardware QA in docs/VN4.vi.md. Console gameplay remains unverified. No ROM or full original game assets included.'
+            --notes 'Votri Valley Vietnamese menu, items, files and story text. Includes sparse menu texture/font deltas; original discs required. See full extracted-record coverage and remaining hardware QA in docs/VN4.vi.md. Console gameplay remains unverified. No ROM or full original game assets included.'
